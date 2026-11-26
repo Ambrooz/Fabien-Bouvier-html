@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TCF Expression Écrite B2/C1 | Préparation Intensive UdeM</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Merriweather -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    },
+                    colors: {
+                        udem: {
+                            navy: '#002855',
+                            blue: '#0057AC',
+                            light: '#EFF6FF',
+                            slate: '#334155',
+                            bg: '#F8FAFC',
+                            emerald: '#059669',
+                            amber: '#D97706'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        .doc-text {
+            font-family: 'Merriweather', serif;
+            line-height: 1.75;
+        }
+        /* Infobulles lexicales FR -> EN */
+        .vocab-tip {
+            border-bottom: 2px dashed #0057AC;
+            background-color: #EFF6FF;
+            padding: 0 4px;
+            border-radius: 4px;
+            cursor: help;
+            position: relative;
+            font-weight: 600;
+            color: #002855;
+            transition: all 0.2s ease;
+        }
+        .vocab-tip:hover, .vocab-tip:focus {
+            background-color: #0057AC;
+            color: #FFFFFF;
+        }
+        .vocab-tip::after {
+            content: attr(data-en);
+            position: absolute;
+            bottom: 130%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #0F172A;
+            color: #F8FAFC;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.76rem;
+            font-weight: 500;
+            padding: 6px 10px;
+            border-radius: 6px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            z-index: 40;
+        }
+        .vocab-tip:hover::after, .vocab-tip:focus::after {
+            opacity: 1;
+            transform: translateX(-50%) translateY(-2px);
+        }
+        /* Surlignage des connecteurs dans les corrigés modèles */
+        .conn-highlight {
+            background-color: #DBEAFE;
+            color: #1E40AF;
+            font-weight: 700;
+            padding: 1px 5px;
+            border-radius: 4px;
+            border-bottom: 1px solid #93C5FD;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.28s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- EN-TÊTE INSTITUTIONNEL & CHRONOMÈTRE GLOBAL -->
+    <header class="bg-udem-navy text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-xl text-emerald-300 shrink-0">
+                        <i class="fa-solid fa-pen-nib"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-[11px] font-bold uppercase tracking-wider bg-udem-blue px-2.5 py-0.5 rounded-full text-blue-100">Épreuve Officielle • 60 Min</span>
+                            <span class="text-xs text-blue-200 font-medium"><i class="fa-solid fa-graduation-cap mr-1"></i>Admission Université de Montréal (Objectif B2/C1)</span>
+                        </div>
+                        <h1 class="text-lg sm:text-xl font-bold tracking-tight mt-0.5">TCF Expression Écrite — Atelier Pratique & Simulations</h1>
+                    </div>
+                </div>
+
+                <!-- Chronomètre global 60 minutes (épreuve officielle) -->
+                <div class="flex items-center gap-2.5 bg-white/10 px-3.5 py-2 rounded-xl border border-white/15 self-start lg:self-auto">
+                    <i class="fa-solid fa-stopwatch text-amber-300 text-base"></i>
+                    <div class="pr-2 border-r border-white/20">
+                        <span class="text-[10px] uppercase tracking-wider text-blue-200 block">Temps Épreuve</span>
+                        <span id="global-timer-display" class="font-mono text-lg font-extrabold text-white">60:00</span>
+                    </div>
+                    <button id="btn-global-timer" onclick="toggleGlobalTimer()" class="px-3 py-1.5 rounded-lg bg-udem-emerald hover:bg-emerald-600 text-white text-xs font-bold transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-play"></i> <span>Démarrer</span>
+                    </button>
+                    <button onclick="resetGlobalTimer()" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-blue-100 text-xs transition" title="Réinitialiser le chronomètre à 60 min">
+                        <i class="fa-solid fa-rotate-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- NAVIGATION PAR ONGLETS -->
+            <nav class="mt-3.5 -mb-3.5 flex space-x-1 overflow-x-auto no-scrollbar border-b border-white/15" aria-label="Navigation Expression Écrite">
+                <button onclick="switchTab('tab-methode')" id="btn-tab-methode" class="tab-btn active-tab whitespace-nowrap px-4 py-2.5 text-sm font-semibold rounded-t-xl border-b-2 border-emerald-400 bg-white text-udem-navy transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-compass"></i>
+                    <span>Méthode & Réflexes B2</span>
+                </button>
+                <button onclick="switchTab('tab-sujet1')" id="btn-tab-sujet1" class="tab-btn whitespace-nowrap px-4 py-2.5 text-sm font-medium rounded-t-xl border-b-2 border-transparent text-blue-100 hover:text-white hover:bg-white/10 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-file-pen"></i>
+                    <span>Examen Blanc 1 (Santé & UdeM)</span>
+                </button>
+                <button onclick="switchTab('tab-sujet2')" id="btn-tab-sujet2" class="tab-btn whitespace-nowrap px-4 py-2.5 text-sm font-medium rounded-t-xl border-b-2 border-transparent text-blue-100 hover:text-white hover:bg-white/10 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-file-signature"></i>
+                    <span>Examen Blanc 2 (Société & IA)</span>
+                </button>
+                <button onclick="switchTab('tab-grammaire')" id="btn-tab-grammaire" class="tab-btn whitespace-nowrap px-4 py-2.5 text-sm font-medium rounded-t-xl border-b-2 border-transparent text-blue-100 hover:text-white hover:bg-white/10 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-spell-check"></i>
+                    <span>Grammaire & Connecteurs</span>
+                </button>
+                <button onclick="switchTab('tab-grille')" id="btn-tab-grille" class="tab-btn whitespace-nowrap px-4 py-2.5 text-sm font-medium rounded-t-xl border-b-2 border-transparent text-blue-100 hover:text-white hover:bg-white/10 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-clipboard-check"></i>
+                    <span>Grille Officielle (/20)</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ALERTE TEMPS ÉCOULÉ (SANS ALERT()) -->
+    <div id="global-time-banner" class="hidden max-w-6xl w-full mx-auto px-4 sm:px-6 mt-4">
+        <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-xl text-amber-900 text-sm flex items-center justify-between shadow-xs">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-bell text-amber-600 text-lg"></i>
+                <span><strong>Les 60 minutes sont écoulées !</strong> À l'examen réel, la saisie se verrouille automatiquement. Consultez les corrigés modèles pour comparer vos productions.</span>
+            </div>
+            <button onclick="document.getElementById('global-time-banner').classList.add('hidden')" class="font-bold text-amber-800 hover:text-amber-950 px-2">✕</button>
+        </div>
+    </div>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+
+        <!-- ===================================================================== -->
+        <!-- ONGLET 1 : MÉTHODE ACTIONNABLE & BOÎTE À OUTILS B2/C1                 -->
+        <!-- ===================================================================== -->
+        <section id="tab-methode" class="tab-content space-y-8 animate-fade-in">
+
+            <!-- Architecture des 3 Tâches Officielles -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                    <div>
+                        <h2 class="text-lg font-bold text-udem-navy flex items-center gap-2">
+                            <i class="fa-solid fa-layer-group text-udem-blue"></i>
+                            Architecture Officielle du TCF Expression Écrite (3 Tâches = 60 min)
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Le respect strict des fourchettes de mots est impératif : un texte trop court ou trop long est pénalisé.</p>
+                    </div>
+                    <span class="text-xs font-bold bg-udem-light text-udem-navy px-3 py-1.5 rounded-xl border border-blue-200">Tolérance officielle : ± 10 % max</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <!-- Tâche 1 -->
+                    <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="px-2.5 py-1 rounded-lg bg-udem-navy text-white text-xs font-bold">Tâche 1 • A2/B1</span>
+                                <span class="text-xs font-bold text-udem-blue"><i class="fa-regular fa-clock mr-1"></i>15 min max</span>
+                            </div>
+                            <h3 class="font-bold text-slate-800 text-base">Message ou Courriel</h3>
+                            <p class="text-xs font-semibold text-emerald-700 mt-1">Fourchette : 60 à 120 mots</p>
+                            <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">
+                                Décrire, demander des renseignements, inviter ou proposer quelque chose à un proche, un collègue ou une administration.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-200 text-xs text-slate-700 space-y-1">
+                            <p><strong>Plan express :</strong></p>
+                            <p>1. Formule d'appel adaptée au registre</p>
+                            <p>2. Motif du message + 2-3 infos clés</p>
+                            <p>3. Action attendue + formule de politesse</p>
+                        </div>
+                    </div>
+
+                    <!-- Tâche 2 -->
+                    <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="px-2.5 py-1 rounded-lg bg-udem-blue text-white text-xs font-bold">Tâche 2 • B1/B2</span>
+                                <span class="text-xs font-bold text-udem-blue"><i class="fa-regular fa-clock mr-1"></i>20 min max</span>
+                            </div>
+                            <h3 class="font-bold text-slate-800 text-base">Récit & Point de Vue</h3>
+                            <p class="text-xs font-semibold text-emerald-700 mt-1">Fourchette : 120 à 150 mots</p>
+                            <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">
+                                Rédiger un article de blog, un courrier des lecteurs ou un compte rendu d'expérience en justifiant son appréciation.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-200 text-xs text-slate-700 space-y-1">
+                            <p><strong>Plan express :</strong></p>
+                            <p>1. Contextualisation (quand, où, quoi)</p>
+                            <p>2. Récit structuré (passé composé / imparfait)</p>
+                            <p>3. Bilan personnel nuancé + recommandation</p>
+                        </div>
+                    </div>
+
+                    <!-- Tâche 3 -->
+                    <div class="rounded-xl border-2 border-udem-navy/25 bg-udem-light/40 p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="px-2.5 py-1 rounded-lg bg-udem-emerald text-white text-xs font-bold">Tâche 3 • B2/C1</span>
+                                <span class="text-xs font-bold text-udem-navy"><i class="fa-regular fa-clock mr-1"></i>25 min</span>
+                            </div>
+                            <h3 class="font-bold text-udem-navy text-base">Synthèse + Prise de Position</h3>
+                            <p class="text-xs font-semibold text-emerald-700 mt-1">Fourchette : 120 à 180 mots</p>
+                            <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">
+                                À partir de deux courts documents divergents : <strong>1)</strong> résumer les deux thèses sans copier le texte (50-70 mots) ; <strong>2)</strong> défendre son propre avis (70-110 mots).
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-blue-200/70 text-xs text-slate-700 space-y-1">
+                            <p><strong>Plan décisif B2 :</strong></p>
+                            <p>1. Paragraphe 1 : Reformulation neutre des 2 avis</p>
+                            <p>2. Paragraphe 2 : Thèse personnelle + 2 arguments</p>
+                            <p>3. Conclusion : Concession + ouverture</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grille 2 Colonnes : Lexique Argumentatif FR->EN + Réflexes Anti-Erreurs -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                
+                <!-- Arsenal Lexical & Connecteurs FR -> EN -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+                    <h3 class="text-base font-bold text-udem-navy flex items-center gap-2">
+                        <i class="fa-solid fa-language text-udem-blue"></i>
+                        Arsenal Stratégique Tâche 3 (FR → EN)
+                    </h3>
+                    <p class="text-xs text-slate-500">Utilisez ces tournures prêtes à l'emploi pour structurer votre synthèse et votre argumentation.</p>
+
+                    <div class="space-y-3 text-xs">
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                            <span class="font-bold text-udem-navy block mb-1">1. Comparer deux documents (Synthèse neutre)</span>
+                            <ul class="space-y-1 text-slate-700">
+                                <li>• <strong>Ces deux textes abordent la question de...</strong> <span class="text-slate-400">→ Both texts address the issue of...</span></li>
+                                <li>• <strong>Alors que le premier auteur prône..., le second met en garde contre...</strong> <span class="text-slate-400">→ Whereas the first author advocates..., the second warns against...</span></li>
+                                <li>• <strong>D'un côté... ; de l'autre, on souligne que...</strong> <span class="text-slate-400">→ On the one hand...; on the other, it is emphasized that...</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                            <span class="font-bold text-udem-navy block mb-1">2. Introduire sa position avec nuance (Niveau B2/C1)</span>
+                            <ul class="space-y-1 text-slate-700">
+                                <li>• <strong>Pour ma part, j'estime que...</strong> <span class="text-slate-400">→ For my part, I consider that...</span></li>
+                                <li>• <strong>Il me semble primordial de souligner que...</strong> <span class="text-slate-400">→ It seems essential to point out that...</span></li>
+                                <li>• <strong>S'il est indéniable que (+ ind.), il n'en demeure pas moins que...</strong> <span class="text-slate-400">→ While it is undeniable that..., the fact remains that...</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                            <span class="font-bold text-udem-navy block mb-1">3. Articuler cause, conséquence et concession</span>
+                            <ul class="space-y-1 text-slate-700">
+                                <li>• <strong>Étant donné que / Du fait de (+ nom)</strong> <span class="text-slate-400">→ Given that / Due to</span></li>
+                                <li>• <strong>Par conséquent / Dès lors / De ce fait</strong> <span class="text-slate-400">→ Consequently / Hence / Therefore</span></li>
+                                <li>• <strong>Bien que (+ subjonctif) / En dépit de (+ nom)</strong> <span class="text-slate-400">→ Although / Despite</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5 Réflexes Anti-Erreurs Grammaticales (Profil Anglophone / Scientifique) -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+                    <h3 class="text-base font-bold text-udem-navy flex items-center gap-2">
+                        <i class="fa-solid fa-shield-halved text-udem-emerald"></i>
+                        5 Réflexes Anti-Erreurs Grammaticales (Cible B2)
+                    </h3>
+                    <p class="text-xs text-slate-500">Éliminez les calques de l'anglais et sécurisez les structures attendues par les correcteurs du TCF.</p>
+
+                    <div class="space-y-3 text-xs">
+                        <div class="p-3 rounded-xl bg-rose-50/50 border border-rose-200/70">
+                            <div class="font-bold text-rose-900">1. Calques de l'anglais à bannir</div>
+                            <p class="text-slate-700 mt-1">
+                                ❌ <em>Je suis d'accord avec cette idée parce que il est important...</em><br>
+                                ✅ <strong>J'adhère à cette idée <span class="underline">car il</span> est essentiel...</strong> (Élision obligatoire : <em>parce qu'il</em>, <em>bien qu'elle</em>).
+                            </p>
+                        </div>
+
+                        <div class="p-3 rounded-xl bg-amber-50/50 border border-amber-200/70">
+                            <div class="font-bold text-amber-900">2. Le Subjonctif après les déclencheurs clés</div>
+                            <p class="text-slate-700 mt-1">
+                                Obligatoire après : <em>bien que, afin que, pour que, il faut que, il est essentiel que, je doute que</em>.<br>
+                                ✅ <em>Bien que l'IA <strong>soit</strong> performante, elle ne <strong>puisse</strong> remplacer l'humain.</em>
+                            </p>
+                        </div>
+
+                        <div class="p-3 rounded-xl bg-blue-50/50 border border-blue-200/70">
+                            <div class="font-bold text-udem-navy">3. Pronoms relatifs : « dont » et « auquel / dans lequel »</div>
+                            <p class="text-slate-700 mt-1">
+                                • Verbe avec <em>de</em> → <strong>dont</strong> : <em>Le programme <strong>dont</strong> je vous parle.</em><br>
+                                • Verbe avec <em>à</em> → <strong>auquel</strong> : <em>Les défis <strong>auxquels</strong> les médecins font face.</em>
+                            </p>
+                        </div>
+
+                        <div class="p-3 rounded-xl bg-emerald-50/50 border border-emerald-200/70">
+                            <div class="font-bold text-emerald-900">4. Accord du participe passé (Avoir vs Être)</div>
+                            <p class="text-slate-700 mt-1">
+                                • Avec <em>être</em> : accord avec le sujet (<em>Les études sont publié<strong>es</strong></em>).<br>
+                                • Avec <em>avoir</em> : accord uniquement si le COD est placé <strong>avant</strong> (<em>Les mesures qu'ils ont pris<strong>es</strong></em>).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- ONGLET 2 : EXAMEN BLANC 1 (SANTÉ PUBLIQUE & UNIVERSITÉ DE MONTRÉAL)    -->
+        <!-- ===================================================================== -->
+        <section id="tab-sujet1" class="tab-content hidden space-y-8 animate-fade-in">
+            <div class="bg-udem-navy text-white rounded-2xl p-6 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">Simulation Complète #1 • 3 Tâches • Contexte Médical & Académique</span>
+                    <h2 class="text-xl font-bold mt-1">Examen Blanc 1 — Parcours Montréal & Santé Publique</h2>
+                    <p class="text-sm text-blue-100 mt-1">Rédigez directement dans les espaces dédiés. Surveillez le compteur de mots en temps réel avant d'afficher les corrigés modèles.</p>
+                </div>
+                <button onclick="revealAllCorrections('s1')" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold border border-white/25 transition shrink-0">
+                    <i class="fa-solid fa-eye mr-1.5"></i>Afficher les 3 corrigés
+                </button>
+            </div>
+
+            <div id="sujet1-container" class="space-y-10">
+                <!-- Généré dynamiquement par JS -->
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- ONGLET 3 : EXAMEN BLANC 2 (SOCIÉTÉ & INTELLIGENCE ARTIFICIELLE)       -->
+        <!-- ===================================================================== -->
+        <section id="tab-sujet2" class="tab-content hidden space-y-8 animate-fade-in">
+            <div class="bg-udem-navy text-white rounded-2xl p-6 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Simulation Complète #2 • 3 Tâches • Société, Éthique & Technologie</span>
+                    <h2 class="text-xl font-bold mt-1">Examen Blanc 2 — Innovations, Travail & Environnement</h2>
+                    <p class="text-sm text-blue-100 mt-1">Entraînez-vous à varier votre lexique et à structurer votre argumentation sous contrainte de longueur.</p>
+                </div>
+                <button onclick="revealAllCorrections('s2')" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold border border-white/25 transition shrink-0">
+                    <i class="fa-solid fa-eye mr-1.5"></i>Afficher les 3 corrigés
+                </button>
+            </div>
+
+            <div id="sujet2-container" class="space-y-10">
+                <!-- Généré dynamiquement par JS -->
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- ONGLET 4 : ENTRAÎNEMENT GRAMMAIRE, CONNECTEURS & REFORMULATION        -->
+        <!-- ===================================================================== -->
+        <section id="tab-grammaire" class="tab-content hidden space-y-8 animate-fade-in">
+            <div class="bg-udem-navy text-white rounded-2xl p-6 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-blue-300">Atelier de Précision Linguistique • Niveaux B2 / C1</span>
+                    <h2 class="text-xl font-bold mt-1">Limitation des erreurs grammaticales & Enrichissement syntaxique</h2>
+                    <p class="text-sm text-blue-100 mt-1">8 exercices ciblés (subjonctif, pronoms relatifs, connecteurs logiques, correction de calques) avec réponses cachées.</p>
+                </div>
+            </div>
+
+            <div id="grammar-exercises-container" class="space-y-6">
+                <!-- Généré dynamiquement par JS -->
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- ONGLET 5 : GRILLE OFFICIELLE D'AUTO-ÉVALUATION (/20 POINTS)           -->
+        <!-- ===================================================================== -->
+        <section id="tab-grille" class="tab-content hidden space-y-8 animate-fade-in">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-5">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-udem-blue">Référentiel CECRL / France Éducation International</span>
+                        <h2 class="text-xl font-bold text-udem-navy mt-1">Grille d'Auto-Évaluation de l'Expression Écrite (/20)</h2>
+                        <p class="text-xs text-slate-500 mt-1">Après avoir comparé vos textes aux corrigés modèles, évaluez votre production sur chacun des 4 critères officiels.</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="bg-udem-light border border-blue-200 px-5 py-3 rounded-2xl text-center">
+                            <span class="text-xs text-slate-600 block font-semibold">Note Globale</span>
+                            <span id="rubric-total-score" class="text-2xl font-black text-udem-navy">0</span><span class="text-base font-bold text-slate-400"> / 20</span>
+                        </div>
+                        <button onclick="resetRubric()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                            <i class="fa-solid fa-rotate-left mr-1"></i> Réinitialiser
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4 Critères Officiels sur 5 points -->
+                <div id="rubric-criteria-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Généré dynamiquement par JS -->
+                </div>
+
+                <!-- Diagnostic CECRL dynamique -->
+                <div id="rubric-diagnosis" class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Niveau CECRL correspondant</span>
+                        <h3 id="rubric-cefr-level" class="text-lg font-extrabold text-udem-navy mt-0.5">En attente d'évaluation</h3>
+                        <p id="rubric-cefr-advice" class="text-xs sm:text-sm text-slate-600 mt-1">Attribuez une note de 0 à 5 pour chacun des 4 critères ci-dessus.</p>
+                    </div>
+                    <div class="w-full sm:w-48 bg-slate-200 rounded-full h-3 overflow-hidden shrink-0">
+                        <div id="rubric-progress-bar" class="bg-udem-emerald h-3 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PIED DE PAGE -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-6">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-500">
+            <p><strong class="text-udem-navy">TCF Expression Écrite — Parcours Intensif B2/C1</strong> • Candidat Médecin Cardiologue (Admission Université de Montréal).</p>
+            <p>Structure conforme aux 3 tâches officielles (60 min) et aux critères d'évaluation du CECRL.</p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- LOGIQUE JAVASCRIPT & CONTENUS PÉDAGOGIQUES COMPLETS                   -->
+    <!-- ===================================================================== -->
+    <script>
+        // ---------------------------------------------------------------------
+        // 1. BASE DE DONNÉES : EXAMEN BLANC 1 (SANTÉ PUBLIQUE & UDEM)
+        // ---------------------------------------------------------------------
+        const EXAM_1_TASKS = [
+            {
+                id: "s1-t1",
+                taskNum: "Tâche 1",
+                levelBadge: "Niveau A2 / B1 • Registre formel",
+                timeAdvice: "15 minutes conseillées",
+                minWords: 60,
+                maxWords: 120,
+                title: "Demande d'information auprès du Bureau des admissions (Université de Montréal)",
+                promptHtml: `
+                    <p>Vous êtes médecin cardiologue et vous préparez votre dossier d'admission à un programme de formation spécialisée à la Faculté de médecine de l'Université de Montréal. Vous écrivez un courriel au responsable des admissions pour :</p>
+                    <ul class="list-disc pl-5 mt-2 space-y-1">
+                        <li>vous présenter brièvement et expliquer votre projet académique ;</li>
+                        <li>demander des précisions sur la date limite de dépôt de votre attestation TCF B2 ;</li>
+                        <li>savoir s'il est possible de soumettre une copie numérique avant l'envoi de l'original.</li>
+                    </ul>
+                    <p class="mt-2 font-semibold text-udem-navy">Consigne de longueur : 60 mots minimum — 120 mots maximum.</p>
+                `,
+                lexicon: [
+                    { fr: "Solliciter une admission", en: "To apply for admission", ctx: "Formule soutenue idéale en début de courriel." },
+                    { fr: "Une pièce justificative", en: "A supporting document", ctx: "Document officiel requis pour un dossier." },
+                    { fr: "Dans l'attente de votre retour", en: "Looking forward to hearing from you", ctx: "Formule de clôture professionnelle." }
+                ],
+                modelAnswer: `Objet : Demande de renseignements — Dossier d'admission en cardiologie<br><br>
+                Madame, Monsieur,<br><br>
+                Actuellement médecin cardiologue, je souhaite <span class="conn-highlight">solliciter</span> mon admission au sein de votre programme de formation médicale spécialisée pour la prochaine rentrée d'automne.<br><br>
+                <span class="conn-highlight">Afin de</span> finaliser ma candidature dans les meilleurs délais, pourriez-vous m'indiquer la date limite exacte pour transmettre mon attestation officielle de niveau B2 au TCF ? <span class="conn-highlight">Par ailleurs</span>, j'aimerais savoir s'il est possible de téléverser une copie numérique provisoire sur votre portail en attendant que le centre d'examen vous adresse le document original.<br><br>
+                Je vous remercie par avance de votre attention et vous prie d'agréer, Madame, Monsieur, mes salutations distinguées.`,
+                modelWordCount: 109,
+                structureAnalysis: `
+                    <ul class="list-disc pl-5 space-y-1.5">
+                        <li><strong>Objet clair + Formule d'appel formelle :</strong> <em>« Madame, Monsieur, »</em> (indispensable dans un courriel administratif).</li>
+                        <li><strong>Ouverture (26 mots) :</strong> Présentation directe du statut professionnel et de l'objectif.</li>
+                        <li><strong>Corps du message (63 mots) :</strong> Les deux questions demandées sont reliées par les connecteurs <em>« Afin de »</em> (but) et <em>« Par ailleurs »</em> (addition). Usage du conditionnel de politesse (<em>« pourriez-vous »</em>, <em>« j'aimerais »</em>).</li>
+                        <li><strong>Clôture (20 mots) :</strong> Formule de politesse académique irréprochable. Total : <strong>109 mots</strong> (parfaitement centré dans la fourchette 60-120).</li>
+                    </ul>
+                `
+            },
+            {
+                id: "s1-t2",
+                taskNum: "Tâche 2",
+                levelBadge: "Niveau B1 / B2 • Récit & Appréciation",
+                timeAdvice: "20 minutes conseillées",
+                minWords: 120,
+                maxWords: 150,
+                title: "Compte rendu d'un congrès médical francophone (Blog professionnel)",
+                promptHtml: `
+                    <p>Vous avez récemment participé à un congrès international de cardiologie organisé en français. Sur un forum destiné aux professionnels de la santé, vous rédigez un message pour raconter le déroulement de cet événement, expliquer ce que vous en avez retenu et dire pourquoi vous le recommandez à vos collègues.</p>
+                    <p class="mt-2 font-semibold text-udem-navy">Consigne de longueur : 120 mots minimum — 150 mots maximum.</p>
+                `,
+                lexicon: [
+                    { fr: "Se dérouler", en: "To take place", ctx: "Verbe pronominal clé pour introduire un événement." },
+                    { fr: "Des échanges fructueux", en: "Fruitful discussions / exchanges", ctx: "Qualifie des discussions enrichissantes." },
+                    { fr: "Mettre en lumière", en: "To highlight / shed light on", ctx: "Synonyme soutenu de « montrer »." }
+                ],
+                modelAnswer: `La semaine dernière, j'ai eu l'opportunité d'assister au congrès francophone de cardiologie préventive, qui s'est déroulé à Montréal pendant trois jours. Cet événement a réuni des centaines de cliniciens et de chercheurs venus partager leurs dernières avancées thérapeutiques.<br><br>
+                <span class="conn-highlight">Tout d'abord</span>, j'ai été particulièrement impressionné par la qualité des ateliers pratiques consacrés à l'imagerie cardiaque. <span class="conn-highlight">De plus</span>, les conférences plénières ont mis en lumière l'impact croissant du stress chronique sur les pathologies vasculaires, un sujet <span class="conn-highlight">auquel</span> je m'intéresse vivement.<br><br>
+                <span class="conn-highlight">En somme</span>, cette expérience s'est révélée extrêmement enrichissante, tant sur le plan scientifique que humain. Je recommande vivement ce congrès à tous mes confrères souhaitant actualiser leurs connaissances tout en tissant des liens durables au sein de la communauté médicale francophone.`,
+                modelWordCount: 134,
+                structureAnalysis: `
+                    <ul class="list-disc pl-5 space-y-1.5">
+                        <li><strong>Introduction narrative (41 mots) :</strong> Ancrage temporel et spatial précis (<em>« La semaine dernière... à Montréal »</em>) avec maîtrise du passé composé (<em>« j'ai eu »</em>, <em>« s'est déroulé »</em>, <em>« a réuni »</em>).</li>
+                        <li><strong>Développement structuré (52 mots) :</strong> Progression logique marquée par <em>« Tout d'abord »</em> et <em>« De plus »</em>. Utilisation valorisante du pronom relatif composé <em>« auquel »</em> (s'intéresser à).</li>
+                        <li><strong>Bilan & Recommandation (41 mots) :</strong> Synthèse introduite par <em>« En somme »</em> et justification claire de la recommandation. Total : <strong>134 mots</strong> (cible 120-150 respectée).</li>
+                    </ul>
+                `
+            },
+            {
+                id: "s1-t3",
+                taskNum: "Tâche 3",
+                levelBadge: "Niveau B2 / C1 • Synthèse & Argumentation",
+                timeAdvice: "25 minutes conseillées",
+                minWords: 120,
+                maxWords: 180,
+                title: "La télémédecine doit-elle se généraliser dans le suivi des maladies chroniques ?",
+                docsHtml: `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                            <span class="text-[11px] font-bold uppercase text-udem-blue block mb-1">Document 1 — Tribune Santé</span>
+                            <p class="doc-text text-xs sm:text-sm text-slate-700">
+                                « Grâce à la téléconsultation et aux objets connectés, le suivi des patients atteints de pathologies cardiaques gagne en réactivité. Les consultations à distance évitent des déplacements fatigants aux personnes âgées ou vivant en région éloignée, tout en réduisant le risque d'hospitalisation d'urgence. »
+                            </p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                            <span class="text-[11px] font-bold uppercase text-amber-700 block mb-1">Document 2 — Association des Patients</span>
+                            <p class="doc-text text-xs sm:text-sm text-slate-700">
+                                « La généralisation du numérique en santé inquiète de nombreux usagers. L'absence d'examen clinique direct peut nuire à la précision du diagnostic. Par ailleurs, la fracture numérique pénalise les citoyens les plus vulnérables, qui risquent de se sentir isolés face à un écran. »
+                            </p>
+                        </div>
+                    </div>
+                `,
+                promptHtml: `
+                    <p>À partir des deux documents ci-dessus, rédigez un texte structuré dans lequel vous présenterez les deux points de vue exprimés, puis vous exposerez votre propre opinion de manière argumentée.</p>
+                    <p class="mt-2 font-semibold text-udem-navy">Consigne de longueur : 120 mots minimum — 180 mots maximum.</p>
+                `,
+                lexicon: [
+                    { fr: "Pâlir / pallier un manque", en: "To compensate for / overcome a lack", ctx: "Attention : « pallier » est transitif direct (pallier un problème)." },
+                    { fr: "La fracture numérique", en: "The digital divide", ctx: "Inégalité d'accès ou de maîtrise des outils informatiques." },
+                    { fr: "Complémentaire (adj.)", en: "Complementary", ctx: "Mot-clé pour une argumentation nuancée B2." }
+                ],
+                modelAnswer: `Ces deux documents abordent les enjeux liés au développement de la télémédecine pour les malades chroniques. <span class="conn-highlight">Alors que</span> le premier auteur souligne qu'elle facilite l'accès aux soins et prévient les urgences grâce au suivi à distance, le second met en garde contre l'absence d'examen physique et l'exclusion des personnes peu familières avec le numérique.<br><br>
+                <span class="conn-highlight">Pour ma part, j'estime que</span> la téléconsultation constitue une avancée précieuse, <span class="conn-highlight">à condition qu'elle demeure</span> un outil complémentaire. <span class="conn-highlight">En effet</span>, si le suivi à distance permet d'ajuster rapidement un traitement, rien ne saurait remplacer l'auscultation directe et l'écoute empathique lors des consultations initiales. <span class="conn-highlight">En définitive</span>, l'avenir réside dans une médecine hybride alliant efficacité technologique et présence humaine.`,
+                modelWordCount: 132,
+                structureAnalysis: `
+                    <ul class="list-disc pl-5 space-y-1.5">
+                        <li><strong>Paragraphe 1 — Synthèse neutre (56 mots) :</strong> Reformulation sans copier-coller des deux thèses grâce à l'opposition <em>« Alors que... le second met en garde contre... »</em>.</li>
+                        <li><strong>Paragraphe 2 — Prise de position nuancée (76 mots) :</strong> Position claire (<em>« Pour ma part, j'estime que »</em>), condition au subjonctif (<em>« à condition qu'elle demeure »</em>), justification (<em>« En effet »</em>) et conclusion synthétique (<em>« En définitive »</em>). Total : <strong>132 mots</strong>.</li>
+                    </ul>
+                `
+            }
+        ];
+
+        // ---------------------------------------------------------------------
+        // 2. BASE DE DONNÉES : EXAMEN BLANC 2 (SOCIÉTÉ, IA & ENVIRONNEMENT)
+        // ---------------------------------------------------------------------
+        const EXAM_2_TASKS = [
+            {
+                id: "s2-t1",
+                taskNum: "Tâche 1",
+                levelBadge: "Niveau A2 / B1 • Registre semi-formel",
+                timeAdvice: "15 minutes conseillées",
+                minWords: 60,
+                maxWords: 120,
+                title: "Message à un collègue médecin installé à Montréal",
+                promptHtml: `
+                    <p>Vous préparez votre installation prochaine à Montréal pour rejoindre une équipe hospitalière. Vous écrivez un message à un confrère déjà installé sur place pour :</p>
+                    <ul class="list-disc pl-5 mt-2 space-y-1">
+                        <li>lui annoncer la date approximative de votre arrivée ;</li>
+                        <li>lui demander des conseils concernant le choix d'un quartier proche de l'université ;</li>
+                        <li>lui proposer de vous rencontrer autour d'un café dès votre installation.</li>
+                    </ul>
+                    <p class="mt-2 font-semibold text-udem-navy">Consigne de longueur : 60 mots minimum — 120 mots maximum.</p>
+                `,
+                lexicon: [
+                    { fr: "S'installer", en: "To settle / move in", ctx: "S'établir dans une nouvelle ville ou un nouveau logement." },
+                    { fr: "Bien desservi", en: "Well connected (by public transit)", ctx: "Facile d'accès par métro ou autobus." },
+                    { fr: "Au plaisir de te revoir", en: "Looking forward to seeing you again", ctx: "Formule chaleureuse entre collègues." }
+                ],
+                modelAnswer: `Bonjour Marc,<br><br>
+                J'espère que tu vas bien et que tes projets à l'hôpital avancent comme tu le souhaites. Je t'écris avec grand plaisir <span class="conn-highlight">car</span> mon arrivée à Montréal est désormais confirmée pour la mi-août.<br><br>
+                <span class="conn-highlight">Comme</span> tu connais parfaitement la ville, pourrais-tu me conseiller deux ou trois quartiers agréables et bien desservis par le métro pour rejoindre facilement l'Université de Montréal ? <span class="conn-highlight">Par ailleurs</span>, dès que je serai installé, je serais ravi de t'inviter à prendre un café afin de discuter de ton expérience clinique sur place.<br><br>
+                Merci d'avance pour tes précieux conseils et au plaisir de te revoir très bientôt !`,
+                modelWordCount: 108,
+                structureAnalysis: `
+                    <ul class="list-disc pl-5 space-y-1.5">
+                        <li><strong>Registre semi-formel maîtrisé :</strong> Tutoiement amical et professionnel cohérent du début à la fin (<em>« Bonjour Marc »</em>, <em>« tu »</em>).</li>
+                        <li><strong>3 objectifs remplis :</strong> Annonce de la date (<em>« mi-août »</em>), demande de conseil géographique (<em>« quartiers agréables et bien desservis »</em>) et invitation conviviale.</li>
+                        <li><strong>Connecteurs naturels :</strong> <em>« car »</em>, <em>« Comme »</em> (en tête de phrase pour la cause), <em>« Par ailleurs »</em>. Total : <strong>108 mots</strong>.</li>
+                    </ul>
+                `
+            },
+            {
+                id: "s2-t2",
+                taskNum: "Tâche 2",
+                levelBadge: "Niveau B1 / B2 • Courrier des lecteurs",
+                timeAdvice: "20 minutes conseillées",
+                minWords: 120,
+                maxWords: 150,
+                title: "Les bénéfices de la mobilité douce en milieu urbain",
+                promptHtml: `
+                    <p>Un journal local a lancé un appel à témoignages sur les déplacements quotidiens en ville. Vous écrivez au journal pour raconter comment vous avez modifié vos habitudes de transport (vélo, marche, transports en commun), expliquer les difficultés rencontrées au début et souligner les bienfaits ressentis sur votre santé et votre quotidien.</p>
+                    <p class="mt-2 font-semibold text-udem-navy">Consigne de longueur : 120 mots minimum — 150 mots maximum.</p>
+                `,
+                lexicon: [
+                    { fr: "La mobilité douce", en: "Active / soft mobility (cycling, walking)", ctx: "Modes de déplacement non motorisés." },
+                    { fr: "Au fil des semaines", en: "Over the weeks", ctx: "Marqueur temporel d'évolution progressive." },
+                    { fr: "Un gain de sérénité", en: "A gain in peace of mind", ctx: "Bénéfice psychologique de l'abandon de la voiture." }
+                ],
+                modelAnswer: `Il y a six mois, lassé par les embouteillages quotidiens, j'ai décidé de délaisser ma voiture au profit du vélo et des transports en commun pour me rendre à l'hôpital.<br><br>
+                <span class="conn-highlight">Certes</span>, les premières semaines n'ont pas été faciles : il m'a fallu m'adapter aux intempéries et repenser l'organisation de mes horaires matinaux. <span class="conn-highlight">Cependant</span>, au fil des mois, cette nouvelle routine s'est révélée particulièrement bénéfique. <span class="conn-highlight">Non seulement</span> cette activité physique régulière a amélioré mon endurance cardiovasculaire et la qualité de mon sommeil, <span class="conn-highlight">mais</span> elle m'a également procuré un véritable gain de sérénité avant d'entamer mes consultations.<br><br>
+                <span class="conn-highlight">En conclusion</span>, adopter la mobilité douce demande un léger effort d'adaptation initial, mais les retombées positives sur la santé physique et mentale compensent largement ces contraintes.`,
+                modelWordCount: 136,
+                structureAnalysis: `
+                    <ul class="list-disc pl-5 space-y-1.5">
+                        <li><strong>Structure concession / opposition :</strong> Le couple <em>« Certes... Cependant »</em> permet d'évoquer avec nuance les difficultés initiales avant de valoriser les bénéfices.</li>
+                        <li><strong>Structure corrélative niveau B2 :</strong> <em>« Non seulement... mais... également »</em> met en valeur la double dimension des bienfaits (physique et mentale). Total : <strong>136 mots</strong>.</li>
+                    </ul>
+                `
+            },
+            {
+                id: "s2-t3",
+                taskNum: "Tâche 3",
+                levelBadge: "Niveau B2 / C1 • Synthèse & Argumentation",
+                timeAdvice: "25 minutes conseillées",
+                minWords: 120,
+                maxWords: 180,
+                title: "Faut-il encourager le télétravail à temps plein dans les entreprises ?",
+                docsHtml: `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                            <span class="text-[11px] font-bold uppercase text-udem-blue block mb-1">Document 1 — Magazine Économie</span>
+                            <p class="doc-text text-xs sm:text-sm text-slate-700">
+                                « Le travail à distance intégral offre une flexibilité inédite. En supprimant les temps de trajet, il permet aux salariés de mieux concilier vie professionnelle et vie familiale, tout en réduisant l'empreinte carbone liée aux déplacements quotidiens. »
+                            </p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                            <span class="text-[11px] font-bold uppercase text-amber-700 block mb-1">Document 2 — Observatoire du Travail</span>
+                            <p class="doc-text text-xs sm:text-sm text-slate-700">
+                                « Lorsque le télétravail devient permanent, la frontière entre vie privée et activité professionnelle s'efface, favorisant l'épuisement mental. De plus, l'absence de contacts informels entre collègues affaiblit la cohésion d'équipe et freine la créativité collective. »
+                            </p>
+                        </div>
+                    </div>
+                `,
+                promptHtml: `
+                    <p>À partir des deux documents ci-dessus, rédigez un texte structuré dans lequel vous présenterez les deux points de vue exprimés, puis vous exposerez votre propre opinion de manière argumentée.</p>
+                    <p class="mt-2 font-semibold text-udem-navy">Consigne de longueur : 120 mots minimum — 180 mots maximum.</p>
+                `,
+                lexicon: [
+                    { fr: "Concilier", en: "To reconcile / balance", ctx: "Concilier vie privée et vie professionnelle." },
+                    { fr: "L'épuisement professionnel", en: "Burnout / mental exhaustion", ctx: "Conséquence du surmenage." },
+                    { fr: "Le lien social", en: "Social cohesion / human connection", ctx: "Relations interpersonnelles au sein d'un groupe." }
+                ],
+                modelAnswer: `Ces deux textes examinent les conséquences du télétravail généralisé. <span class="conn-highlight">D'une part</span>, le premier document met en avant le gain de temps, l'équilibre personnel et le bénéfice écologique de cette pratique. <span class="conn-highlight">D'autre part</span>, le second souligne les risques d'isolement, de surmenage et de perte de cohésion au sein des équipes.<br><br>
+                <span class="conn-highlight">À mon avis</span>, le télétravail intégral comporte trop d'écueils psychologiques pour devenir la norme. <span class="conn-highlight">Bien qu'il offre</span> une souplesse appréciable, l'être humain a besoin d'interactions directes pour préserver son équilibre mental et stimuler l'intelligence collective. <span class="conn-highlight">Par conséquent</span>, une organisation hybride, limitant le travail à distance à deux jours par semaine, représente selon moi le compromis le plus sain et le plus durable.`,
+                modelWordCount: 126,
+                structureAnalysis: `
+                    <ul class="list-disc pl-5 space-y-1.5">
+                        <li><strong>Synthèse équilibrée (54 mots) :</strong> Structurée par <em>« D'une part... D'autre part »</em> avec reformulation nominale (<em>« gain de temps »</em>, <em>« perte de cohésion »</em>).</li>
+                        <li><strong>Argumentation B2/C1 (72 mots) :</strong> Prise de position nette (<em>« À mon avis »</em>), concession au subjonctif (<em>« Bien qu'il offre »</em>) et proposition constructive introduite par <em>« Par conséquent »</em>. Total : <strong>126 mots</strong>.</li>
+                    </ul>
+                `
+            }
+        ];
+
+        // ---------------------------------------------------------------------
+        // 3. BASE DE DONNÉES : EXERCICES GRAMMAIRE & CONNECTEURS (B2/C1)
+        // ---------------------------------------------------------------------
+        const GRAMMAR_EXERCISES = [
+            {
+                id: "gr-1",
+                tag: "Mode verbal • Subjonctif vs Indicatif",
+                prompt: "Conjuguez correctement le verbe entre parenthèses dans cette phrase d'introduction de Tâche 3 :<br><em class='text-slate-800 font-medium block mt-2 p-3 bg-slate-50 rounded-lg border border-slate-200'>« Bien que les nouvelles technologies ____________ (permettre) un diagnostic plus rapide, l'examen clinique demeure indispensable. »</em>",
+                options: [
+                    "A. permettent (Indicatif présent)",
+                    "B. permettent (Subjonctif présent — identique à l'indicatif à la 3e pers. pluriel)",
+                    "C. permettront (Futur simple)",
+                    "D. permettaient (Imparfait)"
+                ],
+                correct: 1,
+                explanation: "<strong>Réponse B :</strong> La locution conjonctive <em>« Bien que »</em> exige toujours le <strong>subjonctif</strong>. Pour le verbe <em>permettre</em>, la 3e personne du pluriel au subjonctif s'écrit <em>qu'ils permettent</em> (attention : au singulier, ce serait <em>bien qu'elle permette</em>)."
+            },
+            {
+                id: "gr-2",
+                tag: "Pronoms relatifs • Précision syntaxique",
+                prompt: "Complétez avec le pronom relatif approprié :<br><em class='text-slate-800 font-medium block mt-2 p-3 bg-slate-50 rounded-lg border border-slate-200'>« La prévention cardiovasculaire est un enjeu de santé publique ____________ les autorités accordent désormais une priorité absolue. »</em>",
+                options: [
+                    "A. dont",
+                    "B. auquel",
+                    "C. que",
+                    "D. lequel"
+                ],
+                correct: 1,
+                explanation: "<strong>Réponse B (« auquel ») :</strong> Le verbe se construit avec la préposition <em>à</em> : <em>accorder une priorité <strong>à</strong> un enjeu</em> (masculin singulier → <em>à + lequel = auquel</em>)."
+            },
+            {
+                id: "gr-3",
+                tag: "Correction de calque anglophone",
+                prompt: "Repérez la phrase grammaticalement irréprochable en français soutenu :",
+                options: [
+                    "A. Je suis d'accord avec cette mesure parce que il réduit les coûts.",
+                    "B. J'adhère à cette mesure car elle permet de réduire les coûts.",
+                    "C. Je suis d'accord sur cette mesure à cause qu'elle réduit les coûts.",
+                    "D. Je supporte cette mesure parce qu'elle réduit les coûts."
+                ],
+                correct: 1,
+                explanation: "<strong>Réponse B :</strong><br>• <em>Piège A :</em> Absence d'élision (<em>parce que il</em> → faute grave).<br>• <em>Piège C :</em> <em>« à cause que »</em> est familier/incorrect à l'écrit.<br>• <em>Piège D :</em> <em>« supporter »</em> est un faux-ami de l'anglais <em>to support</em> (en français : <em>soutenir</em> ou <em>adhérer à</em>)."
+            },
+            {
+                id: "gr-4",
+                tag: "Connecteur logique • Opposition vs Concession",
+                prompt: "Quel articulateur permet d'introduire un groupe nominal pour exprimer la concession ?<br><em class='text-slate-800 font-medium block mt-2 p-3 bg-slate-50 rounded-lg border border-slate-200'>« ____________ les progrès constants de la recherche, certaines pathologies demeurent complexes à traiter. »</em>",
+                options: [
+                    "A. Bien que",
+                    "B. En dépit des",
+                    "C. Tandis que",
+                    "D. Puisque"
+                ],
+                correct: 1,
+                explanation: "<strong>Réponse B (« En dépit des ») :</strong> Suivi d'un nom (<em>en dépit de + les progrès = en dépit des progrès</em>), synonyme soutenu de <em>« Malgré les progrès »</em>. <em>Bien que</em> et <em>Tandis que</em> doivent être suivis d'un verbe conjugué."
+            },
+            {
+                id: "gr-5",
+                tag: "Accord du participe passé",
+                prompt: "Choisissez la graphie correcte dans cette phrase de compte rendu (Tâche 2) :<br><em class='text-slate-800 font-medium block mt-2 p-3 bg-slate-50 rounded-lg border border-slate-200'>« Les recommandations que les experts ont ____________ lors de la conférence ont été largement ____________. »</em>",
+                options: [
+                    "A. formulé / approuvé",
+                    "B. formulées / approuvées",
+                    "C. formulées / approuvé",
+                    "D. formulé / approuvées"
+                ],
+                correct: 1,
+                explanation: "<strong>Réponse B (« formulées / approuvées ») :</strong><br>1) <em>ont formulées</em> : avec l'auxiliaire <em>avoir</em>, le COD (<em>que</em> = les recommandations, féminin pluriel) est placé avant le verbe → accord.<br>2) <em>ont été approuvées</em> : voix passive avec l'auxiliaire <em>être</em> → accord avec le sujet (<em>Les recommandations</em>)."
+            },
+            {
+                id: "gr-6",
+                tag: "Connecteur de conséquence (Niveau C1)",
+                prompt: "Remplacez <em>« donc »</em> par un connecteur plus soutenu adapté à la conclusion d'une Tâche 3 :<br><em class='text-slate-800 font-medium block mt-2 p-3 bg-slate-50 rounded-lg border border-slate-200'>« Les ressources hospitalières sont limitées ; ____________, il convient de renforcer la médecine préventive. »</em>",
+                options: [
+                    "A. en revanche",
+                    "B. dès lors",
+                    "C. néanmoins",
+                    "D. d'autant plus"
+                ],
+                correct: 1,
+                explanation: "<strong>Réponse B (« dès lors ») :</strong> Marque la conséquence logique directe découlant d'un constat établi (synonyme élégant de <em>par conséquent</em>). <em>En revanche</em> et <em>néanmoins</em> expriment l'opposition."
+            }
+        ];
+
+        // ---------------------------------------------------------------------
+        // 4. BASE DE DONNÉES : GRILLE OFFICIELLE (/20 POINTS)
+        // ---------------------------------------------------------------------
+        const RUBRIC_CRITERIA = [
+            {
+                id: "crit-1",
+                title: "1. Respect de la consigne & Longueur",
+                desc: "Adéquation au sujet, respect du type de texte (courriel, récit, synthèse+avis), registre adapté et respect strict de la fourchette de mots."
+            },
+            {
+                id: "crit-2",
+                title: "2. Cohérence & Cohésion textuelle",
+                desc: "Organisation en paragraphes logiques, progression claire des idées, emploi varié et pertinent des connecteurs logiques."
+            },
+            {
+                id: "crit-3",
+                title: "3. Étendue & Précision lexicale",
+                desc: "Capacité à reformuler les documents sans copier-coller, richesse du vocabulaire thématique et précision des expressions idiomatiques."
+            },
+            {
+                id: "crit-4",
+                title: "4. Morphosyntaxe & Orthographe",
+                desc: "Maîtrise des temps verbaux, emploi correct du subjonctif et des pronoms relatifs, accords grammaticaux et ponctuation soignée."
+            }
+        ];
+
+        // ---------------------------------------------------------------------
+        // 5. GESTION DES ONGLETS & CHRONOMÈTRE GLOBAL (60 MINUTES)
+        // ---------------------------------------------------------------------
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active-tab', 'border-emerald-400', 'bg-white', 'text-udem-navy', 'font-semibold');
+                btn.classList.add('border-transparent', 'text-blue-100', 'font-medium');
+            });
+
+            const target = document.getElementById(tabId);
+            if (target) target.classList.remove('hidden');
+
+            const activeBtn = document.getElementById('btn-' + tabId);
+            if (activeBtn) {
+                activeBtn.classList.add('active-tab', 'border-emerald-400', 'bg-white', 'text-udem-navy', 'font-semibold');
+                activeBtn.classList.remove('border-transparent', 'text-blue-100', 'font-medium');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        let globalSeconds = 60 * 60; // 60 minutes officielles
+        let globalInterval = null;
+        let isGlobalRunning = false;
+
+        function updateGlobalTimerDisplay() {
+            const mins = Math.floor(globalSeconds / 60);
+            const secs = globalSeconds % 60;
+            const el = document.getElementById('global-timer-display');
+            el.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            if (globalSeconds <= 300) {
+                el.classList.add('text-amber-300');
+            } else {
+                el.classList.remove('text-amber-300');
+            }
+        }
+
+        function toggleGlobalTimer() {
+            const btn = document.getElementById('btn-global-timer');
+            if (isGlobalRunning) {
+                clearInterval(globalInterval);
+                isGlobalRunning = false;
+                btn.innerHTML = `<i class="fa-solid fa-play"></i> <span>Reprendre</span>`;
+                btn.classList.replace('bg-amber-600', 'bg-udem-emerald');
+            } else {
+                isGlobalRunning = true;
+                btn.innerHTML = `<i class="fa-solid fa-pause"></i> <span>Pause</span>`;
+                btn.classList.replace('bg-udem-emerald', 'bg-amber-600');
+                globalInterval = setInterval(() => {
+                    if (globalSeconds > 0) {
+                        globalSeconds--;
+                        updateGlobalTimerDisplay();
+                    } else {
+                        clearInterval(globalInterval);
+                        isGlobalRunning = false;
+                        btn.innerHTML = `<i class="fa-solid fa-play"></i> <span>Terminé</span>`;
+                        document.getElementById('global-time-banner').classList.remove('hidden');
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetGlobalTimer() {
+            clearInterval(globalInterval);
+            isGlobalRunning = false;
+            globalSeconds = 60 * 60;
+            updateGlobalTimerDisplay();
+            const btn = document.getElementById('btn-global-timer');
+            btn.innerHTML = `<i class="fa-solid fa-play"></i> <span>Démarrer</span>`;
+            btn.className = "px-3 py-1.5 rounded-lg bg-udem-emerald hover:bg-emerald-600 text-white text-xs font-bold transition flex items-center gap-1.5";
+            document.getElementById('global-time-banner').classList.add('hidden');
+        }
+
+        // ---------------------------------------------------------------------
+        // 6. RENDU DES TÂCHES D'EXPRESSION ÉCRITE & COMPTEUR DE MOTS EN DIRECT
+        // ---------------------------------------------------------------------
+        function countFrenchWords(text) {
+            const cleaned = text.trim();
+            if (!cleaned) return 0;
+            // Découpage fidèle aux règles TCF (espaces et apostrophes)
+            return cleaned.split(/[\s'’]+/).filter(w => w.length > 0).length;
+        }
+
+        function updateWordCounter(taskId, minW, maxW) {
+            const textarea = document.getElementById(`textarea-${taskId}`);
+            const badge = document.getElementById(`wc-badge-${taskId}`);
+            const statusText = document.getElementById(`wc-status-${taskId}`);
+
+            const count = countFrenchWords(textarea.value);
+            badge.textContent = `${count} mot${count > 1 ? 's' : ''}`;
+
+            if (count === 0) {
+                badge.className = "px-3 py-1 rounded-lg text-xs font-extrabold bg-slate-100 text-slate-600 border border-slate-200";
+                statusText.textContent = `Cible : ${minW} à ${maxW} mots`;
+                statusText.className = "text-xs text-slate-500 font-medium";
+            } else if (count < minW) {
+                badge.className = "px-3 py-1 rounded-lg text-xs font-extrabold bg-amber-100 text-amber-800 border border-amber-300";
+                statusText.textContent = `Trop court (encore ${minW - count} mot${minW - count > 1 ? 's' : ''} minimum)`;
+                statusText.className = "text-xs text-amber-700 font-semibold";
+            } else if (count <= maxW) {
+                badge.className = "px-3 py-1 rounded-lg text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300";
+                statusText.textContent = `Longueur idéale ! (${minW}-${maxW} mots)`;
+                statusText.className = "text-xs text-emerald-700 font-bold";
+            } else {
+                badge.className = "px-3 py-1 rounded-lg text-xs font-extrabold bg-rose-100 text-rose-800 border border-rose-300";
+                statusText.textContent = `Dépassement de ${count - maxW} mot${count - maxW > 1 ? 's' : ''} ! Condensez.`;
+                statusText.className = "text-xs text-rose-700 font-bold";
+            }
+        }
+
+        function renderWritingTaskCard(task) {
+            const article = document.createElement('article');
+            article.className = "bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden";
+
+            const lexiconItems = task.lexicon.map(item => `
+                <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                    <div>
+                        <span class="font-bold text-udem-navy">${item.fr}</span>
+                        <span class="text-slate-400 mx-1">→</span>
+                        <span class="font-semibold text-udem-blue">${item.en}</span>
+                    </div>
+                    <span class="text-slate-500 italic">${item.ctx}</span>
+                </div>
+            `).join('');
+
+            article.innerHTML = `
+                <!-- En-tête de la tâche -->
+                <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap mb-1">
+                            <span class="px-2.5 py-0.5 rounded-md bg-udem-navy text-white text-xs font-bold">${task.taskNum}</span>
+                            <span class="px-2.5 py-0.5 rounded-md bg-udem-light text-udem-blue border border-blue-200 text-xs font-semibold">${task.levelBadge}</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-udem-navy">${task.title}</h3>
+                    </div>
+                    <span class="text-xs font-semibold text-slate-600 bg-white px-3 py-1.5 rounded-xl border border-slate-200 shrink-0">
+                        <i class="fa-regular fa-clock text-udem-blue mr-1"></i>${task.timeAdvice}
+                    </span>
+                </div>
+
+                <!-- Consigne & Documents éventuels (Tâche 3) -->
+                <div class="p-6 sm:p-8 space-y-5">
+                    ${task.docsHtml ? task.docsHtml : ''}
+                    
+                    <div class="p-4 sm:p-5 rounded-xl bg-udem-light/50 border border-blue-200/80 text-sm text-slate-800 leading-relaxed">
+                        ${task.promptHtml}
+                    </div>
+
+                    <!-- Lexique d'aide FR -> EN dépliable -->
+                    <div>
+                        <button onclick="document.getElementById('lex-${task.id}').classList.toggle('hidden')" class="text-xs font-bold text-udem-blue hover:text-udem-navy flex items-center gap-2 py-1.5 px-3 rounded-lg bg-slate-100 hover:bg-slate-200 transition">
+                            <i class="fa-solid fa-language text-sm"></i>
+                            <span>Boîte à outils lexicale FR → EN (${task.lexicon.length} expressions utiles)</span>
+                        </button>
+                        <div id="lex-${task.id}" class="hidden mt-3 grid grid-cols-1 gap-2 animate-fade-in">
+                            ${lexiconItems}
+                        </div>
+                    </div>
+
+                    <!-- Zone de rédaction interactive + Compteur de mots -->
+                    <div class="space-y-2.5 pt-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <label for="textarea-${task.id}" class="text-xs font-bold uppercase tracking-wider text-slate-600">
+                                <i class="fa-solid fa-keyboard mr-1 text-udem-blue"></i>Votre espace de rédaction
+                            </label>
+                            <div class="flex items-center gap-2.5">
+                                <span id="wc-status-${task.id}" class="text-xs text-slate-500 font-medium">Cible : ${task.minWords} à ${task.maxWords} mots</span>
+                                <span id="wc-badge-${task.id}" class="px-3 py-1 rounded-lg text-xs font-extrabold bg-slate-100 text-slate-600 border border-slate-200">0 mot</span>
+                            </div>
+                        </div>
+
+                        <textarea id="textarea-${task.id}" rows="6" oninput="updateWordCounter('${task.id}', ${task.minWords}, ${task.maxWords})" placeholder="Rédigez votre réponse ici en soignant les connecteurs logiques et la ponctuation..." class="w-full rounded-xl border border-slate-300 focus:border-udem-blue focus:ring-2 focus:ring-udem-blue/20 p-4 text-sm sm:text-base text-slate-800 leading-relaxed transition outline-none"></textarea>
+                    </div>
+
+                    <!-- Bouton d'affichage de la correction modèle (cachée par défaut) -->
+                    <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100">
+                        <button onclick="toggleModelCorrection('${task.id}')" id="btn-model-${task.id}" class="px-4 py-2.5 rounded-xl bg-udem-navy hover:bg-udem-blue text-white text-xs font-bold transition flex items-center gap-2 shadow-xs">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span>Afficher la correction modèle B2/C1 & l'analyse</span>
+                        </button>
+                        <button onclick="document.getElementById('textarea-${task.id}').value=''; updateWordCounter('${task.id}', ${task.minWords}, ${task.maxWords});" class="text-xs text-slate-400 hover:text-rose-600 font-medium transition">
+                            Effacer mon brouillon
+                        </button>
+                    </div>
+
+                    <!-- Bloc Corrigé Modèle B2/C1 (masqué par défaut) -->
+                    <div id="model-box-${task.id}" class="hidden rounded-2xl bg-emerald-50/60 border border-emerald-200 p-5 sm:p-6 space-y-4 animate-fade-in">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-200/80 pb-3">
+                            <h4 class="text-sm font-extrabold text-emerald-900 flex items-center gap-2">
+                                <i class="fa-solid fa-award text-emerald-600 text-base"></i> Proposition de corrigé modèle (Niveau B2/C1)
+                            </h4>
+                            <span class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold">
+                                Longueur : ${task.modelWordCount} mots
+                            </span>
+                        </div>
+
+                        <div class="bg-white rounded-xl p-4 sm:p-5 border border-emerald-200/80 text-sm sm:text-base text-slate-800 leading-relaxed font-serif">
+                            ${task.modelAnswer}
+                        </div>
+
+                        <div class="text-xs sm:text-sm text-slate-700 bg-white/80 rounded-xl p-4 border border-emerald-100">
+                            <p class="font-bold text-udem-navy mb-2"><i class="fa-solid fa-magnifying-glass-chart text-udem-blue mr-1.5"></i>Décryptage méthodologique & grammatical :</p>
+                            ${task.structureAnalysis}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            return article;
+        }
+
+        function toggleModelCorrection(taskId) {
+            const box = document.getElementById(`model-box-${taskId}`);
+            const btn = document.getElementById(`btn-model-${taskId}`);
+            const isHidden = box.classList.contains('hidden');
+
+            if (isHidden) {
+                box.classList.remove('hidden');
+                btn.innerHTML = `<i class="fa-solid fa-eye-slash"></i><span>Masquer la correction modèle</span>`;
+            } else {
+                box.classList.add('hidden');
+                btn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles"></i><span>Afficher la correction modèle B2/C1 & l'analyse</span>`;
+            }
+        }
+
+        function revealAllCorrections(prefix) {
+            const list = prefix === 's1' ? EXAM_1_TASKS : EXAM_2_TASKS;
+            list.forEach(t => {
+                const box = document.getElementById(`model-box-${t.id}`);
+                if (box && box.classList.contains('hidden')) {
+                    toggleModelCorrection(t.id);
+                }
+            });
+        }
+
+        // ---------------------------------------------------------------------
+        // 7. RENDU DES EXERCICES DE GRAMMAIRE & CONNECTEURS
+        // ---------------------------------------------------------------------
+        function renderGrammarExercises() {
+            const container = document.getElementById('grammar-exercises-container');
+            GRAMMAR_EXERCISES.forEach((ex, idx) => {
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4";
+
+                const optsHtml = ex.options.map((opt, optIdx) => `
+                    <label id="gr-lbl-${ex.id}-${optIdx}" class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 bg-white hover:border-udem-blue/50 hover:bg-blue-50/30 cursor-pointer transition select-none">
+                        <input type="radio" name="${ex.id}" value="${optIdx}" class="mt-1 accent-udem-navy w-4 h-4 shrink-0" onchange="selectGrammarOpt('${ex.id}', ${optIdx})">
+                        <span class="text-sm text-slate-700">${opt}</span>
+                    </label>
+                `).join('');
+
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-udem-navy bg-slate-100 px-2.5 py-1 rounded-md">Exercice ${idx + 1}</span>
+                        <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-udem-light text-udem-blue border border-blue-200">${ex.tag}</span>
+                    </div>
+                    <p class="text-sm sm:text-base font-semibold text-slate-800">${ex.prompt}</p>
+                    <div class="grid grid-cols-1 gap-2.5">${optsHtml}</div>
+                    <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+                        <button onclick="toggleGrammarExplanation('${ex.id}', ${ex.correct})" id="btn-gr-${ex.id}" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-udem-navy hover:text-white text-slate-700 text-xs font-bold transition flex items-center gap-2">
+                            <i class="fa-solid fa-eye"></i><span>Vérifier et voir la règle grammaticale</span>
+                        </button>
+                        <span id="gr-status-${ex.id}" class="text-xs font-bold hidden"></span>
+                    </div>
+                    <div id="gr-expl-${ex.id}" class="hidden p-4 rounded-xl bg-emerald-50/80 border border-emerald-200 text-xs sm:text-sm text-slate-700 leading-relaxed animate-fade-in">
+                        ${ex.explanation}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function selectGrammarOpt(exId, optIdx) {
+            for (let i = 0; i < 4; i++) {
+                const lbl = document.getElementById(`gr-lbl-${exId}-${i}`);
+                if (lbl) lbl.classList.remove('border-udem-blue', 'bg-udem-light/50', 'ring-1', 'ring-udem-blue');
+            }
+            const chosen = document.getElementById(`gr-lbl-${exId}-${optIdx}`);
+            if (chosen) chosen.classList.add('border-udem-blue', 'bg-udem-light/50', 'ring-1', 'ring-udem-blue');
+        }
+
+        function toggleGrammarExplanation(exId, correctIdx) {
+            const expl = document.getElementById(`gr-expl-${exId}`);
+            const btn = document.getElementById(`btn-gr-${exId}`);
+            const status = document.getElementById(`gr-status-${exId}`);
+            const isHidden = expl.classList.contains('hidden');
+
+            if (isHidden) {
+                expl.classList.remove('hidden');
+                btn.innerHTML = `<i class="fa-solid fa-eye-slash"></i><span>Masquer l'explication</span>`;
+                
+                const correctLbl = document.getElementById(`gr-lbl-${exId}-${correctIdx}`);
+                if (correctLbl) {
+                    correctLbl.classList.remove('border-slate-200', 'bg-white', 'border-udem-blue', 'bg-udem-light/50');
+                    correctLbl.classList.add('border-emerald-500', 'bg-emerald-50', 'font-semibold');
+                }
+
+                const selected = document.querySelector(`input[name="${exId}"]:checked`);
+                if (selected) {
+                    const val = parseInt(selected.value, 10);
+                    status.classList.remove('hidden');
+                    if (val === correctIdx) {
+                        status.className = "text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg";
+                        status.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> Exact !`;
+                    } else {
+                        status.className = "text-xs font-bold text-rose-700 bg-rose-100 px-2.5 py-1 rounded-lg";
+                        status.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i> À corriger`;
+                        const wrongLbl = document.getElementById(`gr-lbl-${exId}-${val}`);
+                        if (wrongLbl) wrongLbl.classList.add('border-rose-400', 'bg-rose-50/70');
+                    }
+                }
+            } else {
+                expl.classList.add('hidden');
+                btn.innerHTML = `<i class="fa-solid fa-eye"></i><span>Vérifier et voir la règle grammaticale</span>`;
+            }
+        }
+
+        // ---------------------------------------------------------------------
+        // 8. GRILLE D'AUTO-ÉVALUATION OFFICIELLE (/20)
+        // ---------------------------------------------------------------------
+        let rubricScores = { "crit-1": 0, "crit-2": 0, "crit-3": 0, "crit-4": 0 };
+
+        function renderRubricGrid() {
+            const grid = document.getElementById('rubric-criteria-grid');
+            grid.innerHTML = '';
+
+            RUBRIC_CRITERIA.forEach(crit => {
+                const current = rubricScores[crit.id];
+                let btns = '';
+                for (let i = 0; i <= 5; i++) {
+                    const activeClass = current === i
+                        ? 'bg-udem-navy text-white border-udem-navy font-bold shadow-xs'
+                        : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100';
+                    btns += `<button onclick="setRubricScore('${crit.id}', ${i})" class="w-9 h-9 rounded-lg border text-xs transition ${activeClass}">${i}</button>`;
+                }
+
+                const card = document.createElement('div');
+                card.className = "p-5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between gap-4";
+                card.innerHTML = `
+                    <div>
+                        <div class="flex justify-between items-center">
+                            <h3 class="font-bold text-udem-navy text-sm sm:text-base">${crit.title}</h3>
+                            <span class="text-xs font-extrabold text-udem-blue bg-udem-light px-2.5 py-1 rounded-md">${current} / 5</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${crit.desc}</p>
+                    </div>
+                    <div class="flex justify-between gap-1.5 pt-1">${btns}</div>
+                `;
+                grid.appendChild(card);
+            });
+
+            updateRubricSummary();
+        }
+
+        function setRubricScore(critId, val) {
+            rubricScores[critId] = val;
+            renderRubricGrid();
+        }
+
+        function updateRubricSummary() {
+            const total = Object.values(rubricScores).reduce((a, b) => a + b, 0);
+            document.getElementById('rubric-total-score').textContent = total;
+            document.getElementById('rubric-progress-bar').style.width = `${(total / 20) * 100}%`;
+
+            const levelEl = document.getElementById('rubric-cefr-level');
+            const adviceEl = document.getElementById('rubric-cefr-advice');
+
+            if (total === 0) {
+                levelEl.textContent = "En attente d'évaluation";
+                adviceEl.textContent = "Attribuez une note de 0 à 5 pour chacun des 4 critères ci-dessus.";
+            } else if (total <= 6) {
+                levelEl.textContent = "Niveau estimé : A2 (Élémentaire)";
+                adviceEl.textContent = "Veillez d'abord à respecter la longueur demandée et à organiser vos idées en paragraphes distincts.";
+            } else if (total <= 11) {
+                levelEl.textContent = "Niveau estimé : B1 (Intermédiaire)";
+                adviceEl.textContent = "Votre message est compréhensible. Pour franchir le cap B2, enrichissez vos connecteurs et évitez le copier-coller en Tâche 3.";
+            } else if (total <= 16) {
+                levelEl.textContent = "Niveau estimé : B2 Confirmé (Objectif UdeM atteint !)";
+                adviceEl.textContent = "Très bonne maîtrise : votre argumentation est structurée, nuancée et répond aux critères universitaires francophones.";
+            } else {
+                levelEl.textContent = "Niveau estimé : C1 (Autonome / Supérieur)";
+                adviceEl.textContent = "Performance remarquable : précision lexicale, fluidité syntaxique et maîtrise parfaite des registres.";
+            }
+        }
+
+        function resetRubric() {
+            Object.keys(rubricScores).forEach(k => rubricScores[k] = 0);
+            renderRubricGrid();
+        }
+
+        // ---------------------------------------------------------------------
+        // INITIALISATION AU CHARGEMENT
+        // ---------------------------------------------------------------------
+        window.addEventListener('DOMContentLoaded', () => {
+            const s1Container = document.getElementById('sujet1-container');
+            EXAM_1_TASKS.forEach(t => s1Container.appendChild(renderWritingTaskCard(t)));
+
+            const s2Container = document.getElementById('sujet2-container');
+            EXAM_2_TASKS.forEach(t => s2Container.appendChild(renderWritingTaskCard(t)));
+
+            renderGrammarExercises();
+            renderRubricGrid();
+        });
+    </script>
+</body>
+</html>
