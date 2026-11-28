@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TCF Compréhension Écrite B2 | Parcours Intensif UdeM</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Merriweather pour les textes de lecture -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome pour les icônes académiques et médicales -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    },
+                    colors: {
+                        udem: {
+                            navy: '#002855',      // Bleu marine académique UdeM
+                            blue: '#0057AC',      // Bleu institutionnel
+                            light: '#EFF6FF',     // Bleu très pâle
+                            slate: '#334155',     // Gris ardoise
+                            bg: '#F8FAFC',        // Blanc cassé sobre
+                            emerald: '#059669',   // Vert émeraude succès
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Styles personnalisés pour les infobulles lexicales et transitions fluides */
+        body {
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        .reading-text {
+            font-family: 'Merriweather', serif;
+            line-height: 1.85;
+            color: #1E293B;
+        }
+        .vocab-term {
+            border-bottom: 2px dashed #0057AC;
+            background-color: #EFF6FF;
+            padding: 0 4px;
+            border-radius: 4px;
+            cursor: help;
+            position: relative;
+            font-weight: 500;
+            color: #002855;
+            transition: all 0.2s ease;
+        }
+        .vocab-term:hover, .vocab-term:focus {
+            background-color: #0057AC;
+            color: #FFFFFF;
+        }
+        /* Infobulle au survol */
+        .vocab-term::after {
+            content: attr(data-en);
+            position: absolute;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #0F172A;
+            color: #F8FAFC;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 500;
+            padding: 6px 10px;
+            border-radius: 6px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.15);
+            z-index: 30;
+        }
+        .vocab-term:hover::after, .vocab-term:focus::after {
+            opacity: 1;
+            transform: translateX(-50%) translateY(-2px);
+        }
+        /* Masquer la barre de défilement horizontale sur la navigation mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Animation douce pour l'apparition des corrections */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- EN-TÊTE INSTITUTIONNEL -->
+    <header class="bg-udem-navy text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-xl text-blue-200 shrink-0">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-xs font-semibold uppercase tracking-wider bg-udem-blue px-2.5 py-0.5 rounded-full text-blue-100">Objectif CECRL B2 / C1</span>
+                            <span class="text-xs text-blue-200 font-medium"><i class="fa-solid fa-graduation-cap mr-1"></i>Cap sur l'Université de Montréal</span>
+                        </div>
+                        <h1 class="text-lg sm:text-xl font-bold tracking-tight mt-0.5">TCF Compréhension Écrite — Préparation Intensive</h1>
+                    </div>
+                </div>
+                
+                <!-- Badge Profil Candidat -->
+                <div class="flex items-center gap-3 bg-white/10 px-3.5 py-2 rounded-xl border border-white/15 text-xs sm:text-sm self-start md:self-auto">
+                    <i class="fa-solid fa-user-doctor text-emerald-400 text-base"></i>
+                    <div>
+                        <p class="font-semibold text-white">Parcours Médical & Universitaire</p>
+                        <p class="text-blue-200 text-xs">4 Séances • 36 Questions • Stratégie TCF</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NAVIGATION PAR ONGLETS -->
+            <nav class="mt-4 -mb-4 flex space-x-1 overflow-x-auto no-scrollbar border-b border-white/15 pb-0" aria-label="Séances du programme">
+                <button onclick="switchTab('tab-methode')" id="btn-tab-methode" class="tab-btn active-tab whitespace-nowrap px-4 py-2.5 text-sm font-semibold rounded-t-xl border-b-2 border-emerald-400 bg-white text-udem-navy transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-compass"></i>
+                    <span>Programme & Méthode</span>
+                </button>
+                <button onclick="switchTab('tab-seance1')" id="btn-tab-seance1" class="tab-btn whitespace-nowrap px-4 py-2.5 text-sm font-medium rounded-t-xl border-b-2 border-transparent text-blue-100 hover:text-white hover:bg-white/10 transition-all flex items-center gap-2">
+                    <i class="fa-regular fa-newspaper"></i>
+                    <span>Séance 1 : Presse (B1/B2)</span>
+                </button>
+                <button onclick="switchTab('tab-seance2')" id="btn-tab-seance2" class="tab-btn whitespace-nowrap px-4 py-2.5 text-sm font-medium rounded-t-xl border-b-2 border-transparent text-blue-100 hover:text-white hover:bg-white/10 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-scale-balanced"></i>
+                    <span>Séance 2 : Argumentation (B2)</span>
+                </button>
+                <button onclick="switchTab('tab-seance3')" id="btn-tab-seance3" class="tab-btn whitespace-nowrap px-4 py-2.5 text-sm font-medium rounded-t-xl border-b-2 border-transparent text-blue-100 hover:text-white hover:bg-white/10 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-link"></i>
+                    <span>Séance 3 : Lexique & Connecteurs (B2/C1)</span>
+                </button>
+                <button onclick="switchTab('tab-seance4')" id="btn-tab-seance4" class="tab-btn whitespace-nowrap px-4 py-2.5 text-sm font-medium rounded-t-xl border-b-2 border-transparent text-blue-100 hover:text-white hover:bg-white/10 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-stopwatch"></i>
+                    <span>Séance 4 : Examen Blanc</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+
+        <!-- ===================================================================== -->
+        <!-- ONGLET 1 : PROGRAMME & MÉTHODE                                        -->
+        <!-- ===================================================================== -->
+        <section id="tab-methode" class="tab-content space-y-8 animate-fade-in">
+            
+            <!-- Mot du professeur de FLE -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col md:flex-row gap-5 items-start">
+                <div class="w-12 h-12 rounded-2xl bg-udem-light text-udem-blue flex items-center justify-center text-xl shrink-0">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                </div>
+                <div class="space-y-2">
+                    <h2 class="text-lg font-bold text-udem-navy">Feuille de route pédagogique — Objectif B2 (Université de Montréal)</h2>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Docteur, l'épreuve de compréhension écrite du TCF ne teste pas vos connaissances médicales, mais votre <strong>agilité de lecture analytique</strong> sous contrainte de temps. Au niveau B2, les textes abordent des sujets de société, de santé publique, d'éthique ou d'enseignement supérieur avec des nuances argumentatives fines. L'objectif de ce programme intensif est de neutraliser les <em>distracteurs</em> (pièges) en maîtrisant la reformulation et les articulateurs logiques.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Grille 2 colonnes : Méthode 5 étapes + Pièges classiques -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                
+                <!-- Méthode en 5 étapes -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                    <div class="flex items-center gap-2.5 mb-5">
+                        <span class="w-8 h-8 rounded-lg bg-udem-navy text-white flex items-center justify-center text-sm font-bold"><i class="fa-solid fa-list-ol"></i></span>
+                        <h3 class="text-base font-bold text-udem-navy">La Méthode TCF en 5 Étapes</h3>
+                    </div>
+                    <ol class="space-y-3.5 text-sm">
+                        <li class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+                            <span class="w-6 h-6 rounded-full bg-udem-blue text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                            <div>
+                                <strong class="text-slate-800 block">Lire la question AVANT le texte</strong>
+                                <span class="text-slate-600">Orientez votre lecture comme un diagnostic ciblé : sachez exactement quelle information vous cherchez.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+                            <span class="w-6 h-6 rounded-full bg-udem-blue text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                            <div>
+                                <strong class="text-slate-800 block">Repérer les mots-clés de la consigne</strong>
+                                <span class="text-slate-600">Identifiez le sujet, le verbe d'intention (<em>dénoncer, nuancer, recommander</em>) et les marqueurs de temps ou de restriction.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+                            <span class="w-6 h-6 rounded-full bg-udem-blue text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                            <div>
+                                <strong class="text-slate-800 block">Localiser la zone pertinente du document</strong>
+                                <span class="text-slate-600">Les questions suivent généralement l'ordre chronologique du texte (sauf les questions de titre ou d'intention globale).</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+                            <span class="w-6 h-6 rounded-full bg-udem-blue text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
+                            <div>
+                                <strong class="text-slate-800 block">Traquer la reformulation synonymique</strong>
+                                <span class="text-slate-600">La bonne réponse n'utilise presque jamais les mêmes mots que le texte : elle en traduit l'idée par des synonymes.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+                            <span class="w-6 h-6 rounded-full bg-udem-blue text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">5</span>
+                            <div>
+                                <strong class="text-slate-800 block">Procéder par élimination rigoureuse</strong>
+                                <span class="text-slate-600">Écartez systématiquement le hors-sujet, le contresens et l'extrapolation non vérifiable dans le texte.</span>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+
+                <!-- Les 5 Pièges classiques -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                    <div class="flex items-center gap-2.5 mb-5">
+                        <span class="w-8 h-8 rounded-lg bg-amber-600 text-white flex items-center justify-center text-sm font-bold"><i class="fa-solid fa-triangle-exclamation"></i></span>
+                        <h3 class="text-base font-bold text-udem-navy">Les 5 Pièges Classiques (Distracteurs)</h3>
+                    </div>
+                    <div class="space-y-3.5 text-sm">
+                        <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200/70">
+                            <div class="font-bold text-amber-900 flex items-center gap-2">
+                                <i class="fa-solid fa-clone text-amber-600"></i> 1. Le piège du « copier-coller » trompeur
+                            </div>
+                            <p class="text-slate-700 mt-1">La proposition reprend mot pour mot des termes du texte, mais inverse la relation logique ou en modifie le sens.</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200/70">
+                            <div class="font-bold text-amber-900 flex items-center gap-2">
+                                <i class="fa-solid fa-brain text-amber-600"></i> 2. La vérité extérieure (Extrapolation)
+                            </div>
+                            <p class="text-slate-700 mt-1">Une affirmation vraie dans la réalité médicale ou générale, mais <strong>absente du document</strong>. Fiez-vous uniquement au texte !</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200/70">
+                            <div class="font-bold text-amber-900 flex items-center gap-2">
+                                <i class="fa-solid fa-maximize text-amber-600"></i> 3. La généralisation abusive
+                            </div>
+                            <p class="text-slate-700 mt-1">Transformation d'une nuance (<em>« certains patients », « parfois »</em>) en vérité absolue (<em>« tous », « systématiquement »</em>).</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200/70">
+                            <div class="font-bold text-amber-900 flex items-center gap-2">
+                                <i class="fa-solid fa-shuffle text-amber-600"></i> 4. L'inversion de connecteur
+                            </div>
+                            <p class="text-slate-700 mt-1">Confondre la cause et la conséquence, ou transformer une concession (<em>bien que</em>) en opposition totale.</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200/70">
+                            <div class="font-bold text-amber-900 flex items-center gap-2">
+                                <i class="fa-solid fa-magnifying-glass-minus text-amber-600"></i> 5. Le détail pris pour l'idée principale
+                            </div>
+                            <p class="text-slate-700 mt-1">Sur les questions de titre ou de synthèse, un exemple ponctuel est proposé comme thème central.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tableau Interactif des Connecteurs Logiques -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+                    <div>
+                        <h3 class="text-base font-bold text-udem-navy flex items-center gap-2">
+                            <i class="fa-solid fa-diagram-project text-udem-blue"></i>
+                            Boîte à Outils : Les Connecteurs Logiques Indispensables (B2/C1)
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-1">Filtrez par relation logique pour réviser leurs nuances et exemples en contexte.</p>
+                    </div>
+                    <!-- Filtres rapides -->
+                    <div class="flex flex-wrap gap-1.5" id="connector-filters">
+                        <button onclick="filterConnectors('all')" class="conn-filter-btn active px-3 py-1.5 rounded-lg text-xs font-semibold bg-udem-navy text-white transition">Tous</button>
+                        <button onclick="filterConnectors('Cause')" class="conn-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Cause</button>
+                        <button onclick="filterConnectors('Conséquence')" class="conn-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Conséquence</button>
+                        <button onclick="filterConnectors('Opposition')" class="conn-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Opposition</button>
+                        <button onclick="filterConnectors('Concession')" class="conn-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Concession</button>
+                        <button onclick="filterConnectors('Addition')" class="conn-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Addition</button>
+                        <button onclick="filterConnectors('Illustration')" class="conn-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Illustration</button>
+                        <button onclick="filterConnectors('Conclusion')" class="conn-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Conclusion</button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                                <th class="py-3 px-4 font-bold">Relation logique</th>
+                                <th class="py-3 px-4 font-bold">Connecteurs clés (B1-C1)</th>
+                                <th class="py-3 px-4 font-bold">Équivalent Anglais</th>
+                                <th class="py-3 px-4 font-bold">Exemple en contexte</th>
+                            </tr>
+                        </thead>
+                        <tbody id="connectors-table-body" class="divide-y divide-slate-100">
+                            <!-- Rempli dynamiquement par JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Grille de Suivi Interactive de l'Élève (0/30) -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h3 class="text-base font-bold text-udem-navy flex items-center gap-2">
+                            <i class="fa-solid fa-chart-line text-udem-emerald"></i>
+                            Grille d'Auto-Évaluation & Suivi des Compétences
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-1">Évaluez votre maîtrise sur 5 pour chaque critère après vos séances (outil pédagogique interne).</p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="bg-udem-light border border-blue-200 px-4 py-2 rounded-xl text-right">
+                            <span class="text-xs text-slate-600 block font-medium">Score Global</span>
+                            <span id="global-tracker-score" class="text-xl font-extrabold text-udem-navy">0</span><span class="text-sm font-bold text-slate-500"> / 30</span>
+                        </div>
+                        <button onclick="resetTracker()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-rotate-left"></i> Réinitialiser
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="tracker-grid">
+                    <!-- Généré dynamiquement par JS -->
+                </div>
+
+                <!-- Barre de progression visuelle -->
+                <div class="mt-6">
+                    <div class="flex justify-between text-xs font-medium text-slate-500 mb-1.5">
+                        <span>Progression vers l'aisance B2</span>
+                        <span id="tracker-feedback">Sélectionnez vos niveaux ci-dessus pour suivre votre évolution.</span>
+                    </div>
+                    <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                        <div id="tracker-bar" class="bg-udem-emerald h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- ONGLET 2 : SÉANCE 1 - PRESSE & INFORMATION (B1/B2)                    -->
+        <!-- ===================================================================== -->
+        <section id="tab-seance1" class="tab-content hidden space-y-8 animate-fade-in">
+            <div class="bg-udem-navy text-white rounded-2xl p-6 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-blue-300">Séance 1 • 60 minutes • Niveaux B1 / B2</span>
+                    <h2 class="text-xl font-bold mt-1">Comprendre et repérer l'information essentielle</h2>
+                    <p class="text-sm text-blue-100 mt-1">Survolez ou touchez les mots surlignés en bleu dans les articles pour afficher leur traduction anglaise.</p>
+                </div>
+                <span class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-semibold border border-white/20 shrink-0">
+                    2 Documents • 8 Questions TCF
+                </span>
+            </div>
+
+            <div id="seance1-container" class="space-y-10">
+                <!-- Injecté par JS -->
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- ONGLET 3 : SÉANCE 2 - ARGUMENTATION & IMPLICITE (B2)                  -->
+        <!-- ===================================================================== -->
+        <section id="tab-seance2" class="tab-content hidden space-y-8 animate-fade-in">
+            <div class="bg-udem-navy text-white rounded-2xl p-6 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-blue-300">Séance 2 • 60 minutes • Niveau B2</span>
+                    <h2 class="text-xl font-bold mt-1">Analyser l'argumentation, le ton et l'implicite</h2>
+                    <p class="text-sm text-blue-100 mt-1">Identifiez la thèse de l'auteur, ses nuances et distinguez les faits objectifs des jugements de valeur.</p>
+                </div>
+                <span class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-semibold border border-white/20 shrink-0">
+                    2 Éditoriaux • 8 Questions TCF
+                </span>
+            </div>
+
+            <div id="seance2-container" class="space-y-10">
+                <!-- Injecté par JS -->
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- ONGLET 4 : SÉANCE 3 - LEXIQUE, CONNECTEURS & REFORMULATION (B2/C1)    -->
+        <!-- ===================================================================== -->
+        <section id="tab-seance3" class="tab-content hidden space-y-8 animate-fade-in">
+            <div class="bg-udem-navy text-white rounded-2xl p-6 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-blue-300">Séance 3 • 60 minutes • Niveaux B2 / C1</span>
+                    <h2 class="text-xl font-bold mt-1">Maîtrise lexicale, logique discursive et reformulation</h2>
+                    <p class="text-sm text-blue-100 mt-1">10 items ciblés pour déjouer les distracteurs lexicaux et maîtriser les équivalences sémantiques.</p>
+                </div>
+                <span class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-semibold border border-white/20 shrink-0">
+                    10 Questions Ciblées
+                </span>
+            </div>
+
+            <div id="seance3-container" class="space-y-6">
+                <!-- Injecté par JS -->
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- ONGLET 5 : SÉANCE 4 - EXAMEN BLANC CHRONOMÉTRÉ (B2/C1)                -->
+        <!-- ===================================================================== -->
+        <section id="tab-seance4" class="tab-content hidden space-y-8 animate-fade-in">
+            
+            <!-- Barre de contrôle du chronomètre -->
+            <div class="bg-white rounded-2xl p-5 shadow-md border-2 border-udem-navy/20 sticky top-24 z-30 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-udem-navy text-white flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-hourglass-half"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-udem-navy text-base">Simulation Officielle Chronométrée (15 min)</h2>
+                        <p class="text-xs text-slate-500">3 documents variés (UdeM, vulgarisation scientifique, tribune) • 10 questions (A2 → C1)</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
+                    <div id="exam-timer-display" class="font-mono text-2xl font-extrabold text-udem-navy bg-slate-100 px-4 py-2 rounded-xl border border-slate-200">
+                        15:00
+                    </div>
+                    <div class="flex gap-2">
+                        <button id="btn-start-timer" onclick="toggleTimer()" class="px-4 py-2.5 rounded-xl bg-udem-blue hover:bg-udem-navy text-white text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
+                            <i class="fa-solid fa-play"></i> <span>Démarrer</span>
+                        </button>
+                        <button onclick="resetExam()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition" title="Réinitialiser l'examen">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Boîte de message d'alerte temps écoulé (sans alert()) -->
+            <div id="exam-time-alert" class="hidden bg-amber-50 border-l-4 border-amber-500 p-4 rounded-xl text-amber-900 text-sm flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-bell text-amber-600 text-lg"></i>
+                    <span><strong>Temps imparti écoulé !</strong> En situation réelle d'examen TCF, la passation s'arrête ici. Validez vos réponses ci-dessous pour consulter votre bilan.</span>
+                </div>
+                <button onclick="document.getElementById('exam-time-alert').classList.add('hidden')" class="text-amber-700 hover:text-amber-900 font-bold px-2">✕</button>
+            </div>
+
+            <!-- Conteneur des documents et questions de l'examen blanc -->
+            <div id="seance4-container" class="space-y-10">
+                <!-- Injecté par JS -->
+            </div>
+
+            <!-- Panneau de validation finale de l'examen blanc -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 text-center space-y-4">
+                <h3 class="text-lg font-bold text-udem-navy">Terminer l'examen blanc et calculer le score</h3>
+                <p class="text-sm text-slate-600 max-w-xl mx-auto">Assurez-vous d'avoir sélectionné une option pour chacune des 10 questions avant de révéler le bilan global et les explications détaillées.</p>
+                <div class="flex justify-center gap-3 flex-wrap">
+                    <button onclick="gradeMockExam()" class="px-6 py-3 rounded-xl bg-udem-emerald hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition flex items-center gap-2">
+                        <i class="fa-solid fa-check-double"></i> Valider mes réponses et voir mon score
+                    </button>
+                    <button onclick="revealAllExamExplanations()" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+                        Afficher toutes les explications
+                    </button>
+                </div>
+
+                <!-- Résultat calculé de l'examen blanc -->
+                <div id="mock-exam-result" class="hidden mt-6 p-6 rounded-2xl bg-udem-light border border-blue-200 text-left animate-fade-in">
+                    <!-- Rempli par JS -->
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- PIED DE PAGE -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-6">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-500">
+            <p><strong class="text-udem-navy">TCF Préparation Intensive B2</strong> • Conçu sur mesure pour candidat médecin cardiologue (Admission Université de Montréal).</p>
+            <p>Méthodologie conforme aux descripteurs du CECRL et aux épreuves de France Éducation International.</p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- LOGIQUE APPLICATIVE & BASE DE DONNÉES PÉDAGOGIQUE (JAVASCRIPT)         -->
+    <!-- ===================================================================== -->
+    <script>
+        // ---------------------------------------------------------------------
+        // 1. DONNÉES : CONNECTEURS LOGIQUES
+        // ---------------------------------------------------------------------
+        const CONNECTORS_DATA = [
+            { relation: "Cause", terms: "puisque, car, étant donné que, du fait de, faute de", en: "since, because, given that, due to, for lack of", example: "Étant donné que la prévention réduit les hospitalisations, le programme est reconduit." },
+            { relation: "Conséquence", terms: "donc, ainsi, par conséquent, dès lors, de ce fait", en: "therefore, thus, consequently, hence", example: "Les urgences sont saturées ; par conséquent, la télémédecine est privilégiée." },
+            { relation: "Opposition", terms: "cependant, pourtant, en revanche, toutefois, à l'inverse", en: "however, yet, on the other hand, conversely", example: "Le traitement est efficace ; toutefois, ses effets secondaires restent surveillés." },
+            { relation: "Concession", terms: "bien que (+ subj.), certes... mais, malgré, en dépit de, quoi que", en: "although, admittedly... but, despite, in spite of", example: "Bien que les résultats soient encourageants, l'étude doit être élargie." },
+            { relation: "Addition", terms: "de plus, en outre, également, par ailleurs, qui plus est", en: "moreover, furthermore, also, besides", example: "En outre, l'Université de Montréal exige une attestation linguistique de niveau B2." },
+            { relation: "Illustration", terms: "notamment, par exemple, à titre d'exemple, tel que", en: "notably, for example, such as", example: "Plusieurs facteurs de risque sont ciblés, notamment la sédentarité et l'hypertension." },
+            { relation: "Conclusion", terms: "en somme, finalement, en définitive, au bout du compte", en: "in short, finally, ultimately, all in all", example: "En définitive, l'approche multidisciplinaire améliore le pronostic vital." }
+        ];
+
+        // ---------------------------------------------------------------------
+        // 2. DONNÉES : GRILLE DE SUIVI (6 COMPÉTENCES SUR 5 = 30 POINTS)
+        // ---------------------------------------------------------------------
+        const TRACKER_SKILLS = [
+            { id: "skill-1", label: "Compréhension globale", desc: "Saisir le thème et l'idée directrice" },
+            { id: "skill-2", label: "Compréhension détaillée", desc: "Localiser une information précise" },
+            { id: "skill-3", label: "Vocabulaire en contexte", desc: "Déduire le sens d'un mot inconnu" },
+            { id: "skill-4", label: "Inférences et implicite", desc: "Comprendre le ton et le non-dit" },
+            { id: "skill-5", label: "Reformulation & connecteurs", desc: "Maîtriser les relations logiques" },
+            { id: "skill-6", label: "Gestion du temps", desc: "Maintenir le rythme (1 min 30 / item)" }
+        ];
+
+        // ---------------------------------------------------------------------
+        // 3. DONNÉES : SÉANCE 1 (PRESSE & INFORMATION - B1/B2)
+        // ---------------------------------------------------------------------
+        const SEANCE_1_DOCS = [
+            {
+                id: "s1-doc1",
+                badge: "Article de presse • Santé publique (Québec) • Niveau B1/B2",
+                source: "La Presse Santé — Chronique Montréal, novembre 2026",
+                title: "Prévention cardiovasculaire : Montréal mise sur les « cliniques mobiles de proximité »",
+                textHtml: `
+                    <p class="mb-4">Face à l'augmentation constante des maladies chroniques dans les quartiers périphériques de la métropole québécoise, le réseau de la santé lance un projet pilote inédit. Dès cet automne, trois unités mobiles sillonneront les arrondissements les moins bien <span class="vocab-term" tabindex="0" data-en="served / covered (by services)">desservis</span> afin d'offrir un <span class="vocab-term" tabindex="0" data-en="screening">dépistage</span> gratuit de l'hypertension artérielle et du diabète de type 2.</p>
+                    <p class="mb-4">Selon les données de la Direction régionale de santé publique, près d'un adulte sur cinq ignore qu'il souffre d'hypertension, une pathologie souvent qualifiée de « tueur silencieux ». L'objectif de cette initiative n'est pas de remplacer le suivi assuré par les médecins de famille, mais plutôt de <span class="vocab-term" tabindex="0" data-en="to identify / detect">repérer</span> précocement les citoyens à risque et de les orienter rapidement vers une prise en charge adaptée.</p>
+                    <p>« Trop souvent, les patients consultent aux urgences lorsque des complications graves sont déjà installées », souligne la Dre Claire Tremblay, coordinatrice du programme. En réduisant les barrières géographiques et financières, les autorités espèrent <span class="vocab-term" tabindex="0" data-en="to relieve congestion">désengorger</span> les hôpitaux montréalais tout en sensibilisant la population aux habitudes de vie saines.</p>
+                `,
+                lexicon: [
+                    { fr: "Desservi (adj.)", en: "Served / provided with services", ctx: "Un quartier bien ou mal desservi par les transports ou les soins." },
+                    { fr: "Le dépistage (n.m.)", en: "Screening / early detection", ctx: "Examen systématique visant à détecter une maladie." },
+                    { fr: "Repérer (v.)", en: "To spot / identify / detect", ctx: "Identifier un patient à risque ou une information clé." },
+                    { fr: "Désengorger (v.)", en: "To relieve congestion / ease overcrowding", ctx: "Réduire l'affluence excessive dans les services d'urgence." }
+                ],
+                questions: [
+                    {
+                        id: "s1-q1",
+                        level: "B1",
+                        skill: "Compréhension globale",
+                        prompt: "Quel est l'objectif principal de ce nouveau dispositif mis en place à Montréal ?",
+                        options: [
+                            "A. Remplacer définitivement les médecins de famille dans les quartiers périphériques.",
+                            "B. Détecter tôt certaines pathologies chez les habitants éloignés des services de santé.",
+                            "C. Fermer les services d'urgence hospitaliers jugés trop coûteux pour la métropole.",
+                            "D. Obliger tous les adultes montréalais à passer un examen cardiaque annuel."
+                        ],
+                        correct: 1,
+                        explanation: "<strong>Réponse B :</strong> Le texte précise qu'il s'agit d'offrir un dépistage gratuit dans les quartiers moins bien desservis pour « repérer précocement les citoyens à risque ». <br>• <em>Piège A :</em> Contresens direct (« L'objectif n'est pas de remplacer... »). <br>• <em>Piège C & D :</em> Extrapolations absentes du texte."
+                    },
+                    {
+                        id: "s1-q2",
+                        level: "B1",
+                        skill: "Compréhension détaillée",
+                        prompt: "Que révèlent les statistiques mentionnées dans l'article concernant l'hypertension ?",
+                        options: [
+                            "A. Qu'elle touche exclusivement les personnes âgées de la région de Montréal.",
+                            "B. Que 20 % des adultes en sont atteints sans le savoir.",
+                            "C. Qu'elle est toujours accompagnée de symptômes douloureux immédiats.",
+                            "D. Que la majorité des patients refusent de consulter un spécialiste."
+                        ],
+                        correct: 1,
+                        explanation: "<strong>Réponse B :</strong> Reformulation mathématique et lexicale : « près d'un adulte sur cinq » (1/5 = 20 %) « ignore qu'il souffre d'hypertension » (« sans le savoir »). <br>• <em>Piège C :</em> Contradiction avec l'expression « tueur silencieux »."
+                    },
+                    {
+                        id: "s1-q3",
+                        level: "B2",
+                        skill: "Vocabulaire en contexte",
+                        prompt: "Dans le dernier paragraphe, que signifie l'expression « désengorger les hôpitaux » ?",
+                        options: [
+                            "A. Réduire la surcharge de patients dans les établissements hospitaliers.",
+                            "B. Augmenter le budget consacré à la construction de nouveaux hôpitaux.",
+                            "C. Transférer l'ensemble des chirurgiens vers des cliniques mobiles.",
+                            "D. Limiter l'accès aux soins gratuits pour les résidents de la banlieue."
+                        ],
+                        correct: 0,
+                        explanation: "<strong>Réponse A :</strong> « Désengorger » signifie supprimer l'encombrement, réduire l'affluence excessive (notamment aux urgences évoquées juste avant)."
+                    },
+                    {
+                        id: "s1-q4",
+                        level: "B2",
+                        skill: "Inférence & Logique",
+                        prompt: "Selon la Dre Claire Tremblay, pourquoi ce programme est-il nécessaire ?",
+                        options: [
+                            "A. Parce que les médicaments contre le diabète sont introuvables en pharmacie.",
+                            "B. Parce que les citoyens attendent souvent l'apparition de complications sévères avant de consulter.",
+                            "C. Parce que les médecins de famille refusent de recevoir de nouveaux patients.",
+                            "D. Parce que les cliniques mobiles permettent d'opérer les patients sur place."
+                        ],
+                        correct: 1,
+                        explanation: "<strong>Réponse B :</strong> Citation directe reformulée : « les patients consultent aux urgences lorsque des complications graves sont déjà installées ». Le programme agit donc en amont."
+                    }
+                ]
+            },
+            {
+                id: "s1-doc2",
+                badge: "Article de presse • Urbanisme & Environnement • Niveau B2",
+                source: "Le Devoir — Cahier Société & Climat",
+                title: "Végétaliser les villes : un remède prouvé contre les îlots de chaleur urbains",
+                textHtml: `
+                    <p class="mb-4">À mesure que les épisodes de canicule s'intensifient en été, l'asphalte et le béton des grandes agglomérations emmagasinent la chaleur, créant des écarts de température pouvant atteindre 7 °C entre le centre-ville et les zones rurales voisines. Pour contrer ce phénomène d'« îlots de chaleur », plusieurs municipalités francophones accélèrent la <span class="vocab-term" tabindex="0" data-en="greening / planting vegetation">végétalisation</span> de leurs rues et le <span class="vocab-term" tabindex="0" data-en="unpaving / removing asphalt">débitumage</span> des cours d'école.</p>
+                    <p class="mb-4">Au-delà du simple confort thermique, les bénéfices sanitaires sont désormais largement documentés. Une étude récente démontre que l'augmentation de la <span class="vocab-term" tabindex="0" data-en="tree canopy">canopée</span> urbaine diminue significativement la mortalité liée au stress thermique chez les personnes vulnérables, notamment celles atteintes de troubles cardiaques ou respiratoires.</p>
+                    <p><span class="vocab-term" tabindex="0" data-en="However / Nevertheless">Toutefois</span>, les urbanistes mettent en garde contre une approche purement esthétique : planter des arbres sans assurer leur entretien ni diversifier les essences expose les villes à des échecs écologiques coûteux.</p>
+                `,
+                lexicon: [
+                    { fr: "La végétalisation (n.f.)", en: "Greening / urban planting", ctx: "Action d'introduire des plantes et des arbres en milieu urbain." },
+                    { fr: "Le débitumage (n.m.)", en: "Unpaving / asphalt removal", ctx: "Action de retirer le bitume (l'asphalte) pour rendre le sol perméable." },
+                    { fr: "La canopée (n.f.)", en: "Tree canopy", ctx: "L'étage supérieur des arbres qui procure de l'ombre." },
+                    { fr: "Toutefois (adv.)", en: "However / nevertheless", ctx: "Connecteur d'opposition introduisant une réserve ou une nuance." }
+                ],
+                questions: [
+                    {
+                        id: "s1-q5",
+                        level: "B1",
+                        skill: "Compréhension détaillée",
+                        prompt: "Quelle est la cause principale des « îlots de chaleur » évoquée dans le premier paragraphe ?",
+                        options: [
+                            "A. La présence excessive de parcs et de cours d'école dans les centres-villes.",
+                            "B. La capacité des matériaux urbains comme le béton à retenir la chaleur.",
+                            "C. Le manque de ventilation dans les immeubles résidentiels anciens.",
+                            "D. La disparition complète des zones rurales autour des grandes villes."
+                        ],
+                        correct: 1,
+                        explanation: "<strong>Réponse B :</strong> Le texte indique que « l'asphalte et le béton [...] emmagasinent la chaleur ». « Emmagasiner » est ici reformulé par « retenir »."
+                    },
+                    {
+                        id: "s1-q6",
+                        level: "B2",
+                        skill: "Reformulation",
+                        prompt: "Quel lien l'article établit-il entre les arbres en ville et la santé publique ?",
+                        options: [
+                            "A. La présence d'arbres aggrave les allergies respiratoires en période de canicule.",
+                            "B. Le couvert végétal réduit les risques de décès chez les citoyens fragiles lors de fortes chaleurs.",
+                            "C. Les espaces verts permettent uniquement d'améliorer le bien-être psychologique des habitants.",
+                            "D. Les études scientifiques peinent encore à prouver l'utilité médicale des parcs urbains."
+                        ],
+                        correct: 1,
+                        explanation: "<strong>Réponse B :</strong> Reformulation exacte du 2e paragraphe : « l'augmentation de la canopée urbaine diminue significativement la mortalité liée au stress thermique chez les personnes vulnérables »."
+                    },
+                    {
+                        id: "s1-q7",
+                        level: "B2",
+                        skill: "Connecteurs & Nuance",
+                        prompt: "Quelle mise en garde les urbanistes formulent-ils à la fin de l'article ?",
+                        options: [
+                            "A. Il faut éviter de planter des arbres dans les cours d'école.",
+                            "B. Il ne suffit pas de planter des arbres pour décorer ; il faut planifier leur suivi et leur variété.",
+                            "C. Le débitumage des rues coûte beaucoup plus cher que la climatisation des bâtiments.",
+                            "D. Les municipalités devraient cesser immédiatement leurs projets de végétalisation."
+                        ],
+                        correct: 1,
+                        explanation: "<strong>Réponse B :</strong> Le connecteur « Toutefois » introduit la nuance : il faut éviter « une approche purement esthétique » et assurer « leur entretien » ainsi que « diversifier les essences » (variété)."
+                    },
+                    {
+                        id: "s1-q8",
+                        level: "B2",
+                        skill: "Compréhension globale",
+                        prompt: "Quel autre titre résumerait le mieux l'ensemble de ce document ?",
+                        options: [
+                            "A. Les dangers économiques de la rénovation des écoles",
+                            "B. L'aménagement vert des villes : un enjeu sanitaire sous conditions",
+                            "C. Pourquoi les citadins quittent les métropoles en été",
+                            "D. L'interdiction prochaine du béton dans les constructions neuves"
+                        ],
+                        correct: 1,
+                        explanation: "<strong>Réponse B :</strong> Ce titre englobe à la fois les bénéfices pour la santé (paragraphe 2) et les conditions de réussite technique soulignées par les urbanistes (paragraphe 3)."
+                    }
+                ]
+            }
+        ];
+
+        // ---------------------------------------------------------------------
+        // 4. DONNÉES : SÉANCE 2 (ARGUMENTATION & IMPLICITE - B2)
+        // ---------------------------------------------------------------------
+        const SEANCE_2_DOCS = [
+            {
+                id: "s2-doc1",
+                badge: "Éditorial • Éthique médicale & Technologie • Niveau B2",
+                source: "Revue Médicale Francophone — Tribune libre",
+                title: "L'intelligence artificielle au chevet du patient : outil d'aide ou mirage technologique ?",
+                textHtml: `
+                    <p class="mb-4">L'irruption des algorithmes d'intelligence artificielle dans l'analyse des électrocardiogrammes et de l'imagerie médicale suscite un enthousiasme presque <span class="vocab-term" tabindex="0" data-en="unanimous">unanime</span>. Capables de traiter des milliers de données en quelques fractions de seconde, ces outils promettent d'affiner le diagnostic et de libérer du temps clinique. <span class="vocab-term" tabindex="0" data-en="Admittedly / Certainly">Certes</span>, ignorer un tel progrès serait faire preuve d'un conservatisme stérile.</p>
+                    <p class="mb-4">Pour autant, céder à la fascination technologique comporte un écueil majeur : celui de réduire la pratique médicale à une simple équation statistique. Un algorithme, aussi performant soit-il, ne perçoit ni l'angoisse dans le regard d'un patient, ni le contexte socio-familial qui conditionne pourtant l'observance d'un traitement. Par ailleurs, la question de la responsabilité juridique en cas d'erreur algorithmique demeure largement <span class="vocab-term" tabindex="0" data-en="unresolved / pending">en suspens</span>.</p>
+                    <p>En définitive, l'intelligence artificielle doit rester un <span class="vocab-term" tabindex="0" data-en="assistant / auxiliary">auxiliaire</span> éclairé au service du jugement clinique, et non un substitut à la relation humaine qui fonde l'acte de soigner.</p>
+                `,
+                lexicon: [
+                    { fr: "Unanime (adj.)", en: "Unanimous", ctx: "Qui recueille l'accord de tous." },
+                    { fr: "Certes... pour autant", en: "Admittedly... nevertheless / even so", ctx: "Structure concessive classique de l'argumentation B2." },
+                    { fr: "Un écueil (n.m.)", en: "A pitfall / obstacle / trap", ctx: "Un danger ou une difficulté à éviter." },
+                    { fr: "En suspens (loc.)", en: "Unresolved / pending", ctx: "Qui attend encore une décision ou une réponse." },
+                    { fr: "Un auxiliaire (n.m.)", en: "An assistant / aid", ctx: "Ce qui apporte une aide secondaire sans remplacer l'acteur principal." }
+                ],
+                questions: [
+                    {
+                        id: "s2-q1",
+                        level: "B2",
+                        skill: "Identifier la thèse",
+                        prompt: "Quelle est la position globale de l'auteur vis-à-vis de l'intelligence artificielle en médecine ?",
+                        options: [
+                            "A. Il s'oppose fermement à son utilisation dans les hôpitaux.",
+                            "B. Il estime qu'elle doit compléter l'expertise humaine sans jamais la remplacer.",
+                            "C. Il affirme qu'elle résout déjà tous les problèmes juridiques liés aux erreurs médicales.",
+                            "D. Il pense que les médecins devraient désormais se fier uniquement aux statistiques."
+                        ],
+                        correct: 1,
+                        explanation: "<strong>Réponse B :</strong> La thèse est clairement synthétisée dans la conclusion : l'IA doit rester « un auxiliaire éclairé au service du jugement clinique, et non un substitut »."
+                    },
+                    {
+                        id: "s2-q2",
+                        level: "B2",
+                        skill: "Ton & Implicite",
+                        prompt: "Quel est le ton dominant de cet éditorial ?",
+                        options: [
+                            "A. Catégorique et hostile",
+                            "B. Nuancé et vigilant",
+                            "C. Ironique et moqueur",
+                            "D. Enthousiaste et naïf"
+                        ],
+                        correct: 1,
+                        explanation: "<strong>Réponse B :</strong> L'auteur reconnaît d'abord les mérites de l'IA (« Certes, ignorer un tel progrès... ») avant d'en souligner les limites éthiques et humaines (« Pour autant... »). C'est un ton nuancé et vigilant."
+                    },
+                    {
+                        id: "s2-q3",
+                        level: "B2",
+                        skill: "Argumentation",
+                        prompt: "Selon l'auteur, quelle limite fondamentale caractérise les algorithmes médicaux ?",
+                        options: [
+                            "A. Ils sont beaucoup plus lents que les médecins pour lire un électrocardiogramme.",
+                            "B. Ils sont incapables d'appréhender la dimension psychologique et sociale du malade.",
+                            "C. Ils coûtent trop cher aux patients qui ne disposent pas d'assurance privée.",
+                            "D. Ils refusent de partager leurs données avec les équipes chirurgicales."
+                        ],
+                        correct: 1,
+                        explanation: "<strong>Réponse B :</strong> Reformulation de « ne perçoit ni l'angoisse dans le regard d'un patient, ni le contexte socio-familial »."
+                    },
+                    {
+                        id: "s2-q4",
+                        level: "B2",
+                        skill: "Faits vs Opinions",
+                        prompt: "Parmi ces affirmations tirées du texte, laquelle relève d'un fait constaté plutôt que d'une opinion ?",
+                        options: [
+                            "A. Céder à la fascination technologique réduit la médecine à une équation.",
+                            "B. Ignorer les progrès de l'IA serait faire preuve d'un conservatisme stérile.",
+                            "C. Le cadre juridique entourant les erreurs des algorithmes n'est pas encore tranché.",
+                            "D. La relation humaine est le seul élément qui fonde l'acte de soigner."
+                        ],
+                        correct: 2,
+                        explanation: "<strong>Réponse C :</strong> « La question de la responsabilité juridique [...] demeure largement en suspens » décrit une réalité juridique objective, contrairement aux jugements de valeur des propositions A, B et D."
+                    }
+                ]
+            },
+            {
+                id: "s2-doc2",
+                badge: "Tribune • Enseignement supérieur & Recherche • Niveau B2",
+                source: "Cahiers Universitaires — Débat Académique",
+                title: "L'internationalisation des universités francophones : une richesse sous tension",
+                textHtml: `
+                    <p class="mb-4">Accueillir des chercheurs et des étudiants venus des quatre coins du globe constitue aujourd'hui un marqueur d'excellence pour les grandes universités francophones, notamment au Canada et en Europe. Cette <span class="vocab-term" tabindex="0" data-en="cross-fertilization / mixing">émulation</span> intellectuelle favorise l'émergence de projets scientifiques novateurs et renforce le rayonnement de la recherche en langue française.</p>
+                    <p class="mb-4"><span class="vocab-term" tabindex="0" data-en="Nevertheless / Yet">Néanmoins</span>, derrière les discours officiels célébrant la mobilité internationale se cachent parfois des obstacles administratifs <span class="vocab-term" tabindex="0" data-en="daunting / discouraging">rebutants</span>. Entre les délais de délivrance des permis d'études, la complexité de la reconnaissance des diplômes étrangers et la pénurie de logements abordables, nombreux sont les candidats qualifiés qui voient leur parcours semé d'embûches.</p>
+                    <p>Si les établissements souhaitent véritablement attirer les meilleurs talents internationaux, il leur faudra désormais <span class="vocab-term" tabindex="0" data-en="to match / align">arrimer</span> leurs ambitions académiques à un accompagnement concret et humain dès l'arrivée des candidats.</p>
+                `,
+                lexicon: [
+                    { fr: "L'émulation (n.f.)", en: "Stimulation / healthy competition", ctx: "Sentiment qui pousse à se surpasser au contact des autres." },
+                    { fr: "Rebutant (adj.)", en: "Daunting / off-putting / discouraging", ctx: "Qui décourage par sa difficulté ou son aspect rébarbatif." },
+                    { fr: "Semé d'embûches (loc.)", en: "Fraught with pitfalls / full of obstacles", ctx: "Rempli de difficultés imprévues." },
+                    { fr: "Arrimer (v. — québécisme courant)", en: "To align / link / coordinate", ctx: "Associer étroitement deux éléments pour qu'ils fonctionnent ensemble." }
+                ],
+                questions: [
+                    {
+                        id: "s2-q5",
+                        level: "B2",
+                        skill: "Idée principale",
+                        prompt: "Quel paradoxe l'auteur met-il en évidence dans cette tribune ?",
+                        options: [
+                            "A. Les universités francophones refusent désormais d'accueillir des chercheurs étrangers.",
+                            "B. La volonté d'attirer des talents internationaux se heurte à des lourdeurs administratives et matérielles.",
+                            "C. Les étudiants étrangers préfèrent étudier uniquement dans des universités anglophones.",
+                            "D. La recherche scientifique en français n'a plus besoin de collaborations internationales."
+                        ],
+                        correct: 1,
+                        explanation: "<strong>Réponse B :</strong> Opposition entre le 1er paragraphe (ambition d'accueil et rayonnement) et le 2e paragraphe (« Néanmoins, derrière les discours officiels [...] se cachent des obstacles administratifs rebutants »)."
+                    },
+                    {
+                        id: "s2-q6",
+                        level: "B2",
+                        skill: "Compréhension détaillée",
+                        prompt: "Lequel de ces problèmes N'EST PAS mentionné parmi les difficultés rencontrées par les candidats ?",
+                        options: [
+                            "A. L'attente liée à l'obtention des autorisations d'études.",
+                            "B. Les démarches compliquées pour faire valider leurs diplômes antérieurs.",
+                            "C. La difficulté à trouver un hébergement à un prix raisonnable.",
+                            "D. L'absence totale de laboratoires équipés dans les universités."
+                        ],
+                        correct: 3,
+                        explanation: "<strong>Réponse D :</strong> Les points A (délais de permis), B (reconnaissance des diplômes) et C (pénurie de logements abordables) sont explicitement cités. Le manque d'équipements n'est pas évoqué."
+                    },
+                    {
+                        id: "s2-q7",
+                        level: "B2",
+                        skill: "Implicite",
+                        prompt: "Que sous-entend l'auteur lorsqu'il évoque « les discours officiels célébrant la mobilité internationale » ?",
+                        options: [
+                            "A. Que les autorités universitaires exagèrent parfois la facilité d'intégration réelle des candidats.",
+                            "B. Que les universités organisent trop de cérémonies d'accueil pour les étudiants.",
+                            "C. Que les gouvernements ont déjà supprimé toutes les formalités d'immigration.",
+                            "D. Que les chercheurs étrangers ne s'intéressent pas à la vie culturelle locale."
+                        ],
+                        correct: 0,
+                        explanation: "<strong>Réponse A :</strong> L'expression « derrière les discours officiels [...] se cachent parfois des obstacles » suggère un décalage critique entre la communication officielle valorisante et la réalité administrative."
+                    },
+                    {
+                        id: "s2-q8",
+                        level: "B2",
+                        skill: "Recommandation de l'auteur",
+                        prompt: "Quelle solution l'auteur préconise-t-il en conclusion ?",
+                        options: [
+                            "A. Réduire le nombre d'étudiants internationaux admis chaque année.",
+                            "B. Associer l'excellence scientifique à un soutien pratique efficace pour les nouveaux arrivants.",
+                            "C. Remplacer tous les cours en français par des programmes en anglais.",
+                            "D. Confier la gestion des universités à des agences immobilières privées."
+                        ],
+                        correct: 1,
+                        explanation: "<strong>Réponse B :</strong> « Arrimer leurs ambitions académiques à un accompagnement concret et humain dès l'arrivée des candidats »."
+                    }
+                ]
+            }
+        ];
+
+        // ---------------------------------------------------------------------
+        // 5. DONNÉES : SÉANCE 3 (LEXIQUE, CONNECTEURS & REFORMULATION - B2/C1)
+        // ---------------------------------------------------------------------
+        const SEANCE_3_QUESTIONS = [
+            {
+                id: "s3-q1",
+                category: "Connecteurs logiques • Concession",
+                level: "B2",
+                prompt: "Complétez la phrase avec le connecteur logique approprié :<br><em class='text-slate-700 block mt-2 p-3 bg-slate-50 rounded-lg border border-slate-200'>« ___________ les protocoles cliniques soient stricts, une marge d'adaptation reste indispensable face à chaque patient. »</em>",
+                options: [
+                    "A. Puisque",
+                    "B. Bien que",
+                    "C. Par conséquent",
+                    "D. En outre"
+                ],
+                correct: 1,
+                explanation: "<strong>Réponse B (« Bien que ») :</strong> Exprime la concession et exige le mode subjonctif (« soient »). Les deux idées s'opposent sans s'annuler : la rigueur des protocoles n'empêche pas la flexibilité clinique."
+            },
+            {
+                id: "s3-q2",
+                category: "Synonyme en contexte",
+                level: "B2",
+                prompt: "Dans la phrase suivante, quel mot peut remplacer le terme souligné sans en altérer le sens ?<br><em class='text-slate-700 block mt-2 p-3 bg-slate-50 rounded-lg border border-slate-200'>« L'université a décidé d'<u>entériner</u> la réforme du programme de résidence médicale. »</em>",
+                options: [
+                    "A. Contester",
+                    "B. Valider officiellement",
+                    "C. Reporter indéfiniment",
+                    "D. Critiquer sévèrement"
+                ],
+                correct: 1,
+                explanation: "<strong>Réponse B :</strong> « Entériner » (to ratify / officially approve) signifie approuver, confirmer officiellement une décision ou un texte."
+            },
+            {
+                id: "s3-q3",
+                category: "Reformulation fidèle (Type TCF)",
+                level: "B2",
+                prompt: "Quelle proposition exprime exactement la même idée que cette phrase ?<br><em class='text-slate-700 block mt-2 p-3 bg-slate-50 rounded-lg border border-slate-200'>« Faute de financements pérennes, ce laboratoire de recherche peinera à retenir ses jeunes chercheurs. »</em>",
+                options: [
+                    "A. Grâce à des subventions durables, le laboratoire recrute facilement de nouveaux talents.",
+                    "B. En l'absence de ressources financières stables, l'équipe risque de perdre ses jeunes scientifiques.",
+                    "C. Les jeunes chercheurs refusent de travailler dans ce laboratoire malgré les salaires élevés.",
+                    "D. Le laboratoire a décidé de fermer ses portes après avoir obtenu son budget annuel."
+                ],
+                correct: 1,
+                explanation: "<strong>Réponse B :</strong> « Faute de » = « en l'absence de » ; « financements pérennes » = « ressources financières stables » ; « peinera à retenir » = « risque de perdre »."
+            },
+            {
+                id: "s3-q4",
+                category: "Connecteurs logiques • Opposition",
+                level: "B2",
+                prompt: "Choisissez l'articulateur qui exprime une opposition nette entre deux constats :<br><em class='text-slate-700 block mt-2 p-3 bg-slate-50 rounded-lg border border-slate-200'>« La consommation de tabac recule chez les adultes ; ___________, le vapotage progresse fortement chez les adolescents. »</em>",
+                options: [
+                    "A. en revanche",
+                    "B. dès lors",
+                    "C. car",
+                    "D. en somme"
+                ],
+                correct: 0,
+                explanation: "<strong>Réponse A (« en revanche ») :</strong> Marque un contraste direct entre deux tendances opposées (baisse d'un côté, hausse de l'autre)."
+            },
+            {
+                id: "s3-q5",
+                category: "Synonyme en contexte",
+                level: "C1",
+                prompt: "Quel est le sens de l'adjectif souligné dans cet extrait ?<br><em class='text-slate-700 block mt-2 p-3 bg-slate-50 rounded-lg border border-slate-200'>« Les conclusions de cette étude préliminaire demeurent <u>sujettes à caution</u>. »</em>",
+                options: [
+                    "A. Parfaitement irréfutables",
+                    "B. Discutables et incertaines",
+                    "C. Financées par des fonds privés",
+                    "D. Appliquées dans tous les hôpitaux"
+                ],
+                correct: 1,
+                explanation: "<strong>Réponse B :</strong> L'expression idiomatique « sujet à caution » (questionable / open to doubt) indique qu'une information manque de preuves solides et doit être accueillie avec prudence."
+            },
+            {
+                id: "s3-q6",
+                category: "Reformulation fidèle (Type TCF)",
+                level: "C1",
+                prompt: "Repérez la reformulation exacte de l'énoncé suivant :<br><em class='text-slate-700 block mt-2 p-3 bg-slate-50 rounded-lg border border-slate-200'>« Loin de se résorber, la pénurie de personnel soignant s'est accentuée au cours de la dernière décennie. »</em>",
+                options: [
+                    "A. Le manque de soignants a fini par disparaître il y a dix ans.",
+                    "B. Plutôt que de diminuer, l'insuffisance d'effectifs médicaux s'est aggravée ces dix dernières années.",
+                    "C. Les hôpitaux ont recruté davantage de personnel afin de résoudre la crise.",
+                    "D. La pénurie de personnel est un phénomène récent qui ne dure que depuis quelques mois."
+                ],
+                correct: 1,
+                explanation: "<strong>Réponse B :</strong> « Loin de se résorber » = « plutôt que de diminuer » ; « s'est accentuée » = « s'est aggravée » ; « dernière décennie » = « dix dernières années »."
+            },
+            {
+                id: "s3-q7",
+                category: "Connecteurs logiques • Cause",
+                level: "B2",
+                prompt: "Quel connecteur exprime une cause présentée comme connue ou évidente par les interlocuteurs ?<br><em class='text-slate-700 block mt-2 p-3 bg-slate-50 rounded-lg border border-slate-200'>« ___________ vous avez déjà validé votre doctorat en médecine, vous êtes dispensé des cours introductifs. »</em>",
+                options: [
+                    "A. Malgré",
+                    "B. Puisque",
+                    "C. Toutefois",
+                    "D. Notamment"
+                ],
+                correct: 1,
+                explanation: "<strong>Réponse B (« Puisque ») :</strong> Introduit une cause admise comme une évidence par l'interlocuteur pour justifier la conséquence qui suit."
+            },
+            {
+                id: "s3-q8",
+                category: "Nuance lexicale",
+                level: "C1",
+                prompt: "Dans le texte suivant, que signifie l'expression « faire florès » ?<br><em class='text-slate-700 block mt-2 p-3 bg-slate-50 rounded-lg border border-slate-200'>« Les applications mobiles de suivi cardiaque <u>font florès</u> auprès du grand public. »</em>",
+                options: [
+                    "A. Connaissent un vif succès",
+                    "B. Sont interdites à la vente",
+                    "C. Provoquent de graves pannes",
+                    "D. Sont réservées aux chercheurs"
+                ],
+                correct: 0,
+                explanation: "<strong>Réponse A :</strong> « Faire florès » est une expression soutenue (niveau C1) signifiant rencontrer un grand succès, être très en vogue."
+            },
+            {
+                id: "s3-q9",
+                category: "Reformulation fidèle (Type TCF)",
+                level: "B2",
+                prompt: "Quelle phrase traduit fidèlement le sens de celle-ci ?<br><em class='text-slate-700 block mt-2 p-3 bg-slate-50 rounded-lg border border-slate-200'>« Il convient de ne pas confondre corrélation statistique et lien de causalité. »</em>",
+                options: [
+                    "A. Deux phénomènes qui évoluent simultanément ne sont pas nécessairement la cause l'un de l'autre.",
+                    "B. Les statistiques prouvent toujours l'origine exacte d'une maladie.",
+                    "C. Il est inutile d'utiliser des statistiques dans les publications médicales.",
+                    "D. La causalité et la corrélation désignent exactement le même mécanisme biologique."
+                ],
+                correct: 0,
+                explanation: "<strong>Réponse A :</strong> C'est la définition exacte de la distinction épistémologique entre corrélation (co-occurrence) et causalité (relation de cause à effet)."
+            },
+            {
+                id: "s3-q10",
+                category: "Connecteurs logiques • Conséquence",
+                level: "C1",
+                prompt: "Complétez cet extrait administratif :<br><em class='text-slate-700 block mt-2 p-3 bg-slate-50 rounded-lg border border-slate-200'>« Le dossier de candidature a été déposé après la date limite ; ___________, il ne pourra être examiné pour la session d'automne. »</em>",
+                options: [
+                    "A. de ce fait",
+                    "B. en dépit de quoi",
+                    "C. par ailleurs",
+                    "D. certes"
+                ],
+                correct: 0,
+                explanation: "<strong>Réponse A (« de ce fait ») :</strong> Exprime la conséquence logique et administrative directe du retard de dépôt."
+            }
+        ];
+
+        // ---------------------------------------------------------------------
+        // 6. DONNÉES : SÉANCE 4 (EXAMEN BLANC CHRONOMÉTRÉ - A2 à C1)
+        // ---------------------------------------------------------------------
+        const EXAM_DOCS = [
+            {
+                id: "exam-doc1",
+                badge: "Document 1 • Note administrative universitaire • Niveaux A2 / B1",
+                source: "Université de Montréal — Bureau du registraire et des admissions",
+                title: "Procédure de dépôt des attestations linguistiques (Cycle supérieur)",
+                textHtml: `
+                    <p class="mb-3">Tout candidat dont la langue maternelle n'est pas le français et qui sollicite une admission à un programme de <span class="vocab-term" tabindex="0" data-en="graduate studies / master's & PhD">cycles supérieurs</span> ou de formation médicale spécialisée doit fournir une preuve officielle de maîtrise du français. Le seuil minimal exigé correspond au niveau <strong>B2</strong> du Cadre européen commun de référence pour les langues (CECRL).</p>
+                    <p>Les résultats du Test de connaissance du français (TCF) demeurent valides pendant une période de <strong>deux ans</strong> à compter de la date de passation. Attention : seules les attestations transmises directement par un centre agréé avant le 15 février seront prises en compte pour la rentrée d'automne. Tout dossier incomplet à cette date sera automatiquement reporté à la session suivante.</p>
+                `,
+                lexicon: [
+                    { fr: "Cycles supérieurs (n.m.pl.)", en: "Graduate studies (Master's / PhD)", ctx: "Études universitaires après le baccalauréat québécois (licence)." },
+                    { fr: "Un centre agréé (n.m.)", en: "An accredited / certified test center", ctx: "Organisme officiellement autorisé à faire passer l'examen." }
+                ],
+                questions: [
+                    {
+                        id: "ex-q1",
+                        level: "A2",
+                        skill: "Information explicite",
+                        prompt: "Quelle est la durée de validité d'une attestation du TCF selon cette note ?",
+                        options: [
+                            "A. Six mois",
+                            "B. Un an",
+                            "C. Deux ans",
+                            "D. Cinq ans"
+                        ],
+                        correct: 2,
+                        explanation: "<strong>Réponse C (Niveau A2) :</strong> Information explicite : « demeurent valides pendant une période de deux ans »."
+                    },
+                    {
+                        id: "ex-q2",
+                        level: "B1",
+                        skill: "Compréhension détaillée",
+                        prompt: "Que se passe-t-il si un candidat envoie son attestation le 20 février pour la rentrée d'automne ?",
+                        options: [
+                            "A. Son dossier est traité en priorité moyennant des frais supplémentaires.",
+                            "B. Sa candidature est décalée à une session ultérieure.",
+                            "C. Il est dispensé du niveau B2 pour la première année.",
+                            "D. Son test est définitivement annulé."
+                        ],
+                        correct: 1,
+                        explanation: "<strong>Réponse B (Niveau B1) :</strong> La date limite est le 15 février ; après cette date, le dossier « sera automatiquement reporté à la session suivante »."
+                    },
+                    {
+                        id: "ex-q3",
+                        level: "B1",
+                        skill: "Condition administrative",
+                        prompt: "Quelle condition précise s'applique à la transmission du document ?",
+                        options: [
+                            "A. Le candidat doit apporter l'original en main propre à Montréal.",
+                            "B. Le document doit être envoyé directement par l'organisme d'examen reconnu.",
+                            "C. Une simple capture d'écran par courriel suffit pour valider l'admission.",
+                            "D. Le test doit obligatoirement avoir été passé au Canada."
+                        ],
+                        correct: 1,
+                        explanation: "<strong>Réponse B (Niveau B1) :</strong> « Seules les attestations transmises directement par un centre agréé [...] seront prises en compte »."
+                    }
+                ]
+            },
+            {
+                id: "exam-doc2",
+                badge: "Document 2 • Article scientifique vulgarisé • Niveau B2",
+                source: "Québec Science — Dossier Neurosciences & Cardiologie",
+                title: "L'axe cœur-cerveau : comment le stress chronique fragilise les artères",
+                textHtml: `
+                    <p class="mb-3">Pendant longtemps, la médecine occidentale a envisagé le cœur et le cerveau comme deux organes fonctionnant en <span class="vocab-term" tabindex="0" data-en="in silos / in isolation">vase clos</span>. Or, des travaux récents en neurocardiologie révèlent l'existence d'un dialogue biochimique permanent entre ces deux systèmes. Lorsqu'un individu est exposé à un stress psychosocial prolongé, l'amygdale cérébrale — centre névralgique de la peur — déclenche une cascade inflammatoire dans la moelle osseuse.</p>
+                    <p>Cette <span class="vocab-term" tabindex="0" data-en="overproduction">surproduction</span> de globules blancs favorise l'accumulation de plaques d'athérome sur la paroi des artères, accélérant ainsi le risque d'infarctus, même chez des patients ne présentant ni cholestérol élevé ni tabagisme. Ces découvertes invitent les cliniciens à intégrer la gestion du stress dans la prévention cardiaque au même titre que l'activité physique.</p>
+                `,
+                lexicon: [
+                    { fr: "En vase clos (loc.)", en: "In isolation / in silos", ctx: "Sans échange ni interaction avec l'extérieur." },
+                    { fr: "Centre névralgique (n.m.)", en: "Nerve center / key hub", ctx: "Point central et stratégique d'un système." }
+                ],
+                questions: [
+                    {
+                        id: "ex-q4",
+                        level: "B2",
+                        skill: "Évolution scientifique",
+                        prompt: "Quelle ancienne conception médicale est remise en cause par les travaux cités ?",
+                        options: [
+                            "A. L'idée que l'activité physique est bénéfique pour le système cardiaque.",
+                            "B. La vision selon laquelle le cœur et le cerveau agissent indépendamment l'un de l'autre.",
+                            "C. Le rôle du cholestérol dans l'obstruction des artères.",
+                            "D. L'existence de la moelle osseuse chez l'adulte."
+                        ],
+                        correct: 1,
+                        explanation: "<strong>Réponse B (Niveau B2) :</strong> Reformulation de « envisagé le cœur et le cerveau comme deux organes fonctionnant en vase clos »."
+                    },
+                    {
+                        id: "ex-q5",
+                        level: "B2",
+                        skill: "Mécanisme logique",
+                        prompt: "Comment le stress chronique provoque-t-il une atteinte artérielle d'après l'article ?",
+                        options: [
+                            "A. En stimulant une réaction inflammatoire qui favorise les dépôts sur les parois vasculaires.",
+                            "B. En bloquant complètement la production de globules blancs dans l'organisme.",
+                            "C. En obligeant les patients à consommer davantage de tabac.",
+                            "D. En réduisant la taille de l'amygdale cérébrale."
+                        ],
+                        correct: 0,
+                        explanation: "<strong>Réponse A (Niveau B2) :</strong> Chaîne causale : activation de l'amygdale → cascade inflammatoire → surproduction de globules blancs → plaques d'athérome sur la paroi des artères."
+                    },
+                    {
+                        id: "ex-q6",
+                        level: "B2",
+                        skill: "Déduction clinique",
+                        prompt: "Que peut-on déduire au sujet des facteurs de risque cardiovasculaire ?",
+                        options: [
+                            "A. L'absence de tabagisme protège totalement contre les accidents cardiaques.",
+                            "B. Un patient sans facteurs de risque classiques peut néanmoins développer une atteinte artérielle due au stress.",
+                            "C. Le sport devient inutile dès lors que le patient pratique la méditation.",
+                            "D. Seules les personnes âgées sont sensibles à l'inflammation liée au stress."
+                        ],
+                        correct: 1,
+                        explanation: "<strong>Réponse B (Niveau B2) :</strong> « même chez des patients ne présentant ni cholestérol élevé ni tabagisme »."
+                    }
+                ]
+            },
+            {
+                id: "exam-doc3",
+                badge: "Document 3 • Tribune critique • Niveaux B2 / C1",
+                source: "Esprit Critique — Revue des Idées Contemporaines",
+                title: "La tyrannie de l'urgence : quand l'immédiateté nuit à la rigueur scientifique",
+                textHtml: `
+                    <p class="mb-3">La course effrénée à la publication, résumée par l'adage anglo-saxon <em>« publish or perish »</em>, exerce désormais une pression délétère sur la communauté scientifique mondiale. Sous l'impulsion des réseaux sociaux et de l'information en continu, l'opinion publique exige des réponses instantanées à des problèmes complexes dont l'élucidation requiert pourtant le temps long de l'expérimentation.</p>
+                    <p>Or, la science ne se décrète pas dans la précipitation. À multiplier les études préliminaires non <span class="vocab-term" tabindex="0" data-en="peer-reviewed">évaluées par les pairs</span>, on alimente une cacophonie médiatique qui finit par <span class="vocab-term" tabindex="0" data-en="to erode / undermine">éroder</span> la confiance des citoyens envers la parole experte. Réhabiliter la lenteur méthodique n'est pas un luxe académique : c'est la condition sine qua non de la crédibilité scientifique.</p>
+                `,
+                lexicon: [
+                    { fr: "Délétère (adj.)", en: "Deleterious / harmful / toxic", ctx: "Qui nuit gravement à la santé morale ou intellectuelle." },
+                    { fr: "Évalué par les pairs (loc.)", en: "Peer-reviewed", ctx: "Processus de validation d'un article scientifique par d'autres experts." },
+                    { fr: "Éroder (v.)", en: "To erode / gradually wear away", ctx: "Affaiblir progressivement (ici, la confiance du public)." }
+                ],
+                questions: [
+                    {
+                        id: "ex-q7",
+                        level: "B2",
+                        skill: "Thèse de l'auteur",
+                        prompt: "Quel phénomène principal l'auteur dénonce-t-il dans cette tribune ?",
+                        options: [
+                            "A. Le manque d'intérêt des médias pour les découvertes scientifiques.",
+                            "B. Les effets néfastes de la précipitation sur la qualité et la crédibilité de la recherche.",
+                            "C. Le refus des chercheurs d'utiliser des outils informatiques modernes.",
+                            "D. La diminution du nombre de revues scientifiques dans le monde."
+                        ],
+                        correct: 1,
+                        explanation: "<strong>Réponse B (Niveau B2) :</strong> L'auteur critique « la course effrénée à la publication » et « la précipitation » qui nuisent à la rigueur et à la confiance envers la science."
+                    },
+                    {
+                        id: "ex-q8",
+                        level: "C1",
+                        skill: "Conséquence implicite",
+                        prompt: "Selon l'auteur, quelle est la conséquence directe de la diffusion massive d'études non validées ?",
+                        options: [
+                            "A. Une amélioration rapide de l'éducation scientifique du grand public.",
+                            "B. Un affaiblissement progressif de la crédibilité des experts auprès de la population.",
+                            "C. Une baisse significative du budget alloué aux médias traditionnels.",
+                            "D. L'arrêt définitif des recherches sur les maladies complexes."
+                        ],
+                        correct: 1,
+                        explanation: "<strong>Réponse B (Niveau C1) :</strong> Reformulation de « alimente une cacophonie médiatique qui finit par éroder la confiance des citoyens envers la parole experte »."
+                    },
+                    {
+                        id: "ex-q9",
+                        level: "C1",
+                        skill: "Lexique soutenu",
+                        prompt: "Dans la dernière phrase, que signifie l'expression « la condition sine qua non » ?",
+                        options: [
+                            "A. Une option facultative",
+                            "B. Une exigence absolument indispensable",
+                            "C. Une conséquence regrettable",
+                            "D. Une hypothèse déjà abandonnée"
+                        ],
+                        correct: 1,
+                        explanation: "<strong>Réponse B (Niveau C1) :</strong> Locution latine très fréquente dans les textes académiques francophones signifiant « condition indispensable, sans laquelle rien ne peut se faire »."
+                    },
+                    {
+                        id: "ex-q10",
+                        level: "C1",
+                        skill: "Intention & Ton",
+                        prompt: "Quelle est l'intention communicative principale de l'auteur à la fin du texte ?",
+                        options: [
+                            "A. Plaidoyer en faveur d'une recherche rigoureuse qui assume le temps nécessaire à la preuve.",
+                            "B. Appel à la censure des journalistes scientifiques sur les réseaux sociaux.",
+                            "C. Constat fataliste de la disparition prochaine de toute méthode expérimentale.",
+                            "D. Éloge de la rapidité de publication comme critère unique d'excellence."
+                        ],
+                        correct: 0,
+                        explanation: "<strong>Réponse A (Niveau C1) :</strong> « Réhabiliter la lenteur méthodique [...] est la condition sine qua non de la crédibilité scientifique » constitue un plaidoyer pour la rigueur méthodologique."
+                    }
+                ]
+            }
+        ];
+
+        // ---------------------------------------------------------------------
+        // 7. GESTION DE LA NAVIGATION PAR ONGLETS
+        // ---------------------------------------------------------------------
+        function switchTab(tabId) {
+            // Masquer tous les contenus
+            document.querySelectorAll('.tab-content').forEach(sec => {
+                sec.classList.add('hidden');
+            });
+            // Réinitialiser tous les boutons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active-tab', 'border-emerald-400', 'bg-white', 'text-udem-navy', 'font-semibold');
+                btn.classList.add('border-transparent', 'text-blue-100', 'font-medium');
+            });
+
+            // Activer l'onglet sélectionné
+            const activeSection = document.getElementById(tabId);
+            if (activeSection) activeSection.classList.remove('hidden');
+
+            const activeBtn = document.getElementById('btn-' + tabId);
+            if (activeBtn) {
+                activeBtn.classList.add('active-tab', 'border-emerald-400', 'bg-white', 'text-udem-navy', 'font-semibold');
+                activeBtn.classList.remove('border-transparent', 'text-blue-100', 'font-medium');
+            }
+
+            // Remonter en haut de page en douceur
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ---------------------------------------------------------------------
+        // 8. RENDU DU TABLEAU DES CONNECTEURS & FILTRAGE
+        // ---------------------------------------------------------------------
+        function renderConnectorsTable(filter = 'all') {
+            const tbody = document.getElementById('connectors-table-body');
+            tbody.innerHTML = '';
+
+            const filtered = filter === 'all' 
+                ? CONNECTORS_DATA 
+                : CONNECTORS_DATA.filter(item => item.relation === filter);
+
+            filtered.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50/80 transition";
+                tr.innerHTML = `
+                    <td class="py-3.5 px-4 font-bold text-udem-navy whitespace-nowrap">
+                        <span class="px-2.5 py-1 rounded-md bg-udem-light text-udem-blue text-xs">${item.relation}</span>
+                    </td>
+                    <td class="py-3.5 px-4 font-medium text-slate-800">${item.terms}</td>
+                    <td class="py-3.5 px-4 text-slate-500 italic text-xs">${item.en}</td>
+                    <td class="py-3.5 px-4 text-slate-600 text-xs sm:text-sm">${item.example}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function filterConnectors(relation) {
+            document.querySelectorAll('.conn-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-udem-navy', 'text-white');
+                btn.classList.add('bg-slate-100', 'text-slate-700');
+            });
+            event.target.classList.remove('bg-slate-100', 'text-slate-700');
+            event.target.classList.add('bg-udem-navy', 'text-white');
+            renderConnectorsTable(relation);
+        }
+
+        // ---------------------------------------------------------------------
+        // 9. RENDU ET CALCUL DE LA GRILLE DE SUIVI (0/30)
+        // ---------------------------------------------------------------------
+        let skillScores = { "skill-1": 0, "skill-2": 0, "skill-3": 0, "skill-4": 0, "skill-5": 0, "skill-6": 0 };
+
+        function renderTrackerGrid() {
+            const grid = document.getElementById('tracker-grid');
+            grid.innerHTML = '';
+
+            TRACKER_SKILLS.forEach(skill => {
+                const currentVal = skillScores[skill.id];
+                const card = document.createElement('div');
+                card.className = "p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between gap-3";
+                
+                let buttonsHtml = '';
+                for (let i = 0; i <= 5; i++) {
+                    const isSelected = currentVal === i;
+                    const btnClass = isSelected 
+                        ? 'bg-udem-navy text-white border-udem-navy font-bold shadow-sm' 
+                        : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100';
+                    buttonsHtml += `
+                        <button onclick="setSkillScore('${skill.id}', ${i})" class="w-8 h-8 rounded-lg border text-xs transition ${btnClass}">
+                            ${i}
+                        </button>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex justify-between items-center">
+                            <h4 class="font-bold text-slate-800 text-sm">${skill.label}</h4>
+                            <span class="text-xs font-bold text-udem-blue">${currentVal}/5</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-0.5">${skill.desc}</p>
+                    </div>
+                    <div class="flex justify-between gap-1 pt-1">
+                        ${buttonsHtml}
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            updateTrackerTotal();
+        }
+
+        function setSkillScore(skillId, val) {
+            skillScores[skillId] = val;
+            renderTrackerGrid();
+        }
+
+        function updateTrackerTotal() {
+            const total = Object.values(skillScores).reduce((a, b) => a + b, 0);
+            document.getElementById('global-tracker-score').textContent = total;
+            
+            const pct = Math.round((total / 30) * 100);
+            const bar = document.getElementById('tracker-bar');
+            bar.style.width = pct + '%';
+
+            const feedback = document.getElementById('tracker-feedback');
+            if (total === 0) {
+                feedback.textContent = "Sélectionnez vos niveaux ci-dessus pour suivre votre évolution.";
+            } else if (total < 15) {
+                feedback.textContent = "Phase de consolidation B1 : appliquez la méthode en 5 étapes.";
+            } else if (total < 24) {
+                feedback.textContent = "Bon niveau B2 en construction : travaillez les nuances et le rythme.";
+            } else {
+                feedback.textContent = "Excellente maîtrise (B2 solide / C1) : prêt pour l'admission UdeM !";
+            }
+        }
+
+        function resetTracker() {
+            Object.keys(skillScores).forEach(k => skillScores[k] = 0);
+            renderTrackerGrid();
+        }
+
+        // ---------------------------------------------------------------------
+        // 10. GÉNÉRATEUR DE COMPOSANTS PÉDAGOGIQUES (TEXTES + LEXIQUE + QCM)
+        // ---------------------------------------------------------------------
+        function renderDocumentBlock(doc, isExam = false) {
+            const wrapper = document.createElement('article');
+            wrapper.className = "bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden";
+
+            // Construction du lexique dépliable
+            const lexiconRows = doc.lexicon.map(item => `
+                <div class="py-2.5 px-3 bg-slate-50 rounded-lg border border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
+                    <div>
+                        <span class="font-bold text-udem-navy">${item.fr}</span>
+                        <span class="text-slate-400 mx-1.5">→</span>
+                        <span class="font-semibold text-udem-blue">${item.en}</span>
+                    </div>
+                    <span class="text-slate-500 italic">${item.ctx}</span>
+                </div>
+            `).join('');
+
+            // Construction des questions
+            const questionsHtml = doc.questions.map((q, idx) => renderQuestionHtml(q, idx + 1, isExam)).join('');
+
+            wrapper.innerHTML = `
+                <!-- En-tête du document -->
+                <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <span class="inline-block text-xs font-bold text-udem-blue bg-udem-light px-2.5 py-0.5 rounded-md border border-blue-200/60 mb-1">${doc.badge}</span>
+                        <h3 class="text-lg font-bold text-udem-navy">${doc.title}</h3>
+                    </div>
+                    <span class="text-xs text-slate-500 italic shrink-0"><i class="fa-solid fa-book-open mr-1"></i>${doc.source}</span>
+                </div>
+
+                <!-- Corps du texte authentique -->
+                <div class="p-6 sm:p-8 border-b border-slate-200">
+                    <div class="reading-text text-sm sm:text-base max-w-4xl">
+                        ${doc.textHtml}
+                    </div>
+
+                    <!-- Lexique FR -> EN dépliable -->
+                    <div class="mt-6 pt-4 border-t border-slate-100">
+                        <button onclick="toggleLexicon('${doc.id}-lex')" class="text-xs font-bold text-udem-blue hover:text-udem-navy flex items-center gap-2 transition py-1.5 px-3 rounded-lg bg-udem-light/70 hover:bg-udem-light">
+                            <i class="fa-solid fa-language text-base"></i>
+                            <span>Afficher / Masquer le lexique bilingue FR → EN (${doc.lexicon.length} termes clés)</span>
+                            <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                        </button>
+                        <div id="${doc.id}-lex" class="hidden mt-3 grid grid-cols-1 md:grid-cols-2 gap-2.5 animate-fade-in">
+                            ${lexiconRows}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Zone des questions -->
+                <div class="p-6 sm:p-8 bg-slate-50/40 space-y-6">
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+                        <i class="fa-solid fa-circle-question text-udem-blue"></i> Questions de compréhension (${doc.questions.length} items)
+                    </h4>
+                    <div class="space-y-6">
+                        ${questionsHtml}
+                    </div>
+                </div>
+            `;
+
+            return wrapper;
+        }
+
+        function renderQuestionHtml(q, num, isExam = false) {
+            const optionsHtml = q.options.map((opt, optIdx) => `
+                <label id="label-${q.id}-${optIdx}" class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 bg-white hover:border-udem-blue/50 hover:bg-blue-50/30 cursor-pointer transition select-none">
+                    <input type="radio" name="${q.id}" value="${optIdx}" class="mt-1 accent-udem-navy w-4 h-4 shrink-0" onchange="handleOptionSelect('${q.id}', ${optIdx}, ${isExam})">
+                    <span class="text-sm text-slate-700 leading-snug">${opt}</span>
+                </label>
+            `).join('');
+
+            return `
+                <div id="card-${q.id}" class="bg-white rounded-xl p-5 border border-slate-200 shadow-xs space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-udem-navy bg-slate-100 px-2.5 py-1 rounded-md">Question ${num}</span>
+                        <div class="flex items-center gap-2">
+                            ${q.category ? `<span class="text-xs font-medium text-slate-500">${q.category}</span>` : ''}
+                            ${q.skill ? `<span class="text-xs font-medium text-slate-500">${q.skill}</span>` : ''}
+                            <span class="text-xs font-bold px-2 py-0.5 rounded bg-udem-light text-udem-blue border border-blue-200">Niveau ${q.level}</span>
+                        </div>
+                    </div>
+
+                    <p class="text-sm sm:text-base font-semibold text-slate-800">${q.prompt}</p>
+
+                    <div class="grid grid-cols-1 gap-2.5">
+                        ${optionsHtml}
+                    </div>
+
+                    <!-- Bouton de correction cachée par défaut -->
+                    <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+                        <button onclick="toggleExplanation('${q.id}', ${q.correct})" id="btn-corr-${q.id}" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-udem-navy hover:text-white text-slate-700 text-xs font-bold transition flex items-center gap-2">
+                            <i class="fa-solid fa-eye"></i>
+                            <span>Voir la correction et l'explication</span>
+                        </button>
+                        <span id="status-${q.id}" class="text-xs font-bold hidden"></span>
+                    </div>
+
+                    <!-- Bloc d'explication masqué par défaut -->
+                    <div id="expl-${q.id}" class="hidden p-4 rounded-xl bg-emerald-50/80 border border-emerald-200 text-xs sm:text-sm text-slate-700 leading-relaxed animate-fade-in">
+                        <div class="flex items-center gap-2 font-bold text-emerald-800 mb-1">
+                            <i class="fa-solid fa-lightbulb text-emerald-600"></i> Analyse pédagogique du professeur :
+                        </div>
+                        <p>${q.explanation}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function toggleLexicon(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.toggle('hidden');
+        }
+
+        function handleOptionSelect(qId, selectedIdx, isExam) {
+            // Mettre en évidence le choix sélectionné visuellement
+            for (let i = 0; i < 4; i++) {
+                const lbl = document.getElementById(`label-${qId}-${i}`);
+                if (lbl) {
+                    lbl.classList.remove('border-udem-blue', 'bg-udem-light/50', 'ring-1', 'ring-udem-blue');
+                }
+            }
+            const chosenLbl = document.getElementById(`label-${qId}-${selectedIdx}`);
+            if (chosenLbl) {
+                chosenLbl.classList.add('border-udem-blue', 'bg-udem-light/50', 'ring-1', 'ring-udem-blue');
+            }
+        }
+
+        function toggleExplanation(qId, correctIdx) {
+            const explDiv = document.getElementById(`expl-${qId}`);
+            const btn = document.getElementById(`btn-corr-${qId}`);
+            const statusSpan = document.getElementById(`status-${qId}`);
+
+            const isHidden = explDiv.classList.contains('hidden');
+            
+            if (isHidden) {
+                explDiv.classList.remove('hidden');
+                btn.innerHTML = `<i class="fa-solid fa-eye-slash"></i><span>Masquer la correction</span>`;
+                
+                // Vérifier la réponse choisie par l'utilisateur
+                const selectedRadio = document.querySelector(`input[name="${qId}"]:checked`);
+                
+                // Colorer la bonne option en vert émeraude
+                const correctLbl = document.getElementById(`label-${qId}-${correctIdx}`);
+                if (correctLbl) {
+                    correctLbl.classList.remove('border-slate-200', 'bg-white', 'border-udem-blue', 'bg-udem-light/50');
+                    correctLbl.classList.add('border-emerald-500', 'bg-emerald-50', 'font-semibold');
+                }
+
+                if (selectedRadio) {
+                    const userVal = parseInt(selectedRadio.value, 10);
+                    statusSpan.classList.remove('hidden');
+                    if (userVal === correctIdx) {
+                        statusSpan.className = "text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg";
+                        statusSpan.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> Bonne réponse !`;
+                    } else {
+                        statusSpan.className = "text-xs font-bold text-rose-700 bg-rose-100 px-2.5 py-1 rounded-lg";
+                        statusSpan.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i> Piège identifié — Voir l'analyse`;
+                        const wrongLbl = document.getElementById(`label-${qId}-${userVal}`);
+                        if (wrongLbl) {
+                            wrongLbl.classList.add('border-rose-400', 'bg-rose-50/70');
+                        }
+                    }
+                } else {
+                    statusSpan.classList.remove('hidden');
+                    statusSpan.className = "text-xs font-medium text-slate-500 italic";
+                    statusSpan.textContent = "Aucune option sélectionnée avant affichage.";
+                }
+            } else {
+                explDiv.classList.add('hidden');
+                btn.innerHTML = `<i class="fa-solid fa-eye"></i><span>Voir la correction et l'explication</span>`;
+            }
+        }
+
+        // ---------------------------------------------------------------------
+        // 11. INITIALISATION DES SÉANCES 1, 2, 3 ET 4
+        // ---------------------------------------------------------------------
+        function initSessions() {
+            // Séance 1
+            const s1Container = document.getElementById('seance1-container');
+            SEANCE_1_DOCS.forEach(doc => s1Container.appendChild(renderDocumentBlock(doc, false)));
+
+            // Séance 2
+            const s2Container = document.getElementById('seance2-container');
+            SEANCE_2_DOCS.forEach(doc => s2Container.appendChild(renderDocumentBlock(doc, false)));
+
+            // Séance 3 (Questions ciblées autonomes)
+            const s3Container = document.getElementById('seance3-container');
+            SEANCE_3_QUESTIONS.forEach((q, index) => {
+                const div = document.createElement('div');
+                div.innerHTML = renderQuestionHtml(q, index + 1, false);
+                s3Container.appendChild(div.firstElementChild);
+            });
+
+            // Séance 4 (Examen Blanc)
+            const s4Container = document.getElementById('seance4-container');
+            EXAM_DOCS.forEach(doc => s4Container.appendChild(renderDocumentBlock(doc, true)));
+        }
+
+        // ---------------------------------------------------------------------
+        // 12. CHRONOMÈTRE & CORRECTION DE L'EXAMEN BLANC (SÉANCE 4)
+        // ---------------------------------------------------------------------
+        let examSeconds = 15 * 60; // 15 minutes
+        let timerInterval = null;
+        let isTimerRunning = false;
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(examSeconds / 60);
+            const secs = examSeconds % 60;
+            const display = document.getElementById('exam-timer-display');
+            display.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+            if (examSeconds <= 120) {
+                display.classList.remove('text-udem-navy', 'bg-slate-100');
+                display.classList.add('text-rose-700', 'bg-rose-50', 'border-rose-300');
+            } else {
+                display.classList.add('text-udem-navy', 'bg-slate-100');
+                display.classList.remove('text-rose-700', 'bg-rose-50', 'border-rose-300');
+            }
+        }
+
+        function toggleTimer() {
+            const btn = document.getElementById('btn-start-timer');
+            if (isTimerRunning) {
+                clearInterval(timerInterval);
+                isTimerRunning = false;
+                btn.innerHTML = `<i class="fa-solid fa-play"></i> <span>Reprendre</span>`;
+                btn.classList.replace('bg-amber-600', 'bg-udem-blue');
+            } else {
+                isTimerRunning = true;
+                btn.innerHTML = `<i class="fa-solid fa-pause"></i> <span>Pause</span>`;
+                btn.classList.replace('bg-udem-blue', 'bg-amber-600');
+                timerInterval = setInterval(() => {
+                    if (examSeconds > 0) {
+                        examSeconds--;
+                        updateTimerDisplay();
+                    } else {
+                        clearInterval(timerInterval);
+                        isTimerRunning = false;
+                        btn.innerHTML = `<i class="fa-solid fa-play"></i> <span>Terminé</span>`;
+                        document.getElementById('exam-time-alert').classList.remove('hidden');
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetExam() {
+            clearInterval(timerInterval);
+            isTimerRunning = false;
+            examSeconds = 15 * 60;
+            updateTimerDisplay();
+            const btn = document.getElementById('btn-start-timer');
+            btn.innerHTML = `<i class="fa-solid fa-play"></i> <span>Démarrer</span>`;
+            btn.className = "px-4 py-2.5 rounded-xl bg-udem-blue hover:bg-udem-navy text-white text-xs font-bold transition flex items-center gap-1.5 shadow-sm";
+            
+            document.getElementById('exam-time-alert').classList.add('hidden');
+            document.getElementById('mock-exam-result').classList.add('hidden');
+
+            // Réinitialiser toutes les réponses de la séance 4
+            EXAM_DOCS.forEach(doc => {
+                doc.questions.forEach(q => {
+                    document.querySelectorAll(`input[name="${q.id}"]`).forEach(r => r.checked = false);
+                    for (let i = 0; i < 4; i++) {
+                        const lbl = document.getElementById(`label-${q.id}-${i}`);
+                        if (lbl) {
+                            lbl.className = "flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 bg-white hover:border-udem-blue/50 hover:bg-blue-50/30 cursor-pointer transition select-none";
+                        }
+                    }
+                    const expl = document.getElementById(`expl-${q.id}`);
+                    if (expl) expl.classList.add('hidden');
+                    const status = document.getElementById(`status-${q.id}`);
+                    if (status) status.classList.add('hidden');
+                    const cBtn = document.getElementById(`btn-corr-${q.id}`);
+                    if (cBtn) cBtn.innerHTML = `<i class="fa-solid fa-eye"></i><span>Voir la correction et l'explication</span>`;
+                });
+            });
+        }
+
+        function gradeMockExam() {
+            // Arrêter le chronomètre
+            if (isTimerRunning) toggleTimer();
+
+            let score = 0;
+            let total = 0;
+
+            EXAM_DOCS.forEach(doc => {
+                doc.questions.forEach(q => {
+                    total++;
+                    const selected = document.querySelector(`input[name="${q.id}"]:checked`);
+                    if (selected && parseInt(selected.value, 10) === q.correct) {
+                        score++;
+                    }
+                    // Révéler l'explication de chaque question si elle est encore cachée
+                    const explDiv = document.getElementById(`expl-${q.id}`);
+                    if (explDiv && explDiv.classList.contains('hidden')) {
+                        toggleExplanation(q.id, q.correct);
+                    }
+                });
+            });
+
+            // Estimation pédagogique CECRL
+            let cefrEstimate = "";
+            let advice = "";
+            if (score <= 3) {
+                cefrEstimate = "Niveau estimé : A2 / B1 débutant";
+                advice = "Reprenez la méthode en 5 étapes et entraînez-vous à repérer les mots-clés avant de lire les textes.";
+            } else if (score <= 6) {
+                cefrEstimate = "Niveau estimé : B1 solide / B2 en cours d'acquisition";
+                advice = "Bonne compréhension générale, mais attention aux pièges d'extrapolation et aux connecteurs de concession sur les textes argumentatifs.";
+            } else if (score <= 8) {
+                cefrEstimate = "Niveau estimé : B2 confirmé (Objectif UdeM atteint !)";
+                advice = "Très belle performance ! Vous maîtrisez les textes informatifs et argumentatifs complexes dans le temps imparti.";
+            } else {
+                cefrEstimate = "Niveau estimé : B2 avancé / C1";
+                advice = "Résultat remarquable. Votre finesse lexicale et votre rapidité d'analyse répondent pleinement aux exigences universitaires.";
+            }
+
+            const resultBox = document.getElementById('mock-exam-result');
+            resultBox.classList.remove('hidden');
+            resultBox.innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-blue-200 pb-4 mb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-udem-blue">Bilan de la simulation</span>
+                        <h4 class="text-xl font-extrabold text-udem-navy mt-0.5">${cefrEstimate}</h4>
+                    </div>
+                    <div class="bg-white px-5 py-3 rounded-xl border border-blue-200 text-center shrink-0">
+                        <span class="text-xs text-slate-500 block">Note obtenue</span>
+                        <span class="text-2xl font-black text-udem-emerald">${score}</span><span class="text-base font-bold text-slate-400"> / ${total}</span>
+                    </div>
+                </div>
+                <p class="text-sm text-slate-700 leading-relaxed"><strong>Conseil de votre professeur :</strong> ${advice}</p>
+            `;
+            resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function revealAllExamExplanations() {
+            EXAM_DOCS.forEach(doc => {
+                doc.questions.forEach(q => {
+                    const explDiv = document.getElementById(`expl-${q.id}`);
+                    if (explDiv && explDiv.classList.contains('hidden')) {
+                        toggleExplanation(q.id, q.correct);
+                    }
+                });
+            });
+        }
+
+        // Lancement au chargement complet de la page
+        window.addEventListener('DOMContentLoaded', () => {
+            renderConnectorsTable('all');
+            renderTrackerGrid();
+            initSessions();
+        });
+    </script>
+</body>
+</html>
