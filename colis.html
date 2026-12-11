@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Le colis du voisin — Leçon FLE B2/C1</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#FFFBF5;--ink:#1C1917;--muted:#6B6159;
+  --coral:#D85A30;--coral-l:#FAECE7;--coral-m:#F0997B;--coral-d:#993C1D;
+  --teal:#0F6E56;--teal-l:#E1F5EE;--teal-m:#5DCAA5;--teal-d:#085041;
+  --purple:#534AB7;--purple-l:#EEEDFE;--purple-m:#AFA9EC;--purple-d:#3C3489;
+  --amber:#BA7517;--amber-l:#FAEEDA;--amber-m:#EF9F27;--amber-d:#854F0B;
+  --blue:#185FA5;--blue-l:#E6F1FB;--blue-m:#85B7EB;
+  --green:#3B6D11;--green-l:#EAF3DE;--green-m:#97C459;
+  --red:#C0271A;--red-l:#FBEAE8;--red-m:#E8867D;--red-d:#7E1811;
+  --gold:#D9A418;
+  --indigo:#3F51B5;--indigo-l:#E8EAF6;--indigo-m:#7986CB;
+  --pink:#AD1457;--pink-l:#FCE4EC;--pink-m:#F06292;
+}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;padding-bottom:2rem}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#3F51B5 0%,#1C1917 55%,#AD1457 100%);color:white;padding:2.5rem 2rem 2rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50px;right:-50px;width:220px;height:220px;border-radius:50%;background:rgba(217,164,24,0.18);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-70px;left:30px;width:160px;height:160px;border-radius:50%;background:rgba(240,98,146,0.14);pointer-events:none}
+.hero-eyebrow{font-size:11px;font-weight:600;letter-spacing:0.14em;color:#FAC775;text-transform:uppercase;margin-bottom:0.5rem}
+.hero h1{font-family:'DM Serif Display',Georgia,serif;font-size:2.1rem;line-height:1.2;margin-bottom:0.6rem}
+.hero h1 em{color:#FAC775;font-style:italic}
+.hero-sub{font-size:0.85rem;color:rgba(255,255,255,0.6);margin-bottom:1.25rem}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:rgba(255,255,255,0.1);border:0.5px solid rgba(255,255,255,0.2);border-radius:40px;padding:5px 14px;font-size:0.78rem;color:rgba(255,255,255,0.85)}
+
+/* LAYOUT */
+.wrap{padding:1.5rem 1.75rem;max-width:760px;margin:0 auto}
+
+/* SECTION HEADERS */
+.sec-head{display:flex;align-items:center;gap:10px;margin:2.5rem 0 1.1rem;padding-top:1.5rem;border-top:0.5px solid rgba(0,0,0,0.08)}
+.sec-num{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.82rem;font-weight:600;flex-shrink:0}
+.sec-head h2{font-family:'DM Serif Display',Georgia,serif;font-size:1.35rem;font-weight:400}
+
+/* TEXTE */
+.text-story{background:white;border-radius:16px;border:0.5px solid rgba(0,0,0,0.08);padding:1.25rem 1.5rem;line-height:1.9;font-size:1rem;position:relative;overflow:hidden}
+.text-story::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--indigo),var(--pink))}
+.text-story strong{color:var(--red-d)}
+.text-story em{color:var(--amber-d);font-style:italic}
+.text-story .en{background:var(--indigo-l);border-radius:4px;padding:0 3px;font-weight:500;color:var(--indigo)}
+.text-story .fr{background:var(--teal-l);border-radius:4px;padding:0 3px;font-weight:500;color:var(--teal-d)}
+.text-story .dialogue{margin-bottom:0.75rem}
+.text-story .speaker{font-weight:600;color:var(--indigo)}
+.text-story mark{background:none;color:inherit;transition:background 0.3s}
+.text-story.show mark{background:var(--amber-l);border-radius:4px;padding:0 2px;color:var(--amber-d);font-weight:500}
+
+/* VOCAB */
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-top:1rem}
+.vocab-card{background:white;border-radius:12px;border:0.5px solid rgba(0,0,0,0.08);padding:0.75rem 1rem;display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;transition:all 0.2s;position:relative;overflow:hidden;text-align:left;font-family:inherit;color:inherit;width:100%}
+.vocab-card:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,0.06);border-color:var(--indigo-m)}
+.vocab-card .vocab-en{opacity:0;transition:opacity 0.25s;font-size:0.78rem;color:var(--muted);text-align:right;font-style:italic}
+.vocab-card.revealed .vocab-en{opacity:1}
+.vocab-card::after{content:'👆';position:absolute;bottom:4px;right:8px;font-size:0.7rem;opacity:0.3}
+.vocab-card.revealed::after{content:'✓';color:var(--indigo);opacity:0.7}
+.vocab-fr{font-weight:500;font-size:0.88rem}
+.vocab-fr .expr{color:var(--indigo);font-weight:600}
+
+/* FORMULES */
+.formula-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:1rem}
+.formula-card{border-radius:14px;padding:1rem 1.125rem;border:0.5px solid transparent}
+.fc-coral{background:var(--coral-l);border-color:var(--coral-m)}.fc-coral strong{color:var(--coral-d)}
+.fc-teal{background:var(--teal-l);border-color:var(--teal-m)}.fc-teal strong{color:var(--teal-d)}
+.fc-purple{background:var(--purple-l);border-color:var(--purple-m)}.fc-purple strong{color:var(--purple-d)}
+.fc-amber{background:var(--amber-l);border-color:var(--amber-m)}.fc-amber strong{color:var(--amber-d)}
+.fc-blue{background:var(--blue-l);border-color:var(--blue-m)}.fc-blue strong{color:var(--blue)}
+.fc-green{background:var(--green-l);border-color:var(--green-m)}.fc-green strong{color:var(--green)}
+.fc-red{background:var(--red-l);border-color:var(--red-m)}.fc-red strong{color:var(--red-d)}
+.fc-indigo{background:var(--indigo-l);border-color:var(--indigo-m)}.fc-indigo strong{color:var(--indigo)}
+.formula-card strong{font-size:0.95rem;display:block;margin-bottom:4px}
+.formula-ex{font-size:0.82rem;margin-top:8px;font-style:italic;opacity:0.85}
+
+/* RÈGLES / TABLEAUX */
+.adj-rule{background:white;border-radius:16px;border:0.5px solid rgba(0,0,0,0.08);padding:1.25rem 1.5rem;margin-bottom:1rem}
+.adj-rule p{font-size:0.92rem;color:var(--muted);margin-bottom:1rem;line-height:1.7}
+.adj-rule p strong{color:var(--ink)}
+.adj-table{width:100%;border-collapse:collapse;font-size:0.87rem}
+.adj-table th{background:var(--indigo-l);color:var(--indigo);font-weight:600;padding:8px 12px;text-align:left;border-bottom:2px solid var(--indigo-m)}
+.adj-table td{padding:10px 12px;border-bottom:0.5px solid rgba(0,0,0,0.06);vertical-align:top}
+.adj-table tr:last-child td{border-bottom:none}
+.adj-table td strong{color:var(--indigo)}
+.badge-sv{background:var(--amber-l);color:var(--amber-d);padding:2px 10px;border-radius:20px;font-size:0.78rem;font-weight:500;display:inline-block}
+.badge-pol{background:var(--teal-l);color:var(--teal-d);padding:2px 10px;border-radius:20px;font-size:0.78rem;font-weight:500;display:inline-block}
+.badge-imp{background:var(--coral-l);color:var(--coral-d);padding:2px 10px;border-radius:20px;font-size:0.78rem;font-weight:500;display:inline-block}
+.badge-indigo{background:var(--indigo-l);color:var(--indigo);padding:2px 10px;border-radius:20px;font-size:0.78rem;font-weight:500;display:inline-block}
+.adj-examples{background:var(--indigo-l);border-radius:12px;padding:1rem 1.25rem;margin-top:1rem;font-size:0.9rem;line-height:2.1}
+.adj-examples strong{color:var(--indigo)}
+
+/* TEST DE VOCABULAIRE */
+.vocab-test{background:white;border-radius:16px;border:0.5px solid rgba(0,0,0,0.08);padding:1.4rem 1.5rem;margin-top:1rem}
+.vocab-test-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:1rem}
+.vocab-test-head h3{font-family:'DM Serif Display',Georgia,serif;font-size:1.15rem;font-weight:400;color:var(--indigo)}
+.vocab-test-hint{font-size:0.78rem;color:var(--muted);background:var(--indigo-l);padding:5px 12px;border-radius:20px;border:0.5px solid var(--indigo-m)}
+.vocab-test-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:580px){.vocab-test-grid{grid-template-columns:1fr}}
+.vocab-test-row{display:flex;align-items:center;gap:10px;background:var(--cream);border-radius:12px;padding:10px 14px;border:0.5px solid rgba(0,0,0,0.06)}
+.vocab-test-en{font-size:0.82rem;color:var(--muted);flex:1;font-weight:500;font-style:italic}
+.vocab-test-arrow{color:var(--indigo-m);font-size:0.9rem}
+.vocab-test-fr{font-size:0.85rem;font-weight:600;color:var(--indigo);cursor:pointer;padding:4px 10px;border-radius:20px;background:white;border:1px dashed var(--indigo-m);transition:all 0.25s;flex:1;text-align:center;user-select:none}
+.vocab-test-fr.blurred{filter:blur(6px);color:var(--indigo);background:var(--indigo-l);border-style:solid}
+.vocab-test-fr.blurred:hover{filter:blur(4px);background:#d9dff5}
+.vocab-test-fr.revealed{filter:blur(0);background:var(--teal-l);color:var(--teal-d);border-color:var(--teal-m);border-style:solid;animation:popIn 0.35s}
+.vocab-test-counter{font-size:0.78rem;color:var(--muted);text-align:right;margin-top:0.75rem}
+
+/* BARRE DE PROGRESSION */
+.progress-bar{position:sticky;top:0;z-index:50;background:rgba(255,251,245,0.95);backdrop-filter:blur(8px);padding:0.75rem 1.75rem;border-bottom:0.5px solid rgba(0,0,0,0.08);display:flex;align-items:center;gap:12px}
+.progress-track{flex:1;height:10px;background:rgba(0,0,0,0.07);border-radius:20px;overflow:hidden}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--indigo),var(--gold),var(--pink));border-radius:20px;transition:width 0.5s cubic-bezier(.4,0,.2,1)}
+.progress-score{font-size:0.82rem;font-weight:700;color:var(--indigo);min-width:70px;text-align:right}
+.progress-emoji{font-size:1.2rem;transition:transform 0.3s}
+.progress-emoji.pop{transform:scale(1.5) rotate(10deg)}
+
+/* EXERCICES */
+.exercise-wrap{background:white;border-radius:16px;border:0.5px solid rgba(0,0,0,0.08);overflow:hidden;margin-top:1rem}
+.ex-head{padding:0.85rem 1.25rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.ex-head-1{background:linear-gradient(90deg,var(--indigo),#5c6bc0)}
+.ex-head-2{background:linear-gradient(90deg,var(--purple-d),var(--purple))}
+.ex-head-3{background:linear-gradient(90deg,var(--amber-d),var(--amber))}
+.ex-head-4{background:linear-gradient(90deg,var(--teal-d),var(--teal))}
+.ex-head-5{background:linear-gradient(90deg,var(--pink),#d81b60)}
+.ex-head-6{background:linear-gradient(90deg,var(--coral-d),var(--coral))}
+.ex-head p{color:rgba(255,255,255,0.9);font-size:0.83rem;margin:0}
+.ex-head strong{color:#FAC775}
+.ex-badge{background:rgba(255,255,255,0.15);color:white;font-size:0.75rem;padding:3px 12px;border-radius:20px;font-weight:600}
+
+.q-list{padding:1rem 1.25rem;display:flex;flex-direction:column;gap:1rem}
+.q-item{border:0.5px solid rgba(0,0,0,0.07);border-radius:12px;padding:1rem 1.1rem;background:var(--cream);transition:all 0.3s;position:relative;overflow:hidden}
+.q-item.solved{background:linear-gradient(135deg,var(--indigo-l),#f0f2fa);border-color:var(--indigo-m)}
+.q-item.shake{animation:shake 0.4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.q-num{font-size:0.75rem;font-weight:600;color:var(--muted);margin-bottom:0.35rem;text-transform:uppercase;letter-spacing:0.06em;display:flex;justify-content:space-between;align-items:center}
+.q-text{font-size:0.95rem;margin-bottom:0.5rem;line-height:1.6}
+.q-text strong{color:var(--indigo)}
+.q-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.q-input{padding:8px 16px;font-size:0.9rem;border:1.5px solid rgba(0,0,0,0.15);border-radius:40px;font-family:'DM Sans',system-ui,sans-serif;background:white;color:var(--ink);width:240px;outline:none;transition:border-color 0.15s,box-shadow 0.15s}
+.q-input:focus{border-color:var(--indigo);box-shadow:0 0 0 3px rgba(63,81,181,0.15)}
+.q-btn{color:white;border:none;padding:8px 20px;border-radius:40px;font-family:'DM Sans',system-ui,sans-serif;font-size:0.83rem;font-weight:600;cursor:pointer;transition:background 0.15s,transform 0.1s}
+.q-btn-1{background:var(--indigo)}.q-btn-1:hover{background:#303f9f;transform:scale(0.97)}
+.q-btn-2{background:var(--purple)}.q-btn-2:hover{background:var(--purple-d);transform:scale(0.97)}
+.q-btn-3{background:var(--amber)}.q-btn-3:hover{background:var(--amber-d);transform:scale(0.97)}
+.q-btn-5{background:var(--pink)}.q-btn-5:hover{background:#880e4f;transform:scale(0.97)}
+.q-btn-6{background:var(--coral)}.q-btn-6:hover{background:var(--coral-d);transform:scale(0.97)}
+.q-fb{margin-top:8px;font-size:0.83rem;min-height:1.4rem}
+.ok{background:var(--indigo-l);color:var(--indigo);padding:5px 14px;border-radius:20px;display:inline-block;font-weight:500;animation:popIn 0.3s}
+.nope{background:var(--purple-l);color:var(--purple-d);padding:5px 14px;border-radius:20px;display:inline-block;animation:popIn 0.3s}
+@keyframes popIn{0%{transform:scale(0.85);opacity:0}100%{transform:scale(1);opacity:1}}
+
+/* CHOIX MULTIPLES */
+.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:0.5rem}
+@media(max-width:520px){.choice-grid{grid-template-columns:1fr}}
+.choice-btn{background:white;border:2px solid rgba(0,0,0,0.1);border-radius:14px;padding:12px 14px;text-align:left;font-family:'DM Sans',system-ui,sans-serif;font-size:0.9rem;cursor:pointer;transition:all 0.18s;color:var(--ink);position:relative;overflow:hidden}
+.choice-btn:hover{border-color:var(--indigo-m);transform:translateY(-2px);box-shadow:0 4px 12px rgba(63,81,181,0.1)}
+.choice-btn.selected{border-color:var(--indigo);background:var(--indigo-l);font-weight:500}
+.choice-btn.correct{border-color:var(--indigo);background:var(--indigo-l);color:var(--indigo);font-weight:600;animation:popIn 0.3s}
+.choice-btn.correct::after{content:'✓';position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--indigo);font-weight:700;font-size:1.1rem}
+.choice-btn.wrong{border-color:var(--purple-m);background:var(--purple-l);color:var(--purple-d);animation:shake 0.4s}
+.choice-btn.wrong::after{content:'✗';position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--purple);font-weight:700;font-size:1.1rem}
+.choice-btn:disabled{cursor:default;opacity:0.9}
+
+/* TRI */
+.sort-zone{display:flex;flex-wrap:wrap;gap:10px;margin:0.75rem 0;min-height:52px;padding:10px;background:var(--cream);border-radius:12px;border:2px dashed rgba(0,0,0,0.1)}
+.sort-zone.over{border-color:var(--indigo);background:var(--indigo-l)}
+.sort-chip{background:white;border:1.5px solid rgba(0,0,0,0.12);border-radius:40px;padding:7px 16px;font-size:0.85rem;cursor:grab;transition:all 0.15s;user-select:none;font-family:'DM Sans',system-ui,sans-serif}
+.sort-chip:hover{border-color:var(--indigo-m);transform:translateY(-2px);box-shadow:0 3px 8px rgba(0,0,0,0.08)}
+.sort-chip.dragging{opacity:0.4;cursor:grabbing}
+.sort-chip.placed{cursor:default;background:var(--indigo-l);border-color:var(--indigo-m);color:var(--indigo);font-weight:500}
+.sort-chip.placed::before{content:'✓ ';color:var(--indigo)}
+.sort-zone.correct-zone{border-color:var(--indigo);background:var(--indigo-l)}
+.sort-zone.wrong-zone{border-color:var(--purple-m);background:var(--purple-l)}
+.sort-label{font-size:0.85rem;font-weight:600;color:var(--muted);margin-top:0.5rem}
+
+/* MATCHING */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:0.5rem}
+@media(max-width:520px){.match-cols{grid-template-columns:1fr}}
+.match-col h5{font-size:0.8rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin-bottom:0.5rem}
+.match-item{background:white;border:1.5px solid rgba(0,0,0,0.1);border-radius:12px;padding:10px 14px;font-size:0.87rem;cursor:pointer;transition:all 0.18s;margin-bottom:8px}
+.match-item:hover{border-color:var(--indigo-m)}
+.match-item.active{border-color:var(--indigo);background:var(--indigo-l);box-shadow:0 0 0 3px rgba(63,81,181,0.15)}
+.match-item.matched{background:var(--indigo-l);border-color:var(--indigo-m);color:var(--indigo);cursor:default;opacity:0.85}
+.match-item.matched::after{content:' ✓';color:var(--indigo);font-weight:700}
+.match-item.wrong-pair{animation:shake 0.4s}
+
+/* CONFETTIS */
+.confetti-container{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:999;overflow:hidden}
+.confetti{position:absolute;width:10px;height:10px;opacity:0.9;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(100vh) rotate(720deg);opacity:0}}
+
+/* ENCADRÉ CONTEXTE */
+.context-box{background:var(--ink);color:white;border-radius:16px;padding:1.25rem 1.5rem;margin-top:1rem}
+.context-box h3{font-family:'DM Serif Display',Georgia,serif;font-size:1.05rem;font-weight:400;color:#FAC775;margin-bottom:0.6rem}
+.context-box p{font-size:0.88rem;color:rgba(255,255,255,0.8);line-height:1.8;margin-bottom:0.6rem}
+.context-box p:last-child{margin-bottom:0}
+.context-box strong{color:#FAC775}
+
+/* MEMO */
+.memo{background:var(--ink);color:white;border-radius:16px;padding:1.5rem;margin-top:2rem}
+.memo h3{font-family:'DM Serif Display',Georgia,serif;font-size:1.1rem;font-weight:400;color:#FAC775;margin-bottom:1rem}
+.memo-cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.25rem}
+.memo-col h4{font-size:0.75rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:0.6rem}
+.memo-row{font-size:0.82rem;color:rgba(255,255,255,0.8);margin-bottom:6px;line-height:1.5}
+.memo-row strong{color:#FAC775}
+.memo-row em{color:#AFA9EC;font-style:italic}
+
+/* RESET + FOOTER */
+.reset-bar{display:flex;justify-content:flex-end;padding:0.75rem 1.75rem 0}
+.reset-btn{background:white;border:0.5px solid rgba(0,0,0,0.15);padding:8px 20px;border-radius:40px;cursor:pointer;font-family:'DM Sans',system-ui,sans-serif;font-size:0.83rem;color:var(--muted);transition:background 0.15s}
+.reset-btn:hover{background:#f1f0eb}
+footer{text-align:center;font-size:0.78rem;color:var(--muted);padding:1.5rem 1.75rem;border-top:0.5px solid rgba(0,0,0,0.07);line-height:1.7;margin-top:2rem}
+
+/* DETAILS / REVEAL */
+details{margin-top:0.5rem}
+summary{cursor:pointer;font-size:0.85rem;color:var(--indigo);font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'👁️ ';}
+details[open] summary::before{content:'🔽 ';}
+.reveal-answer{background:var(--indigo-l);border-radius:10px;padding:0.6rem 1rem;margin-top:0.5rem;font-size:0.9rem;line-height:1.7;color:var(--indigo)}
+
+@media(max-width:580px){
+  .hero h1{font-size:1.55rem}
+  .memo-cols{grid-template-columns:1fr}
+  .wrap{padding:1rem 1.1rem}
+  .progress-bar{padding:0.6rem 1.1rem}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">Leçon FLE · B2/C1 · 12 novembre 2026</div>
+  <h1>Le colis du voisin<br><em>quatorze expressions en contexte</em> 📦</h1>
+  <div class="hero-sub">Récit · vocabulaire · grammaire · production</div>
+  <div class="pills">
+    <span class="pill">à l’improviste</span>
+    <span class="pill">un mal pour un bien</span>
+    <span class="pill">à prendre avec des pincettes</span>
+    <span class="pill">quand les poules auront des dents</span>
+    <span class="pill">ça se tient</span>
+  </div>
+</div>
+
+<!-- BARRE DE PROGRESSION -->
+<div class="progress-bar">
+  <span class="progress-emoji" id="progressEmoji">🎯</span>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <span class="progress-score" id="progressScore">0 / 28</span>
+</div>
+
+<div class="wrap">
+
+  <!-- 1. TEXTE -->
+  <div class="sec-head">
+    <div class="sec-num" style="background:var(--indigo-l);color:var(--indigo)">1</div>
+    <h2>Lisez le récit</h2>
+  </div>
+  <p style="font-size:0.85rem;color:var(--muted);margin-bottom:0.75rem">Première lecture sans aide. À la seconde, repérez les expressions surlignées.</p>
+  <button class="reset-btn" id="hl" style="margin-bottom:0.75rem" aria-pressed="false">🔆 Surligner les expressions</button>
+  <div class="text-story" id="story">
+    <p class="dialogue">Jeudi soir, Inès terminait un dossier urgent quand son voisin, M. Barbier, a sonné <mark>à l’improviste</mark>. Il tenait un colis sans nom d’expéditeur.</p>
+    <p class="dialogue">« <mark>Accorde-moi un instant</mark>, a-t-elle dit, j’envoie un message et je suis à vous. »</p>
+    <p class="dialogue">Mais M. Barbier est <mark>un vrai moulin à paroles</mark>. Il était déjà dans le salon et racontait sa semaine, sa sciatique et les travaux de la mairie. <mark>Bref</mark>, vingt minutes plus tard, il en est enfin arrivé au colis.</p>
+    <p class="dialogue">« Le facteur l’a déposé chez moi. La concierge affirme qu’il vient d’un admirateur secret. »</p>
+    <p class="dialogue">Inès a souri : « La concierge ? Ses informations sont <mark>à prendre avec des pincettes</mark>. La semaine dernière, elle jurait que le boulanger était un ancien espion. »</p>
+    <p class="dialogue">« Il y a une étiquette à moitié déchirée, <mark>quand même</mark>. On lit “…rairie du Port”. »</p>
+    <p class="dialogue">« <mark>Prenez votre temps</mark> et réfléchissons. La librairie du Port a fermé en juin, <mark>ce qui veut dire que</mark> ce colis a sans doute attendu des mois quelque part. »</p>
+    <p class="dialogue">M. Barbier s’est gratté la tête. Il n’arrivait pas à <mark>comprendre</mark> qui aurait pu lui envoyer un livre. Lui, lire un roman ? <mark>Quand les poules auront des dents !</mark></p>
+    <p class="dialogue">Il a fini par ouvrir le paquet : un recueil de recettes, avec un mot de sa fille, qui vit à Montréal. Elle l’avait commandé pour son anniversaire, en mars. La librairie avait égaré la commande, <mark>ce qui explique pourquoi</mark> il n’avait rien reçu. Depuis, il croyait qu’elle l’avait oublié et il n’osait plus l’appeler.</p>
+    <p class="dialogue">« Alors ce retard, c’est <mark>un mal pour un bien</mark>, a remarqué Inès. Sans lui, vous n’auriez peut-être jamais su à quel point elle pensait à vous. »</p>
+    <p class="dialogue">« <mark>Ça se tient</mark>, a-t-il murmuré, très ému. Je vais l’appeler tout de suite. <mark>Bonne soirée</mark>, ma petite Inès ! »</p>
+    <p class="dialogue">Il est parti sans ajouter un mot. Pour une fois.</p>
+  </div>
+
+  <!-- ENCADRÉ CONTEXTE -->
+  <div class="context-box">
+    <h3>📍 Pour bien comprendre</h3>
+    <p><strong>Une expression en contexte</strong> : les quatorze expressions de cette leçon sont toutes tirées du récit. Elles ont souvent un équivalent anglais imagé, mais la traduction littérale ne fonctionne pas toujours.</p>
+    <p><strong>Piège signalé dans la leçon</strong> : une <em>personne</em> « à prendre avec des pincettes » est de mauvaise humeur ou susceptible. Ne pas confondre avec l’information à prendre avec des pincettes (douteuse).</p>
+    <p><strong>Objectif B2/C1 :</strong> repérer, comprendre et réemployer des expressions idiomatiques françaises, puis les comparer à leurs équivalents anglais.</p>
+  </div>
+
+  <!-- 2. VOCABULAIRE DES EXPRESSIONS -->
+  <div class="sec-head">
+    <div class="sec-num" style="background:var(--indigo-l);color:var(--indigo)">2</div>
+    <h2>Vocabulaire des expressions <span style="font-size:0.7rem;color:var(--muted);font-family:'DM Sans'">(cliquez pour révéler l’anglais)</span></h2>
+  </div>
+  <div class="vocab-grid" id="cards"></div>
+  <p style="font-size:0.82rem;color:var(--muted);margin-top:0.75rem">⚠️ Piège : une <em>personne</em> « à prendre avec des pincettes » est de mauvaise humeur ou susceptible.</p>
+
+  <!-- 3. COMPRÉHENSION -->
+  <div class="sec-head">
+    <div class="sec-num" style="background:var(--purple-l);color:var(--purple-d)">3</div>
+    <h2>Avez-vous compris ?</h2>
+  </div>
+  <div class="exercise-wrap">
+    <div class="ex-head ex-head-2">
+      <p>Choisissez la bonne réponse.</p>
+      <span class="ex-badge" id="badge-q1">0 / 4</span>
+    </div>
+    <div class="q-list" id="q1"></div>
+  </div>
+
+  <!-- 4. QUELLE EXPRESSION DANS QUELLE SITUATION -->
+  <div class="sec-head">
+    <div class="sec-num" style="background:var(--amber-l);color:var(--amber-d)">4</div>
+    <h2>Quelle expression dans quelle situation ?</h2>
+  </div>
+  <div class="exercise-wrap">
+    <div class="ex-head ex-head-3">
+      <p>Cliquez sur l’expression qui convient.</p>
+      <span class="ex-badge" id="badge-q2">0 / 6</span>
+    </div>
+    <div class="q-list" id="q2"></div>
+  </div>
+
+  <!-- 5. DE L'ANGLAIS AU FRANÇAIS -->
+  <div class="sec-head">
+    <div class="sec-num" style="background:var(--pink-l);color:var(--pink)">5</div>
+    <h2>De l’anglais au français</h2>
+  </div>
+  <p style="font-size:0.85rem;color:var(--muted);margin-bottom:0.75rem">Cachez les cartes du haut. Écrivez l’expression française (une seule variante suffit).</p>
+  <div class="exercise-wrap">
+    <div class="ex-head ex-head-5">
+      <p>Traduisez l’expression anglaise en français.</p>
+      <span class="ex-badge" id="badge-q3">0 / 14</span>
+    </div>
+    <div class="q-list" id="q3"></div>
+  </div>
+
+  <!-- 6. GRAMMAIRE : SANS -->
+  <div class="sec-head">
+    <div class="sec-num" style="background:var(--teal-l);color:var(--teal-d)">6</div>
+    <h2>Grammaire : « sans »</h2>
+  </div>
+  <div class="adj-rule">
+    <p><strong>Sans rien, sans personne, sans jamais, sans aucun</strong> : pas de « pas ». <strong>Sans + nom</strong> souvent sans article (<em>sans nom</em>). Après « sans », <em>un</em> insiste (<em>sans ajouter un mot</em>) et <em>du, de la, des</em> deviennent <em>de</em>. <strong>Sans + infinitif</strong> si le sujet est le même ; <strong>sans que + subjonctif</strong> s’il change.</p>
+  </div>
+  <div class="exercise-wrap">
+    <div class="ex-head ex-head-4">
+      <p>Complétez avec la forme correcte.</p>
+      <span class="ex-badge" id="badge-q4">0 / 6</span>
+    </div>
+    <div class="q-list" id="q4"></div>
+  </div>
+
+  <!-- 7. GRAMMAIRE : DISCOURS INDIRECT -->
+  <div class="sec-head">
+    <div class="sec-num" style="background:var(--coral-l);color:var(--coral-d)">7</div>
+    <h2>Grammaire : le discours indirect</h2>
+  </div>
+  <p style="font-size:0.85rem;color:var(--muted);margin-bottom:0.75rem">Complétez à voix haute, puis révélez la réponse.</p>
+  <div class="exercise-wrap">
+    <div class="ex-head ex-head-6">
+      <p>Transformez au discours indirect.</p>
+      <span class="ex-badge" id="badge-q5">0 / 4</span>
+    </div>
+    <div class="q-list" id="q5"></div>
+  </div>
+
+  <!-- 8. TEST À L'ENVERS -->
+  <div class="sec-head">
+    <div class="sec-num" style="background:var(--blue-l);color:var(--blue)">8</div>
+    <h2>Test à l’envers : traduisez en français</h2>
+  </div>
+  <p style="font-size:0.85rem;color:var(--muted);margin-bottom:0.75rem">Écrivez votre version avant de regarder le corrigé proposé.</p>
+  <div class="exercise-wrap">
+    <div class="ex-head" style="background:linear-gradient(90deg,var(--blue),#10457a)">
+      <p>Traduisez les phrases anglaises en français.</p>
+      <span class="ex-badge" id="badge-q6">0 / 5</span>
+    </div>
+    <div class="q-list" id="q6"></div>
+  </div>
+
+  <!-- 9. MISES EN SCÈNE -->
+  <div class="sec-head">
+    <div class="sec-num" style="background:var(--purple-l);color:var(--purple-d)">9</div>
+    <h2>Mises en scène (niveau B2)</h2>
+  </div>
+  <p style="font-size:0.85rem;color:var(--muted);margin-bottom:0.75rem">Jouez la scène, puis comparez avec l’exemple.</p>
+  <div class="exercise-wrap">
+    <div class="ex-head" style="background:linear-gradient(90deg,var(--purple-d),var(--purple))">
+      <p>À l’oral ou à l’écrit.</p>
+    </div>
+    <div class="q-list" id="q7"></div>
+  </div>
+
+  <div class="reset-bar">
+    <button class="reset-btn" id="resetBtn">⟳ Réinitialiser tous les exercices</button>
+  </div>
+
+  <!-- MEMO -->
+  <div class="memo">
+    <h3>Récapitulatif</h3>
+    <div class="memo-cols">
+      <div class="memo-col">
+        <h4>Expressions clés</h4>
+        <div class="memo-row"><strong>à l’improviste</strong> → out of the blue</div>
+        <div class="memo-row"><strong>accorde-moi un instant</strong> → bear with me</div>
+        <div class="memo-row"><strong>un mal pour un bien</strong> → a blessing in disguise</div>
+        <div class="memo-row"><strong>à prendre avec des pincettes</strong> → take with a grain of salt</div>
+        <div class="memo-row"><strong>un moulin à paroles</strong> → talk the hind legs off a donkey</div>
+        <div class="memo-row"><strong>quand les poules auront des dents</strong> → when pigs fly</div>
+      </div>
+      <div class="memo-col">
+        <h4>Connecteurs & réflexes</h4>
+        <div class="memo-row"><strong>ce qui explique pourquoi</strong> → which is why</div>
+        <div class="memo-row"><strong>ce qui veut dire que</strong> → which means</div>
+        <div class="memo-row"><strong>bref / de toute façon</strong> → anyway</div>
+        <div class="memo-row"><strong>quand même</strong> → though</div>
+        <div class="memo-row"><strong>c’est logique / ça se tient</strong> → that makes sense</div>
+      </div>
+      <div class="memo-col">
+        <h4>Verbes & formules</h4>
+        <div class="memo-row"><strong>comprendre / résoudre</strong> → figure out</div>
+        <div class="memo-row"><strong>prends ton temps</strong> → take your time</div>
+        <div class="memo-row"><strong>bonne journée / soirée</strong> → have a good one</div>
+        <div class="memo-row" style="margin-top:8px;font-style:italic;color:rgba(255,255,255,0.5)">« Sans rien, sans personne : pas de “pas”. »</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Leçon FLE · B2/C1 · Le colis du voisin<br>
+  « Un mal pour un bien » — a blessing in disguise
+</footer>
+
+<div class="confetti-container" id="confettiContainer"></div>
+
+<script>
+/* ============================================================
+   DONNÉES
+   ============================================================ */
+const V = [
+  ["Accorde-moi un instant / sois patient", "bear with me"],
+  ["Un mal pour un bien", "a blessing in disguise"],
+  ["Prendre avec des pincettes", "take with a grain of salt|take with a pinch of salt"],
+  ["Être un moulin à paroles", "talk the hind legs off a donkey|be a chatterbox"],
+  ["À l’improviste / sans prévenir", "out of the blue"],
+  ["Quand les poules auront des dents", "when pigs fly"],
+  ["Ce qui explique pourquoi", "which is why"],
+  ["Ce qui veut dire que", "which means|which means that"],
+  ["Bref / de toute façon", "anyway|anyhow"],
+  ["Quand même / par contre", "though"],
+  ["Comprendre / trouver une solution", "figure out"],
+  ["Prends ton temps", "take your time"],
+  ["Bonne journée / soirée", "have a good one"],
+  ["C’est logique / ça se tient", "that makes sense|it makes sense"]
+];
+
+const Q1 = [
+  ["Pourquoi Inès demande-t-elle un instant ?", ["Elle doit envoyer un message.", "Elle attend un colis.", "Elle prépare le dîner."]],
+  ["Que pense Inès de la concierge ?", ["Ses informations ne sont pas fiables.", "Elle est toujours bien renseignée.", "Elle parle trop peu."]],
+  ["Pourquoi le colis est-il arrivé si tard ?", ["La librairie avait égaré la commande.", "La fille d’Inès l’avait oublié.", "Le facteur était en grève."]],
+  ["En quoi ce retard est-il finalement positif ?", ["M. Barbier mesure l’affection de sa fille et va l’appeler.", "Il a économisé de l’argent.", "Inès a pu finir son dossier."]]
+];
+
+const Q2 = [
+  ["Votre collègue promet de ranger son bureau. Vous n’y croyez pas du tout.", ["Quand les poules auront des dents !", "Prends ton temps.", "Ça se tient."]],
+  ["Un site douteux annonce la gratuité des trains.", ["C’est à prendre avec des pincettes.", "C’est un mal pour un bien.", "Bonne soirée !"]],
+  ["Vous avez raté l’avion, mais vous avez ainsi évité une tempête.", ["C’est un mal pour un bien.", "C’est à l’improviste.", "Accorde-moi un instant."]],
+  ["Après une longue digression, vous revenez à l’essentiel.", ["Bref…", "Quand même…", "Ce qui explique pourquoi…"]],
+  ["Un ami débarque chez vous sans avoir appelé.", ["Il est arrivé à l’improviste.", "Il est arrivé quand même.", "Il a pris son temps."]],
+  ["Le réveil n’a pas sonné : voilà la cause de votre retard.", ["… ce qui explique pourquoi je suis en retard.", "… bref, je suis en retard.", "… je suis en retard à l’improviste."]]
+];
+
+const Q4 = [
+  ["Le colis est arrivé sans ___ d’expéditeur.", ["nom", "le nom", "du nom"]],
+  ["Il est resté vingt minutes sans ___ dire du colis.", ["rien", "quelque chose", "pas"]],
+  ["Inès a travaillé toute la soirée sans voir ___.", ["personne", "quelqu’un", "pas personne"]],
+  ["La librairie a fermé sans ___ le prévenir.", ["jamais", "toujours", "ne pas"]],
+  ["Il a ouvert le paquet sans ___ hésitation.", ["aucune", "aucunes", "pas une de"]],
+  ["Il est parti sans qu’Inès ___ répondre.", ["puisse", "peut", "pourra"]]
+];
+
+const Q5 = [
+  ["Inès dit : « Je termine un dossier. » Inès dit ___.", "qu’elle termine un dossier"],
+  ["M. Barbier demande : « Est-ce que je vous dérange ? » Il demande ___.", "s’il la dérange"],
+  ["Inès demande : « Qu’est-ce qu’il y a dans le colis ? » Elle demande ___.", "ce qu’il y a dans le colis"],
+  ["La concierge a affirmé : « Il vient d’un admirateur. » Elle a affirmé ___.", "qu’il venait d’un admirateur"]
+];
+
+const Q6 = [
+  ["Bear with me, I can’t figure it out.", "Accorde-moi un instant, je n’arrive pas à comprendre."],
+  ["She called out of the blue, which means something is wrong.", "Elle a appelé à l’improviste, ce qui veut dire que quelque chose ne va pas."],
+  ["It’s expensive. It’s good, though.", "C’est cher. C’est bon, quand même."],
+  ["He left without saying anything to anyone.", "Il est parti sans rien dire à personne."],
+  ["She asked me whether I was coming.", "Elle m’a demandé si je venais."]
+];
+
+const Q7 = [
+  ["Monologue (3 min) : racontez un contretemps qui s’est révélé être une chance.", "L’an dernier, mon train a été annulé, ce qui veut dire que j’ai dû dormir chez une cousine. Finalement, c’était un mal pour un bien : nous nous sommes réconciliées."],
+  ["Interaction (5 min) : M. Barbier hésite à appeler sa fille. Convainquez-le.", "— Elle est peut-être occupée. — Prenez votre temps, mais appelez-la. Elle a pensé à votre anniversaire, quand même ! — Ça se tient."],
+  ["Jeu de rôle (5 min) : un client réclame un colis égaré, vous êtes le libraire.", "— Accordez-moi un instant, je vérifie. La commande a été mal classée, ce qui explique pourquoi vous n’avez rien reçu. — Quand même, trois mois !"]
+];
+
+const FR = [
+  "accorde-moi un instant|accordez-moi un instant|sois patient|soyez patient",
+  "un mal pour un bien",
+  "prendre avec des pincettes|à prendre avec des pincettes",
+  "être un moulin à paroles|un moulin à paroles",
+  "à l’improviste|sans prévenir",
+  "quand les poules auront des dents",
+  "ce qui explique pourquoi|c’est pourquoi",
+  "ce qui veut dire que|ce qui veut dire",
+  "bref|de toute façon",
+  "quand même|par contre",
+  "comprendre|trouver une solution",
+  "prends ton temps|prenez votre temps",
+  "bonne journée|bonne soirée",
+  "c’est logique|ça se tient"
+];
+
+const TOTAL = Q1.length + Q2.length + V.length + Q4.length + Q5.length + Q6.length;
+/* total = 4 + 6 + 14 + 6 + 4 + 5 = 39 */
+let solved = { q1: new Set(), q2: new Set(), q3: new Set(), q4: new Set(), q5: new Set(), q6: new Set() };
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z]/g,'');
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
+const $ = id => document.getElementById(id);
+
+/* ============================================================
+   PROGRESSION
+   ============================================================ */
+function updateProgress() {
+  const total = solved.q1.size + solved.q2.size + solved.q3.size + solved.q4.size + solved.q5.size + solved.q6.size;
+  const pct = Math.min(100, (total / TOTAL) * 100);
+  $('progressFill').style.width = pct + '%';
+  $('progressScore').textContent = total + ' / ' + TOTAL;
+  const emoji = $('progressEmoji');
+  if (pct >= 100) { emoji.textContent = '🏆'; emoji.classList.add('pop'); setTimeout(()=>emoji.classList.remove('pop'), 600); }
+  else if (pct >= 75) emoji.textContent = '🔥';
+  else if (pct >= 50) emoji.textContent = '💪';
+  else if (pct >= 25) emoji.textContent = '📚';
+  else emoji.textContent = '🎯';
+
+  $('badge-q1').textContent = solved.q1.size + ' / ' + Q1.length;
+  $('badge-q2').textContent = solved.q2.size + ' / ' + Q2.length;
+  $('badge-q3').textContent = solved.q3.size + ' / ' + V.length;
+  $('badge-q4').textContent = solved.q4.size + ' / ' + Q4.length;
+  $('badge-q5').textContent = solved.q5.size + ' / ' + Q5.length;
+  $('badge-q6').textContent = solved.q6.size + ' / ' + Q6.length;
+
+  if (pct >= 100 && !window._confettiDone) {
+    window._confettiDone = true;
+    launchConfetti();
+  }
+}
+
+/* ============================================================
+   CONFETTIS
+   ============================================================ */
+function launchConfetti() {
+  const container = $('confettiContainer');
+  const colors = ['#3F51B5','#BA7517','#534AB7','#0F6E56','#AD1457','#FAC775'];
+  for (let i = 0; i < 80; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random() * 100 + '%';
+    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    c.style.width = (6 + Math.random() * 8) + 'px';
+    c.style.height = c.style.width;
+    c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    c.style.animationDuration = (2 + Math.random() * 2) + 's';
+    c.style.animationDelay = Math.random() * 0.5 + 's';
+    container.appendChild(c);
+    setTimeout(() => c.remove(), 4500);
+  }
+}
+
+/* ============================================================
+   VOCABULAIRE INTERACTIF (cartes)
+   ============================================================ */
+const cardsGrid = $('cards');
+V.forEach(([fr, en]) => {
+  const card = el('button', 'vocab-card');
+  card.setAttribute('aria-expanded', 'false');
+  card.innerHTML = `<span class="vocab-fr"><span class="expr">${fr}</span></span><span class="vocab-en">${en.split('|')[0]}</span>`;
+  card.onclick = () => {
+    const expanded = card.getAttribute('aria-expanded') === 'true';
+    card.setAttribute('aria-expanded', !expanded);
+    card.classList.toggle('revealed');
+  };
+  cardsGrid.appendChild(card);
+});
+
+/* ============================================================
+   QCM GÉNÉRIQUE
+   ============================================================ */
+function buildQCM(containerId, data, solvedSet, badgeId) {
+  const container = $(containerId);
+  container.textContent = '';
+  data.forEach(([q, options], idx) => {
+    const item = el('div', 'q-item');
+    const num = el('div', 'q-num');
+    num.innerHTML = `<span>Question ${idx+1} / ${data.length}</span><span class="qcm-status"></span>`;
+    const txt = el('div', 'q-text', q);
+    const grid = el('div', 'choice-grid');
+    const fb = el('div', 'q-fb');
+
+    const indexed = options.map((t, i) => ({ t, i, r: Math.random() })).sort((a, b) => a.r - b.r);
+
+    indexed.forEach(({ t, i }) => {
+      const btn = el('button', 'choice-btn', t);
+      btn.onclick = () => {
+        if (item.classList.contains('solved')) return;
+        grid.querySelectorAll('.choice-btn').forEach(b => { b.classList.remove('selected','correct','wrong'); b.disabled = false; });
+        btn.classList.add('selected');
+        if (i === 0) {
+          btn.classList.add('correct');
+          item.classList.add('solved');
+          grid.querySelectorAll('.choice-btn').forEach(b => b.disabled = true);
+          num.querySelector('.qcm-status').textContent = '✅';
+          fb.innerHTML = '<span class="ok">✓ Exact !</span>';
+          if (!solvedSet.has(idx)) { solvedSet.add(idx); updateProgress(); }
+        } else {
+          btn.classList.add('wrong');
+          item.classList.add('shake');
+          setTimeout(() => item.classList.remove('shake'), 400);
+          fb.innerHTML = '<span class="nope">✗ Pas tout à fait… Réessaie !</span>';
+          setTimeout(() => btn.classList.remove('wrong'), 800);
+        }
+      };
+      grid.appendChild(btn);
+    });
+
+    item.append(num, txt, grid, fb);
+    container.appendChild(item);
+  });
+}
+
+/* ============================================================
+   EXERCICE 3 — DE L'ANGLAIS AU FRANÇAIS (saisie)
+   ============================================================ */
+function buildRecall() {
+  const container = $('q3');
+  container.textContent = '';
+  V.forEach(([, en], n) => {
+    const item = el('div', 'q-item');
+    const num = el('div', 'q-num');
+    num.innerHTML = `<span>Expression ${n+1} / ${V.length}</span><span class="comp-status"></span>`;
+    const prompt = el('div', 'q-text', en.split('|')[0]);
+    const row = el('div', 'q-row');
+    const inp = el('input', 'q-input');
+    inp.placeholder = 'Votre traduction';
+    inp.autocomplete = 'off';
+    const btn = el('button', 'q-btn q-btn-5', 'Vérifier');
+    const see = el('button', 'q-btn q-btn-3', 'Voir');
+    const fb = el('div', 'q-fb');
+    const answers = FR[n].split('|').map(norm);
+
+    function lock() { inp.disabled = true; btn.disabled = true; see.disabled = true; btn.textContent = '✓'; }
+    function check() {
+      if (inp.disabled) return;
+      if (!inp.value.trim()) { fb.innerHTML = '<span class="nope">✏️ Écris une réponse.</span>'; return; }
+      if (answers.includes(norm(inp.value))) {
+        inp.classList.add('good');
+        item.classList.add('solved');
+        num.querySelector('.comp-status').textContent = '✅';
+        fb.innerHTML = '<span class="ok">✓ Exact : ' + FR[n].split('|')[0] + '</span>';
+        lock();
+        if (!solved.q3.has(n)) { solved.q3.add(n); updateProgress(); }
+      } else {
+        inp.classList.add('bad');
+        item.classList.add('shake');
+        setTimeout(() => item.classList.remove('shake'), 400);
+        fb.innerHTML = '<span class="nope">Pas encore. Premier mot : ' + FR[n].split('|')[0].split(' ')[0] + '</span>';
+        setTimeout(() => inp.classList.remove('bad'), 800);
+      }
+    }
+    btn.onclick = check;
+    inp.addEventListener('keypress', e => { if (e.key === 'Enter') { e.preventDefault(); check(); } });
+    see.onclick = () => {
+      fb.innerHTML = '<span class="ok">Réponse : ' + FR[n].split('|')[0] + '</span>';
+      lock();
+      if (!solved.q3.has(n)) { solved.q3.add(n); updateProgress(); }
+    };
+    row.append(inp, btn, see);
+    item.append(num, prompt, row, fb);
+    container.appendChild(item);
+  });
+}
+
+/* ============================================================
+   EXERCICES 5-6-7 — REVEAL (details)
+   ============================================================ */
+function buildReveal(containerId, data, solvedSet, badgeId, key) {
+  const container = $(containerId);
+  container.textContent = '';
+  data.forEach(([q, r], idx) => {
+    const item = el('div', 'q-item');
+    const num = el('div', 'q-num');
+    num.innerHTML = `<span>Question ${idx+1} / ${data.length}</span>`;
+    const txt = el('div', 'q-text', q);
+    const details = document.createElement('details');
+    const summary = document.createElement('summary');
+    summary.textContent = 'Voir la réponse';
+    const ans = el('div', 'reveal-answer', r);
+    details.append(summary, ans);
+    details.addEventListener('toggle', () => {
+      if (details.open && !solvedSet.has(idx)) {
+        solvedSet.add(idx);
+        updateProgress();
+      }
+    });
+    item.append(num, txt, details);
+    container.appendChild(item);
+  });
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+function start() {
+  solved = { q1: new Set(), q2: new Set(), q3: new Set(), q4: new Set(), q5: new Set(), q6: new Set() };
+  window._confettiDone = false;
+  buildQCM('q1', Q1, solved.q1, 'badge-q1');
+  buildQCM('q2', Q2, solved.q2, 'badge-q2');
+  buildRecall();
+  buildQCM('q4', Q4, solved.q4, 'badge-q4');
+  buildReveal('q5', Q5, solved.q5, 'badge-q5', 'q5');
+  buildReveal('q6', Q6, solved.q6, 'badge-q6', 'q6');
+
+  // Section 9 : mises en scène (pas de score)
+  const q7 = $('q7');
+  q7.textContent = '';
+  Q7.forEach(([q, r], idx) => {
+    const item = el('div', 'q-item');
+    const num = el('div', 'q-num');
+    num.innerHTML = `<span>Scène ${idx+1} / ${Q7.length}</span>`;
+    const txt = el('div', 'q-text', q);
+    const details = document.createElement('details');
+    const summary = document.createElement('summary');
+    summary.textContent = 'Voir l’exemple de réponse';
+    const ans = el('div', 'reveal-answer', r);
+    details.append(summary, ans);
+    item.append(num, txt, details);
+    q7.appendChild(item);
+  });
+
+  updateProgress();
+}
+
+/* Surlignage */
+$('hl').onclick = function() {
+  const story = $('story');
+  const active = story.classList.toggle('show');
+  this.setAttribute('aria-pressed', active);
+  this.textContent = active ? '🔆 Masquer le surlignage' : '🔆 Surligner les expressions';
+};
+
+$('resetBtn').onclick = start;
+
+start();
+</script>
+</body>
+</html>
