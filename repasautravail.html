@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🇫🇷 French C1 · La Vie au bureau</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Nunito:wght@400;600;700;800&family=Fira+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fdf8f0;--warm:#fffcf7;--blue:#2a4d8f;--red:#c0392b;--navy:#1a3a5c;--ukred:#cf142b;--gold:#e8a020;--teal:#1a8f7a;--lav:#7c5cbf;--green:#2d8a4e;--dark:#1a1a2e;--mid:#3d3d5c;--light:#6b6b8a;--border:#e0d8cc;--shadow:rgba(0,0,0,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--dark);line-height:1.7}
+.page-header{background:linear-gradient(135deg,#1a3a5c 0%,#2a4d8f 40%,#7c5cbf 100%);padding:48px 24px 56px;text-align:center}
+.header-flags{font-size:2rem;margin-bottom:12px}
+.header-tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:20px}
+.header-tag{background:rgba(255,255,255,.15);color:#fff;padding:4px 14px;border-radius:20px;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border:1px solid rgba(255,255,255,.2)}
+.page-header h1{font-family:'Playfair Display',serif;color:#fff;font-size:clamp(1.8rem,5vw,3rem);line-height:1.2;margin-bottom:10px}
+.subtitle{color:rgba(255,255,255,.8);font-weight:600}
+.container{max-width:860px;margin:0 auto;padding:0 20px 60px}
+.section-card{background:var(--warm);border-radius:20px;padding:36px;margin-top:32px;border:1.5px solid var(--border);box-shadow:0 4px 24px var(--shadow);position:relative;overflow:hidden}
+.section-card::before{content:'';position:absolute;top:0;left:0;right:0;height:5px}
+.card-reading::before{background:linear-gradient(90deg,var(--blue),var(--lav))}
+.card-vocab::before{background:linear-gradient(90deg,var(--teal),var(--gold))}
+.card-grammar::before{background:linear-gradient(90deg,var(--lav),var(--red))}
+.card-exercise::before{background:linear-gradient(90deg,var(--gold),var(--green))}
+.card-culture::before{background:linear-gradient(90deg,var(--navy),var(--ukred))}
+.section-label{display:inline-flex;gap:8px;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 14px;border-radius:30px;margin-bottom:18px}
+.label-reading{background:#e8eef8;color:var(--blue)}.label-vocab{background:#e4f4f0;color:var(--teal)}.label-grammar{background:#f0ebf8;color:var(--lav)}.label-exercise{background:#fef5e4;color:#a86f00;border:1px solid #f0d080}.label-culture{background:#fdeaea;color:var(--red)}
+.section-card h2{font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:6px}
+.section-desc{color:var(--light);font-size:.9rem;margin-bottom:24px;font-weight:600}
+.article-intro{background:linear-gradient(135deg,#eef2fa,#f4eefb);border-left:4px solid var(--blue);border-radius:0 12px 12px 0;padding:20px 24px;margin-bottom:20px;font-style:italic;color:var(--mid);font-size:1.05rem}
+.article-body{line-height:1.9}.article-body p{margin-bottom:14px}
+.hl{background:#fff3cd;padding:1px 5px;border-radius:4px;font-weight:700;color:#7a5000}
+.gr{background:#ece4fa;padding:1px 5px;border-radius:4px;font-weight:700;color:#4b2f93}
+.article-source{margin-top:18px;font-size:.8rem;color:var(--light);font-style:italic;padding-top:12px;border-top:1px solid var(--border)}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.vocab-card{background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:14px 18px;cursor:pointer;transition:.2s;position:relative}
+.vocab-card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.1)}
+.vocab-card .fr{font-weight:700;font-size:.95rem}.vocab-card .en{font-size:.85rem;color:var(--teal);font-weight:600;margin-top:2px}
+.vocab-card .example{font-size:.78rem;color:var(--light);font-style:italic;margin-top:6px;line-height:1.4;display:none}
+.vocab-card.revealed .example{display:block}
+.reveal-hint{position:absolute;top:10px;right:12px;font-size:.65rem;color:var(--light)}
+.grammar-columns{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px}
+@media(max-width:600px){.grammar-columns,.compare-grid,.tip-grid{grid-template-columns:1fr!important}.section-card{padding:22px}.vocab-grid{grid-template-columns:1fr 1fr}}
+.grammar-box{border-radius:14px;padding:20px}
+.g1{background:linear-gradient(135deg,#f3eefb,#eef2fa);border:2px solid #d3c6ef}
+.g2{background:linear-gradient(135deg,#fff0f0,#fff8e8);border:2px solid #f5c6c6}
+.grammar-box h3{font-size:.85rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+.g1 h3{color:var(--lav)}.g2 h3{color:var(--red)}
+.grammar-item{margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed rgba(0,0,0,.08)}
+.grammar-item:last-child{border:none;margin:0;padding:0}
+.grammar-formula{font-family:'Fira Mono',monospace;font-size:.82rem;padding:3px 8px;border-radius:6px;display:inline-block;margin-bottom:4px}
+.g1 .grammar-formula{background:#e7defa;color:var(--lav)}.g2 .grammar-formula{background:#fde;color:var(--red)}
+.grammar-example{font-size:.88rem;color:var(--mid);font-style:italic}
+.grammar-table{width:100%;border-collapse:collapse;margin-top:20px;font-size:.9rem}
+.grammar-table th{background:var(--dark);color:#fff;padding:10px 16px;text-align:left;font-size:.8rem}
+.grammar-table td{padding:10px 16px;border-bottom:1px solid var(--border)}
+.grammar-table tr:nth-child(even) td{background:#f9f7f4}
+.fc{font-family:'Fira Mono',monospace;font-size:.82rem;color:var(--lav)}
+.exercise-block{margin-bottom:28px;padding:24px;background:#fff;border-radius:16px;border:1.5px solid var(--border)}
+.exercise-block:last-child{margin-bottom:0}
+.exercise-header{display:flex;gap:14px;margin-bottom:18px}
+.exercise-num{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:800;flex-shrink:0;color:#fff}
+.t1 .exercise-num{background:var(--blue)}.t2 .exercise-num{background:var(--teal)}.t3 .exercise-num{background:var(--lav)}.t4 .exercise-num{background:var(--gold)}.t5 .exercise-num{background:var(--green)}.t6 .exercise-num{background:var(--red)}
+.exercise-title{font-size:1rem;font-weight:800}.exercise-instruction{font-size:.85rem;color:var(--light);font-weight:600}
+.mcq-question,.fill-question,.tf-question,.open-question{margin-bottom:20px}
+.mcq-question p,.tf-statement,.open-question p{font-size:.95rem;margin-bottom:10px;font-weight:700}
+.mcq-options{display:flex;flex-wrap:wrap;gap:8px}
+.mcq-btn,.tf-btn{padding:8px 18px;border-radius:30px;border:2px solid var(--border);background:#fff;font-family:inherit;font-size:.88rem;font-weight:700;cursor:pointer;transition:.15s;color:var(--dark)}
+.mcq-btn:hover,.tf-btn:hover{border-color:var(--teal);color:var(--teal);background:#f0faf5}
+.tf-btns{display:flex;gap:10px;margin-bottom:8px}
+.correct{background:#d4edda!important;border-color:var(--green)!important;color:var(--green)!important}
+.wrong{background:#fde8e8!important;border-color:var(--red)!important;color:var(--red)!important}
+.fill-sentence{font-size:.95rem;font-weight:600;line-height:2;margin-bottom:6px}
+.fill-input{border:none;border-bottom:2px solid var(--lav);outline:none;font-family:inherit;font-size:.95rem;font-weight:700;color:var(--lav);background:transparent;width:150px;padding:2px 4px}
+.fill-input.ok{border-color:var(--green);color:var(--green)}.fill-input.ko{border-color:var(--red);color:var(--red)}
+.open-textarea{width:100%;padding:12px 16px;border:1.5px solid var(--border);border-radius:12px;font-family:inherit;font-size:.9rem;background:#fafaf8;resize:vertical;min-height:80px;outline:none}
+.open-textarea:focus{border-color:var(--lav);background:#fff}
+.correction-box{display:none;margin-top:10px;background:linear-gradient(135deg,#e8f5e9,#f1f8e9);border:1.5px solid #a8d8a8;border-radius:12px;padding:14px 18px}
+.correction-box.show{display:block}
+.correction-label{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--green);margin-bottom:6px}
+.correction-text{font-size:.88rem}.correction-text strong{color:var(--green)}.correction-text em{color:var(--light);font-size:.82rem}
+.btn{padding:10px 22px;border-radius:30px;border:none;font-family:inherit;font-weight:800;font-size:.85rem;cursor:pointer;transition:.18s;margin-top:8px}
+.btn-check{background:var(--teal);color:#fff}.btn-check:hover{background:#136b5c}
+.btn-reveal{background:transparent;border:2px solid var(--lav);color:var(--lav)}.btn-reveal:hover{background:var(--lav);color:#fff}
+.badge{display:inline-block;font-size:.72rem;font-weight:800;padding:3px 12px;border-radius:20px;text-transform:uppercase;margin-left:8px;vertical-align:middle}
+.b-m{background:#fff3cd;color:#7a5000}.b-h{background:#fde8e8;color:var(--red)}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.compare-card{border-radius:16px;padding:22px}
+.compare-card.france{background:linear-gradient(135deg,#f0f4ff,#fafcff);border:2px solid #c8d8f8}
+.compare-card.uk{background:linear-gradient(135deg,#fff0f0,#fffcfc);border:2px solid #f8c8c8}
+.compare-card h3{font-size:1rem;font-weight:800;margin-bottom:14px}.france h3{color:var(--blue)}.uk h3{color:var(--ukred)}
+.compare-item{font-size:.88rem;padding:6px 0;border-bottom:1px dashed rgba(0,0,0,.07);color:var(--mid)}
+.compare-item:last-child{border:none}
+.progress-section{background:var(--warm);border-radius:20px;padding:24px 36px;margin-top:32px;border:1.5px solid var(--border);text-align:center}
+.progress-title{font-weight:800;margin-bottom:14px}
+.progress-bar-outer{background:#e8e4dc;border-radius:30px;height:14px;overflow:hidden;margin-bottom:8px}
+#progressBar{height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));width:0;transition:width .5s}
+.progress-score{font-size:.88rem;color:var(--light);font-weight:700}#score-display{font-weight:800;color:var(--dark)}
+.match-container{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px}
+.match-col{display:flex;flex-direction:column;gap:8px}
+.match-item{padding:10px 16px;border-radius:10px;font-size:.88rem;font-weight:700;cursor:pointer;border:2px solid transparent;transition:.15s}
+.m-fr{background:#eef2fa;color:var(--blue);border-color:#c8d8f8}.m-def{background:#f4eefb;color:var(--lav);border-color:#ddd0f5}
+.match-item.selected{transform:scale(1.02);box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.match-item.mok{background:#d4edda;color:var(--green);border-color:var(--green)}
+.match-item.mko{background:#fde8e8;color:var(--red);border-color:var(--red)}
+.tip-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tip-grid ul{list-style:none;font-size:.88rem;color:var(--mid);display:flex;flex-direction:column;gap:6px}
+.blur-ans{display:inline-block;cursor:pointer;filter:blur(7px);transition:filter .25s;user-select:none;font-weight:800;color:var(--teal);background:#e4f4f0;padding:6px 16px;border-radius:12px}.blur-ans.open{filter:none;user-select:text}.blur-hint{font-size:.72rem;color:var(--light);margin-left:8px}
+.page-footer{background:var(--dark);color:rgba(255,255,255,.6);text-align:center;padding:28px;font-size:.82rem;margin-top:60px}
+.page-footer strong{color:#fff}
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="header-flags">🇫🇷 🤝 🇬🇧</div>
+  <div class="header-tags">
+    <span class="header-tag">French C1</span><span class="header-tag">📖 Lecture</span><span class="header-tag">📚 Vocabulaire</span><span class="header-tag">📐 Grammaire</span><span class="header-tag">✍️ Exercices</span><span class="header-tag">🌍 Culture</span>
+  </div>
+  <h1>La vie au bureau<br><em>à la française</em></h1>
+  <div class="subtitle">Vu du Royaume-Uni · French C1 Culture Lesson</div>
+</div>
+
+<div class="container">
+
+  <div class="progress-section">
+    <div class="progress-title">🏆 Votre progression dans la leçon</div>
+    <div class="progress-bar-outer"><div id="progressBar"></div></div>
+    <div class="progress-score">Score : <span id="score-display">0 / 18</span> points</div>
+  </div>
+
+  <!-- LECTURE -->
+  <div class="section-card card-reading">
+    <span class="section-label label-reading">📰 Lecture</span>
+    <h2>Codes non écrits : décrypter l'entreprise française</h2>
+    <div class="section-desc">Texte original inspiré d'articles du Financial Times et du Guardian, parus dans Courrier international — 2026</div>
+    <div class="article-intro">Vu du Royaume-Uni – <em>Verticalité du pouvoir, présentéisme, rituels du déjeuner : un correspondant britannique à Paris ausculte ce que nul contrat de travail ne stipule.</em></div>
+    <div class="article-body">
+      <p>Il suffit parfois d'une seule réunion pour saisir ce qui sépare le bureau parisien de son homologue londonien. Lors d'un comité de direction auquel j'ai assisté, le PDG a <span class="hl">coupé la parole</span> à sa directrice des ressources humaines avant de l'<span class="hl">incendier</span>, devant une dizaine de collaborateurs, pour avoir « manqué de rigueur ». Personne n'a bronché. À Londres, pareille <span class="hl">engueulade</span> aurait valu à son auteur une convocation, voire un article au vitriol dans la presse économique. Ici, elle relève de l'ordre naturel des choses : le dirigeant <span class="hl">fait étalage de</span> son autorité, et l'on <span class="hl">se plie à</span> la <span class="hl">verticalité</span> du pouvoir.</p>
+      <p>Il serait pourtant naïf de croire que la hiérarchie française ne repose que sur la crainte. <span class="gr">Bien que</span> la durée légale du travail <span class="gr">soit</span> fixée à 35 heures, ce sont les cadres, soumis au forfait jours, qui incarnent le véritable pilier de la maison — et nul ne les compte. <span class="gr">Ce qui</span> importe, <span class="gr">c'est</span> moins le nombre d'heures effectuées que l'<span class="hl">ostentation</span> d'une disponibilité permanente : quitter le bureau avant son supérieur reste <span class="hl">mal vu</span>. Ce <span class="hl">présentéisme</span> n'est écrit nulle part ; c'est pourtant lui <span class="gr">qui</span> dicte les carrières.</p>
+      <p>Quant à la pause méridienne, <span class="gr">quelque</span> sacrée <span class="gr">qu'</span>elle <span class="gr">paraisse</span>, elle n'a plus la superbe d'antan. Les jeunes salariés <span class="hl">déjeunent sur le pouce</span> de plus en plus souvent, à la grande surprise des Parisiens de la génération précédente. Mais le déjeuner collectif demeure un <span class="hl">lieu de jaugeage</span> où se mesurent les loyautés et se nouent les alliances. Un trentenaire m'a confié qu'<span class="gr">à force de</span> décliner les invitations, il s'était retrouvé tenu à l'écart des décisions qui se prenaient autour du café. Son contrat n'a pas été prolongé, <span class="gr">sans que</span> personne <span class="gr">ait</span> jamais évoqué ce refus.</p>
+      <p>Reste la <span class="hl">méfiance</span>, que le visiteur anglo-saxon prend d'abord pour de la froideur. Elle n'en est pas moins une forme de politesse : la confiance se mérite lentement, et le <span class="hl">vouvoiement</span>, même entre collègues de vingt ans, en est le signe. Là où le Britannique adopte d'emblée le prénom et la plaisanterie, le Français préfère une <span class="hl">distance polie</span> — <span class="gr">à moins que</span> l'intimité ne <span class="gr">se soit</span> installée de longue date.</p>
+      <p>On <span class="gr">a beau</span> railler ces usages, l'expatrié finit par s'y faire, et parfois par les regretter à son retour. Tout compte fait, la hiérarchie française est moins brutale qu'elle n'en a l'air, <span class="gr">pourvu qu'</span>on en <span class="gr">maîtrise</span> les codes — ou, plus exactement, <span class="gr">pourvu qu'</span>on <span class="gr">accepte</span> de les apprendre.</p>
+    </div>
+    <div class="article-source">📌 Texte original, librement inspiré de : Financial Times et The Guardian / Courrier international, mars–avril 2026. En <span class="gr">violet</span> : structures grammaticales de la leçon.</div>
+  </div>
+
+  <!-- VOCAB -->
+  <div class="section-card card-vocab">
+    <span class="section-label label-vocab">📚 Vocabulaire</span>
+    <h2>Mots et expressions clés</h2>
+    <div class="section-desc">Cliquez sur une carte pour voir un exemple en contexte !</div>
+    <div class="vocab-grid" id="vocab"></div>
+  </div>
+
+  <!-- TEST VOCAB -->
+  <div class="section-card card-vocab">
+    <span class="section-label label-vocab">🧠 Test de vocabulaire</span>
+    <h2>Testez vos acquis</h2>
+    <div class="section-desc">Cherchez la réponse de tête, puis cliquez sur la zone floutée pour la révéler</div>
+    <div id="vtest"></div>
+  </div>
+
+  <!-- GRAMMAIRE -->
+  <div class="section-card card-grammar">
+    <span class="section-label label-grammar">📐 Grammaire</span>
+    <h2>Subjonctif, mise en relief et concession</h2>
+    <div class="section-desc">Trois outils pour nuancer, hiérarchiser et argumenter à l'écrit comme à l'oral</div>
+    <div class="grammar-columns">
+      <div class="grammar-box g1">
+        <h3>🟣 Subjonctif : concession, restriction, condition</h3>
+        <div class="grammar-item"><div class="grammar-formula">bien que / quoique + subj.</div><div class="grammar-example"><strong>Bien que</strong> la loi <strong>fixe</strong> 35 h, les cadres travaillent plus.</div></div>
+        <div class="grammar-item"><div class="grammar-formula">sans que + subj. (sujet différent)</div><div class="grammar-example">Il a été écarté <strong>sans que</strong> personne <strong>ne s'en explique</strong>.</div></div>
+        <div class="grammar-item"><div class="grammar-formula">à moins que (ne) + subj.</div><div class="grammar-example">Il restera, <strong>à moins que</strong> le PDG <strong>ne</strong> décide autrement.</div></div>
+        <div class="grammar-item"><div class="grammar-formula">pourvu que + subj.</div><div class="grammar-example">Ça marche <strong>pourvu que</strong> l'on <strong>respecte</strong> les codes.</div></div>
+        <div class="grammar-item"><div class="grammar-formula">il est regrettable / étonnant que + subj.</div><div class="grammar-example">Il est regrettable que les cadres <strong>puissent</strong> rarement refuser.</div></div>
+      </div>
+      <div class="grammar-box g2">
+        <h3>🔴 Mise en relief</h3>
+        <div class="grammar-item"><div class="grammar-formula">c'est … qui / que …</div><div class="grammar-example"><strong>C'est</strong> le présentéisme <strong>qui</strong> dicte les carrières.</div></div>
+        <div class="grammar-item"><div class="grammar-formula">ce qui / ce que … c'est …</div><div class="grammar-example"><strong>Ce qui</strong> m'a frappé, <strong>c'est</strong> le silence de la salle.</div></div>
+        <div class="grammar-item"><div class="grammar-formula">ce dont / ce à quoi … c'est …</div><div class="grammar-example"><strong>Ce dont</strong> on se méfie, <strong>c'est</strong> la familiarité excessive.</div></div>
+        <div class="grammar-item"><div class="grammar-formula">c'est … que + proposition</div><div class="grammar-example"><strong>C'est</strong> à Paris <strong>que</strong> j'ai appris à me taire en réunion.</div></div>
+      </div>
+    </div>
+    <table class="grammar-table">
+      <thead><tr><th>Structure de concession</th><th>Mode</th><th>Exemple</th></tr></thead>
+      <tbody>
+        <tr><td class="fc">avoir beau + infinitif</td><td>—</td><td><em>On a beau railler ces usages, on s'y fait.</em></td></tr>
+        <tr><td class="fc">quelque / si / aussi + adj. + que</td><td>subjonctif</td><td><em>Quelque sacrée qu'elle paraisse, la pause évolue.</em></td></tr>
+        <tr><td class="fc">tout + adj. + que</td><td>indicatif (ou subj.)</td><td><em>Tout puissant qu'il est, il doit rendre des comptes.</em></td></tr>
+        <tr><td class="fc">quel(le)(s) que soit / soient</td><td>subjonctif</td><td><em>Quel que soit son poste, chacun vouvoie.</em></td></tr>
+        <tr><td class="fc">certes … mais / il n'en reste pas moins que</td><td>indicatif</td><td><em>Certes, l'ambiance est formelle, mais elle est loyale.</em></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CULTURE -->
+  <div class="section-card card-culture">
+    <span class="section-label label-culture">🌍 Comparaison culturelle</span>
+    <h2>France 🆚 Royaume-Uni</h2>
+    <div class="section-desc">Le travail en entreprise : deux cultures, deux approches</div>
+    <div class="compare-grid">
+      <div class="compare-card france"><h3>🇫🇷 En France</h3>
+        <div class="compare-item">🔴 Pouvoir vertical, décisions descendantes</div>
+        <div class="compare-item">🔴 Critique publique parfois tolérée</div>
+        <div class="compare-item">🟡 Cadres au forfait jours : disponibilité attendue</div>
+        <div class="compare-item">🟡 Vouvoiement et distance polie</div>
+        <div class="compare-item">🔵 Déjeuner = lieu de réseau informel</div>
+        <div class="compare-item">🔵 Confiance lente, mais durable</div>
+      </div>
+      <div class="compare-card uk"><h3>🇬🇧 Au Royaume-Uni</h3>
+        <div class="compare-item">🟢 Management plus horizontal, feedback « sandwich »</div>
+        <div class="compare-item">🟢 Réprimande publique très mal perçue</div>
+        <div class="compare-item">🟡 Heures de bureau plus visibles et contrôlées</div>
+        <div class="compare-item">🟡 Prénom et humour d'emblée</div>
+        <div class="compare-item">🔵 Déjeuner rapide, souvent solitaire</div>
+        <div class="compare-item">🔵 Cordialité immédiate, parfois superficielle</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXERCICES -->
+  <div class="section-card card-exercise">
+    <span class="section-label label-exercise">✍️ Exercices interactifs</span>
+    <h2>Mettez en pratique !</h2>
+    <div class="section-desc">Compréhension fine, grammaire, vocabulaire nuancé et production écrite</div>
+    <div id="exercises"></div>
+
+    <!-- Ex 5 : réécriture -->
+    <div class="exercise-block t5">
+      <div class="exercise-header"><div class="exercise-num">5</div><div><div class="exercise-title">Reformulez <span class="badge b-h">● Avancé</span></div><div class="exercise-instruction">Réécrivez en utilisant la structure demandée.</div></div></div>
+      <div id="open5"></div>
+    </div>
+
+    <!-- Ex 6 : production -->
+    <div class="exercise-block t6">
+      <div class="exercise-header"><div class="exercise-num">6</div><div><div class="exercise-title">Production écrite <span class="badge b-h">● Avancé</span></div><div class="exercise-instruction">Rédigez 4 à 6 phrases, en mobilisant au moins deux structures de la leçon.</div></div></div>
+      <div id="open6"></div>
+    </div>
+  </div>
+
+  <!-- ASTUCE -->
+  <div class="section-card card-culture" style="background:linear-gradient(135deg,#f0f8ff,#f5f0ff)">
+    <span class="section-label label-culture">💡 À retenir</span>
+    <h2>Synthèse de la leçon</h2>
+    <div class="section-desc">Les réflexes C1 à acquérir</div>
+    <div class="tip-grid">
+      <div style="background:#fff;border-radius:12px;padding:16px;border:1.5px solid #c8d8f8"><div style="font-weight:800;color:var(--blue);margin-bottom:10px">📐 Grammaire</div>
+        <ul><li>✦ Subjonctif après <em>bien que, sans que, à moins que, pourvu que</em></li><li>✦ Mise en relief : <em>c'est… qui/que, ce qui… c'est</em></li><li>✦ Concession : <em>avoir beau, quelque… que, quel que soit</em></li></ul></div>
+      <div style="background:#fff;border-radius:12px;padding:16px;border:1.5px solid #f8c8c8"><div style="font-weight:800;color:var(--ukred);margin-bottom:10px">🌍 Culture</div>
+        <ul><li>✦ Les codes implicites pèsent plus que les règles écrites</li><li>✦ Disponibilité visible = capital professionnel</li><li>✦ Distance polie ≠ hostilité</li></ul></div>
+    </div>
+  </div>
+</div>
+
+<div class="page-footer"><strong>French C1 · La Vie au bureau</strong> &nbsp;·&nbsp; Texte original inspiré de The Guardian / Financial Times via Courrier international &nbsp;·&nbsp; 🇫🇷 Bonne continuation !</div>
+
+<script>
+const MAX=18;let score=0;
+const upd=()=>{document.getElementById('progressBar').style.width=Math.round(score/MAX*100)+'%';document.getElementById('score-display').textContent=score+' / '+MAX};
+const $=id=>document.getElementById(id);
+const corr=(id,label,html)=>`<div class="correction-box" id="${id}"><div class="correction-label">${label}</div><div class="correction-text">${html}</div></div>`;
+
+// VOCAB
+const vocab=[
+["un PDG","Personne qui dirige une entreprise (président-directeur général).","« Le PDG a fait irruption dans la salle. »"],
+["incendier (qqn)","Réprimander très violemment, souvent en public.","« Il l'a incendiée devant toute l'équipe. »"],
+["une engueulade (fam.)","Vive dispute ; échange de reproches violents, en registre familier.","« Pareille engueulade serait impensable à Londres. »"],
+["faire étalage de","Montrer avec ostentation, afficher pour impressionner.","« Il fait étalage de son autorité. »"],
+["se plier à","Accepter de respecter une règle, s'y soumettre.","« L'expatrié finit par se plier à ces usages. »"],
+["le présentéisme","Fait de rester longtemps au bureau pour paraître investi, quelle que soit l'efficacité.","« Le présentéisme dicte les promotions. »"],
+["le forfait jours","Contrat où le temps de travail est compté en jours par an, et non en heures.","« Les cadres au forfait jours ne comptent pas leurs heures. »"],
+["mal vu(e)","Mal considéré ; désapprouvé socialement.","« Partir le premier est mal vu. »"],
+["déjeuner sur le pouce","Manger rapidement, sans prendre un vrai repas assis.","« Ils déjeunent sur le pouce devant l'écran. »"],
+["tenir à l'écart","Exclure ; ne pas associer à un groupe ou à une décision.","« Il a été tenu à l'écart des décisions. »"],
+["la méfiance","Attitude de celui qui se défie et n'accorde pas facilement sa confiance.","« La méfiance initiale cède avec le temps. »"],
+["le vouvoiement","Emploi de « vous » pour s'adresser à une seule personne, par politesse ou distance.","« Le vouvoiement marque le respect. »"],
+["ne pas broncher","Ne manifester aucune réaction, ne pas protester.","« Personne n'a bronché. »"],
+["railler","Se moquer avec ironie de quelqu'un ou de quelque chose.","« On a beau railler ces usages… »"],
+["la superbe","Assurance orgueilleuse ; allure fière et dominatrice.","« La pause n'a plus la superbe d'antan. »"],
+["s'y faire","S'habituer à une situation qui déplaisait d'abord.","« À la longue, on s'y fait. »"]];
+$('vocab').innerHTML=vocab.map(v=>`<div class="vocab-card" onclick="this.classList.toggle('revealed')"><span class="reveal-hint">cliquer ▾</span><div class="fr">${v[0]}</div><div class="en">${v[1]}</div><div class="example">${v[2]}</div></div>`).join('');
+
+const vq=[
+["1. Reprendre vertement quelqu'un devant les autres, c'est le…",["railler","incendier","tenir à l'écart"],1,"<em>Incendier</em> = réprimander très violemment."],
+["2. « Une vive dispute, un éclat de voix » (registre familier) se dit…",["une engueulade","la superbe","le forfait jours"],0,"<em>Engueulade</em> appartient au registre familier."],
+["3. Complétez : Quand le PDG a haussé le ton, personne n'a ____.",["raillé","bronché","déjeuné"],1,"<em>Ne pas broncher</em> = ne manifester aucune réaction."],
+["4. Un comportement désapprouvé socialement est…",["mal vu","sur le pouce","fait à l'écart"],0,"<em>Mal vu</em> = mal considéré."],
+["5. Complétez : À force de refuser les invitations, il a été ____ des décisions informelles.",["tenu à l'écart","plié à","incendié"],0,"<em>Tenir à l'écart</em> = exclure."],
+["6. Complétez : Le dirigeant ____ son autorité pour impressionner l'équipe.",["se fait à","fait étalage de","bronche"],1,"<em>Faire étalage de</em> = montrer avec ostentation."]];
+$('vtest').innerHTML=vq.map((q,i)=>`<div class="mcq-question"><p>${q[0].replace(/^(\d+\. )/,'$1')}</p><span class="blur-ans" onclick="this.classList.add('open');this.nextElementSibling.style.display='none';document.getElementById('vq${i}-c').classList.add('show')">${q[1][q[2]]}</span><span class="blur-hint">👆 cliquez pour révéler</span>${corr('vq'+i+'-c','✅ Explication',q[3])}</div>`).join('');
+
+// EXERCICES
+const mcq=[
+["1. L'épisode du comité de direction illustre surtout…",["une dérive isolée et sanctionnée","une verticalité du pouvoir socialement acceptée","un conflit d'ordre juridique"],1,"Personne n'a bronché : l'humiliation publique « relève de l'ordre naturel des choses »."],
+["2. Selon l'auteur, ce qui importe pour les cadres, c'est avant tout…",["le nombre d'heures déclarées","les résultats chiffrés de l'année","l'apparence d'une disponibilité permanente"],2,"« L'ostentation d'une disponibilité permanente » compte plus que les heures."],
+["3. Pourquoi le déjeuner collectif demeure-t-il important ?",["Parce que la loi l'impose aux salariés","Parce qu'il s'y jauge les loyautés et s'y nouent des alliances","Parce qu'il est pris en charge par l'entreprise"],1,"Il reste un « lieu de jaugeage » où se tissent les alliances informelles."],
+["4. Pour l'auteur, le vouvoiement entre collègues traduit…",["une froideur hostile","un archaïsme administratif","une confiance qui se construit lentement"],2,"La confiance « se mérite lentement » : la distance est une forme de politesse."]];
+let h=`<div class="exercise-block t1"><div class="exercise-header"><div class="exercise-num">1</div><div><div class="exercise-title">Compréhension fine <span class="badge b-m">● Intermédiaire+</span></div><div class="exercise-instruction">Choisissez la réponse la plus juste (QCM)</div></div></div>`;
+mcq.forEach((q,i)=>{h+=`<div class="mcq-question" id="mcq${i}"><p>${q[0]}</p><div class="mcq-options">${q[1].map((o,j)=>`<button class="mcq-btn" data-ok="${j==q[2]}" onclick="checkMCQ(this,'mcq${i}')">${o}</button>`).join('')}</div>${corr('mcq'+i+'-c','✅ Correction','<strong>'+q[1][q[2]]+'</strong> — '+q[3])}</div>`});
+h+='</div>';
+
+const fills=[
+["Bien que la durée légale du travail ____ (être) de 35 heures, les cadres dépassent largement ce plafond.","soit","Bien que + subjonctif : <strong>soit</strong> (être)."],
+["Il restera dans l'entreprise, à moins que le PDG ne ____ (vouloir) le remplacer.","veuille","À moins que + subjonctif : <strong>veuille</strong> (vouloir)."],
+["Elle a signé sans que personne lui ____ (avoir) expliqué la clause de mobilité.","ait","Sans que + subjonctif, sujet différent : <strong>ait</strong> expliqué (passé du subjonctif)."],
+["Il est regrettable que les cadres ____ (pouvoir) si rarement refuser une mission.","puissent","Jugement + que + subjonctif : <strong>puissent</strong> (pouvoir)."],
+["____ m'a frappé, c'est le silence qui a suivi la réprimande. (mise en relief)","ce qui","Ce qui m'a frappé, c'est… — <strong>ce qui</strong> reprend le sujet du verbe « a frappé »."]];
+h+=`<div class="exercise-block t2"><div class="exercise-header"><div class="exercise-num">2</div><div><div class="exercise-title">Complétez avec la forme correcte <span class="badge b-m">● Intermédiaire+</span></div><div class="exercise-instruction">Conjuguez le verbe ou complétez la structure.</div></div></div>`;
+fills.forEach((f,i)=>{h+=`<div class="fill-question"><div class="fill-sentence">${f[0].replace('____',`<input class="fill-input" id="f${i}" placeholder="…">`)}</div><button class="btn btn-check" onclick="checkFill(${i})">Vérifier</button>${corr('f'+i+'-c','✅ Correction',f[2])}</div>`});
+h+='</div>';
+
+const tfs=[
+["11. La semaine de 35 heures s'applique de la même façon à tous les salariés français.","faux","<strong>Faux.</strong> Les cadres au forfait jours y échappent : « nul ne les compte »."],
+["12. Au Royaume-Uni, une engueulade du PDG en réunion passerait sans doute inaperçue.","faux","<strong>Faux.</strong> À Londres, elle aurait valu une convocation, voire un article au vitriol."],
+["13. L'auteur affirme que le déjeuner collectif a totalement disparu en France.","faux","<strong>Faux.</strong> Il a perdu sa « superbe », mais « demeure un lieu de jaugeage »."],
+["14. L'auteur suggère que l'expatrié peut finir par regretter certains usages français.","vrai","<strong>Vrai.</strong> « …et parfois par les regretter à son retour. »"]];
+h+=`<div class="exercise-block t3"><div class="exercise-header"><div class="exercise-num">3</div><div><div class="exercise-title">Vrai ou Faux ? <span class="badge b-m">● Intermédiaire+</span></div><div class="exercise-instruction">Attention aux nuances du texte.</div></div></div>`;
+tfs.forEach((t,i)=>{h+=`<div class="tf-question" id="tf${i}"><div class="tf-statement">${t[0]}</div><div class="tf-btns"><button class="tf-btn" data-v="vrai" data-ok="${t[1]}" onclick="checkTF(this,'tf${i}')">Vrai</button><button class="tf-btn" data-v="faux" data-ok="${t[1]}" onclick="checkTF(this,'tf${i}')">Faux</button></div>${corr('tf'+i+'-c','✅ Correction',t[2])}</div>`});
+h+='</div>';
+
+const pairs=[["incendier","réprimander violemment"],["faire étalage de","exhiber avec ostentation"],["se plier à","se soumettre à"],["une engueulade","une vive dispute (fam.)"],["railler","tourner en dérision"]];
+const right=[...pairs.keys()].sort((a,b)=>(a*3+1)%5-(b*3+1)%5);
+h+=`<div class="exercise-block t4"><div class="exercise-header"><div class="exercise-num">4</div><div><div class="exercise-title">Mots et définitions <span class="badge b-h">● Avancé</span></div><div class="exercise-instruction">Cliquez sur un mot, puis sur sa définition.</div></div></div><div class="match-container"><div class="match-col">${pairs.map((p,i)=>`<div class="match-item m-fr" data-id="${i}" onclick="hm(this)">${p[0]}</div>`).join('')}</div><div class="match-col">${right.map(i=>`<div class="match-item m-def" data-id="${i}" onclick="hm(this)">${pairs[i][1]}</div>`).join('')}</div></div><div id="match-result" style="font-weight:700;color:var(--green);min-height:24px"></div></div>`;
+$('exercises').innerHTML=h;
+
+const open5=[
+["15. « Le présentéisme dicte les carrières. »","Mettez le sujet en relief avec <strong>c'est … qui</strong> :","C'est le présentéisme qui dicte les carrières.","Autre option : « Ce qui dicte les carrières, c'est le présentéisme. »"],
+["16. « Bien qu'il soit très compétent, on ne le promeut pas. »","Reformulez avec <strong>avoir beau</strong> :","Il a beau être très compétent, on ne le promeut pas.","Variante : « Quelque compétent qu'il soit, on ne le promeut pas. »"],
+["17. « Les salariés se méfient de leur hiérarchie, ce qui complique le dialogue. »","Nominalisez la première proposition :","La méfiance des salariés envers leur hiérarchie complique le dialogue.","La nominalisation allège la phrase et caractérise le style écrit soutenu."]];
+$('open5').innerHTML=open5.map((q,i)=>`<div class="open-question"><p>${q[0]}<br><small style="color:var(--light)">${q[1]}</small></p><textarea class="open-textarea" placeholder="Votre réponse…"></textarea><button class="btn btn-reveal" onclick="tg('o5-${i}')">Voir la correction</button>${corr('o5-'+i,'✅ Correction suggérée','<strong>'+q[2]+'</strong> <em>'+q[3]+'</em>')}</div>`).join('');
+const open6=[
+["18. Pourquoi l'auteur parle-t-il de « codes non écrits » ? Illustrez avec un exemple du texte.","Les « codes non écrits » désignent les usages que nul règlement ne formule mais que chacun doit respecter. Le présentéisme en est un exemple : bien qu'aucune règle n'impose de rester tard, quitter le bureau avant son supérieur reste mal vu.","Placeholder"],
+["19. Comparez la façon dont on gère la critique publique en France et au Royaume-Uni. Utilisez <em>alors que</em> et <em>quelque… que</em> ou <em>avoir beau</em>.","En France, la critique publique peut relever de l'autorité du dirigeant, alors qu'au Royaume-Uni elle serait perçue comme une faute. Quelque abrupte qu'elle paraisse, elle n'est pas toujours vécue comme une humiliation par ceux qui en maîtrisent les codes.","Placeholder"],
+["20. 💬 Et vous ? Pourriez-vous vous adapter à la culture d'entreprise française ? Argumentez en employant <em>bien que</em> et <em>ce qui… c'est</em>.","Bien que je sois habitué(e) à un management horizontal, je pense pouvoir m'adapter. Ce qui me déroutera le plus, c'est sans doute la distance du vouvoiement, mais je suis prêt(e) à l'apprivoiser, pourvu qu'on m'explique les règles implicites.","Placeholder"]];
+$('open6').innerHTML=open6.map((q,i)=>`<div class="open-question"><p>${q[0]}</p><textarea class="open-textarea" style="min-height:110px" placeholder="Rédigez ici…"></textarea><button class="btn btn-reveal" onclick="tg('o6-${i}')">Voir un exemple</button>${corr('o6-'+i,'💡 Exemple de réponse','<strong>'+q[1]+'</strong> <em>Votre réponse peut différer si elle est argumentée.</em>')}</div>`).join('');
+
+function checkMCQ(b,id){const g=$(id),bs=g.querySelectorAll('.mcq-btn');bs.forEach(x=>x.onclick=null);if(b.dataset.ok==='true'){b.classList.add('correct');score++;upd()}else{b.classList.add('wrong');bs.forEach(x=>x.dataset.ok==='true'&&x.classList.add('correct'))}$(id+'-c').classList.add('show')}
+function checkFill(i){const inp=$('f'+i);if(inp.dataset.done)return;inp.dataset.done=1;const ok=inp.value.trim().toLowerCase().replace(/’/g,"'")===fills[i][1];inp.classList.add(ok?'ok':'ko');if(ok){score++;upd()}$('f'+i+'-c').classList.add('show')}
+function checkTF(b,id){const bs=$(id).querySelectorAll('.tf-btn');bs.forEach(x=>x.onclick=null);if(b.dataset.v===b.dataset.ok){b.classList.add('correct');score++;upd()}else{b.classList.add('wrong');bs.forEach(x=>x.dataset.v===b.dataset.ok&&x.classList.add('correct'))}$(id+'-c').classList.add('show')}
+function tg(id){$(id).classList.toggle('show')}
+let sel=null,ms=0;
+function hm(it){if(it.classList.contains('mok'))return;if(!sel){sel=it;it.classList.add('selected');return}
+if(sel===it){it.classList.remove('selected');sel=null;return}
+if(sel.classList.contains('m-fr')===it.classList.contains('m-fr')){sel.classList.remove('selected');sel=it;it.classList.add('selected');return}
+const a=sel;sel=null;a.classList.remove('selected');
+if(a.dataset.id===it.dataset.id){a.classList.add('mok');it.classList.add('mok');ms++;score++;upd();$('match-result').textContent=ms===5?'🎉 Parfait ! Toutes les paires sont trouvées !':`✅ ${ms}/5 paires trouvées`}
+else{a.classList.add('mko');it.classList.add('mko');setTimeout(()=>{a.classList.remove('mko');it.classList.remove('mko')},600)}}
+upd();
+</script>
+</body>
+</html>
